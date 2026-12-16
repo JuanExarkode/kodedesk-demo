@@ -88,12 +88,12 @@ button,input{font:inherit;color:inherit}
 .send{width:48px;height:48px;flex-shrink:0;border-radius:50%;border:0;background:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .send:disabled{opacity:.5}
 .sheet{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);z-index:20}
-#sheet{bottom:112px;padding:20px 20px 24px;display:flex;flex-direction:column;gap:12px}
+#sheet{bottom:var(--barh,112px);max-height:calc(100% - var(--barh,112px) - 40px);overflow-y:auto;padding:20px 20px 24px;display:flex;flex-direction:column;gap:12px}
 .sheethead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .x{width:44px;height:44px;border:0;background:#F0EEE9;border-radius:22px;font-size:20px;cursor:pointer;flex-shrink:0}
 #sheet p{margin:0;font-size:15px;line-height:1.5;color:#3A4048}
 .cta{height:48px;border-radius:24px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14px;cursor:pointer}
-#chat{top:64px;bottom:112px;display:flex;flex-direction:column}
+#chat{top:calc(12px + env(safe-area-inset-top));bottom:var(--barh,112px);display:flex;flex-direction:column}
 #chat .sheethead{padding:14px 16px;border-bottom:1px solid #ECEAE4;justify-content:flex-start}
 #chat .sheethead div{flex:1}
 #chat .t1{font-size:15px;font-weight:600}#chat .t2{font-size:12px;color:var(--muted)}
@@ -104,7 +104,10 @@ button,input{font:inherit;color:inherit}
 .m.sys{align-self:center;background:transparent;color:var(--muted);font-size:13px;text-align:center}
 .m.notice{align-self:stretch;max-width:100%;background:#FFF8E1;border:1px dashed #C9A227;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#5A4300}
 .typing{align-self:flex-start;color:var(--muted);font-size:13px;padding:0 4px}
+.backdrop{position:fixed;inset:0;background:rgba(15,20,25,.55);z-index:15}
+body.locked{overflow:hidden}
 .mic{width:48px;height:48px;flex-shrink:0;border-radius:50%;border:1px solid #D6D3CB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.mic.wait{background:#FDECEA;border-color:#B3261E}
 .mic.rec{background:#B3261E;border-color:#B3261E}
 .mic.rec svg{color:#fff!important}
 .recbar{font-size:13px;color:#B3261E;display:flex;align-items:center;gap:8px}
@@ -140,6 +143,7 @@ button,input{font:inherit;color:inherit}
     </div>
     <div class="tiles" id="tiles"></div>
 
+    <div class="backdrop hidden" id="backdrop"></div>
     <div class="sheet hidden" id="sheet" role="dialog">
       <div class="sheethead"><strong id="sheettitle" style="font-size:18px"></strong><button class="x" id="sheetclose">×</button></div>
       <p id="sheettext"></p>
@@ -177,17 +181,17 @@ const T = {
     tiles:[['Wi-Fi','How to connect'],['Breakfast & restaurant','Opening hours'],['Check-in / check-out','Times'],['Room service','Order to your room'],['Transfers','Airport & city'],['Pool, spa & gym','Opening hours'],['Cleaning & repairs','Tell reception'],['Things to see nearby','Recommendations']],
     chatLabel:'Talk to the virtual receptionist · 24/7',placeholder:'Type your question…',send:'Send',close:'Close',chatTitle:'Virtual receptionist',confirmNote:'Reception confirms every request',
     greet:'Hi! I am the hotel’s virtual receptionist. How can I help you?',ask:'Ask the virtual receptionist',askPrefix:'I have a question about: ',
-    connecting:'Connecting…',error:'Sorry, the virtual receptionist is not available right now. Please dial 0 to contact reception.',sent:'✓ Your request has been passed to reception.',hold:'Hold to talk',listening:'Listening… release to send',micDenied:'The microphone is not available. Please allow it in your browser or type your message.',viaVoice:'Voice message'},
+    connecting:'Connecting…',error:'Sorry, the virtual receptionist is not available right now. Please dial 0 to contact reception.',sent:'✓ Your request has been passed to reception.',hold:'Hold to talk',listening:'Listening… release to send',tapMode:'Listening… tap the microphone again to send',micConnecting:'Connecting the microphone…',micDenied:'The microphone is not available. Please allow it in your browser or type your message.',viaVoice:'Voice message'},
   es:{name:'Español',langName:'Spanish',welcome:'Bienvenido a',tagline:'Su estancia, en un solo lugar. Recepcionista virtual 24/7.',
     tiles:[['Wi-Fi','Cómo conectarse'],['Desayuno y restaurante','Horarios'],['Check-in / check-out','Horas'],['Room service','Pedir a la habitación'],['Traslados','Aeropuerto y ciudad'],['Piscina, spa y gym','Horarios'],['Limpieza y averías','Avisar a recepción'],['Qué ver cerca','Recomendaciones']],
     chatLabel:'Hable con el recepcionista virtual · 24/7',placeholder:'Escriba su pregunta…',send:'Enviar',close:'Cerrar',chatTitle:'Recepcionista virtual',confirmNote:'Recepción confirma todas las solicitudes',
     greet:'¡Hola! Soy el recepcionista virtual del hotel. ¿En qué puedo ayudarle?',ask:'Preguntar al recepcionista virtual',askPrefix:'Tengo una pregunta sobre: ',
-    connecting:'Conectando…',error:'Lo sentimos, el recepcionista virtual no está disponible ahora mismo. Por favor, contacte con recepción marcando el 0.',sent:'✓ Su solicitud se ha pasado a recepción.',hold:'Mantenga pulsado para hablar',listening:'Escuchando… suelta para enviar',micDenied:'El micrófono no está disponible. Permítalo en el navegador o escriba su mensaje.',viaVoice:'Mensaje de voz'},
+    connecting:'Conectando…',error:'Lo sentimos, el recepcionista virtual no está disponible ahora mismo. Por favor, contacte con recepción marcando el 0.',sent:'✓ Su solicitud se ha pasado a recepción.',hold:'Mantenga pulsado para hablar',listening:'Escuchando… suelte para enviar',tapMode:'Escuchando… toque el micrófono otra vez para enviar',micConnecting:'Conectando el micrófono…',micDenied:'El micrófono no está disponible. Permítalo en el navegador o escriba su mensaje.',viaVoice:'Mensaje de voz'},
   fr:{name:'Français',langName:'French',welcome:'Bienvenue à',tagline:'Votre séjour, au même endroit. Réceptionniste virtuel 24h/24.',
     tiles:[['Wi-Fi','Comment se connecter'],['Petit-déjeuner & restaurant','Horaires'],['Arrivée / départ','Heures'],['Room service','Commander en chambre'],['Transferts','Aéroport et ville'],['Piscine, spa & gym','Horaires'],['Ménage & dépannage','Prévenir la réception'],['À voir à proximité','Recommandations']],
     chatLabel:'Parlez au réceptionniste virtuel · 24h/24',placeholder:'Écrivez votre question…',send:'Envoyer',close:'Fermer',chatTitle:'Réceptionniste virtuel',confirmNote:'La réception confirme chaque demande',
     greet:'Bonjour ! Je suis le réceptionniste virtuel de l’hôtel. Comment puis-je vous aider ?',ask:'Demander au réceptionniste virtuel',askPrefix:'J’ai une question sur : ',
-    connecting:'Connexion…',error:'Désolé, le réceptionniste virtuel n’est pas disponible pour le moment. Veuillez composer le 0 pour joindre la réception.',sent:'✓ Votre demande a été transmise à la réception.',hold:'Maintenez pour parler',listening:'Je vous écoute… relâchez pour envoyer',micDenied:'Le micro n’est pas disponible. Autorisez-le dans le navigateur ou écrivez votre message.',viaVoice:'Message vocal'}
+    connecting:'Connexion…',error:'Désolé, le réceptionniste virtuel n’est pas disponible pour le moment. Veuillez composer le 0 pour joindre la réception.',sent:'✓ Votre demande a été transmise à la réception.',hold:'Maintenez pour parler',listening:'Je vous écoute… relâchez pour envoyer',tapMode:'Je vous écoute… touchez à nouveau le micro pour envoyer',micConnecting:'Connexion du micro…',micDenied:'Le micro n’est pas disponible. Autorisez-le dans le navigateur ou écrivez votre message.',viaVoice:'Message vocal'}
 };
 const OTHER = ['中文','ខ្មែរ','한국어','日本語','ไทย','Tiếng Việt','ລາວ','हिन्दी','Bahasa Indonesia','Bahasa Melayu','العربية','Deutsch','Italiano','Русский','Português'];
 
@@ -232,14 +236,16 @@ function openMain(code){
   });
   resetChat();
 }
-$('#langchip').onclick=()=>{endSession();$('#main').classList.add('hidden');$('#lang').classList.remove('hidden');closeAll();document.documentElement.lang='en'};
+$('#langchip').onclick=()=>{endSession();micState='idle';tapMode=false;$('#main').classList.add('hidden');$('#lang').classList.remove('hidden');closeAll();document.documentElement.lang='en'};
 
 let pickedTile=-1;
-function openSheet(i){pickedTile=i;$('#chat').classList.add('hidden');$('#sheettitle').textContent=t.tiles[i][0];$('#sheettext').textContent=(C.info[lang]||[])[i]||'';$('#sheet').classList.remove('hidden')}
-function closeAll(){$('#sheet').classList.add('hidden');$('#chat').classList.add('hidden')}
-$('#sheetclose').onclick=()=>$('#sheet').classList.add('hidden');
+function syncOverlay(){const open=!$('#sheet').classList.contains('hidden')||!$('#chat').classList.contains('hidden');$('#backdrop').classList.toggle('hidden',!open);document.body.classList.toggle('locked',open)}
+function openSheet(i){pickedTile=i;$('#chat').classList.add('hidden');$('#sheettitle').textContent=t.tiles[i][0];$('#sheettext').textContent=(C.info[lang]||[])[i]||'';$('#sheet').classList.remove('hidden');syncOverlay()}
+function closeAll(){$('#sheet').classList.add('hidden');$('#chat').classList.add('hidden');syncOverlay()}
+$('#sheetclose').onclick=()=>{$('#sheet').classList.add('hidden');syncOverlay()};
+$('#backdrop').onclick=closeAll;
 $('#ask').onclick=()=>{const label=t.tiles[pickedTile][0];openChat();$('#msg').value=t.askPrefix+label;toggleSend();$('#msg').focus()};
-$('#chatclose').onclick=()=>$('#chat').classList.add('hidden');
+$('#chatclose').onclick=()=>{$('#chat').classList.add('hidden');syncOverlay()};
 $('#msg').addEventListener('focus',openChat);
 
 /* ---------- chat con el agente (texto y notas de voz) ---------- */
@@ -249,7 +255,7 @@ const NOTICE_START = /-{2,}\s*RECEPTION NOTICE\s*-{2,}/i;
 function add(cls,text,via){const d=document.createElement('div');d.className='m '+cls;if(via){const v=document.createElement('span');v.className='via';v.textContent=via;d.appendChild(v)}d.appendChild(document.createTextNode(text));$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;return d}
 function typing(on){if(on&&!typingEl){typingEl=document.createElement('div');typingEl.className='typing';typingEl.textContent='…';$('#msgs').appendChild(typingEl)}else if(!on&&typingEl){typingEl.remove();typingEl=null}$('#msgs').scrollTop=1e9}
 function resetChat(){$('#msgs').innerHTML='';history=[];add('a',t.greet)}
-function openChat(){$('#sheet').classList.add('hidden');$('#chat').classList.remove('hidden')}
+function openChat(){$('#sheet').classList.add('hidden');$('#chat').classList.remove('hidden');syncOverlay()}
 
 function handleAgent(text){
   typing(false);
@@ -312,6 +318,7 @@ function endSession(){ try{conv&&conv.endSession()}catch(e){} conv=null; convMod
 async function send(){
   const input=$('#msg'); const text=input.value.trim();
   openChat(); if(!text) return;
+  if (micState!=='idle') micStop();
   input.value=''; toggleSend(); add('u',text); history.push('Guest: '+text); typing(true); lastInput='text';
   try {
     const c = await ensureSession('text');
@@ -320,23 +327,38 @@ async function send(){
   } catch(e){ typing(false); add('sys',t.error); console.error('[KodeDesk]',e); }
 }
 
-/* nota de voz: mantener pulsado */
+/* nota de voz: mantener pulsado, o tocar para empezar y tocar otra vez para enviar */
+let micState='idle', pressAt=0, tapMode=false;
+function recUI(state,text){ const m=$('#mic'); m.classList.toggle('wait',state==='connecting'); m.classList.toggle('rec',state==='rec'); $('#recbar').classList.toggle('hidden',state==='idle'); if(text) $('#rectext').textContent=text; }
 async function micDown(e){
-  e.preventDefault(); if (holding) return; holding=true; openChat();
-  $('#mic').classList.add('rec'); $('#recbar').classList.remove('hidden');
-  lastInput='voice';
+  e.preventDefault();
+  if (micState==='rec' && tapMode) { micStop(); return; }      // segundo toque: enviar
+  if (micState!=='idle') return;
+  pressAt=Date.now(); tapMode=false; micState='connecting'; lastInput='voice';
+  openChat(); recUI('connecting', t.micConnecting);
   try {
     const c = await ensureSession('voice');
+    if (micState!=='connecting') return;                        // se canceló mientras conectaba
     try{ c.setVolume({volume:1}); }catch(err){}
-    c.setMicMuted(!holding);                 // si ya soltó mientras conectaba, no grabar
-  } catch(err){ console.error('[KodeDesk]',err); micStop(); add('sys', /permission|NotAllowed|denied/i.test(String(err&&err.name||err)) ? t.micDenied : t.error); }
+    c.setMicMuted(false); micState='rec';
+    recUI('rec', tapMode ? t.tapMode : t.listening);
+  } catch(err){
+    console.error('[KodeDesk]',err); micState='idle'; recUI('idle');
+    add('sys', /permission|NotAllowed|denied/i.test(String(err&&(err.name||err.message)||err)) ? t.micDenied : t.error);
+  }
 }
-function micUp(){ if(!holding) return; holding=false; micStop(); try{ conv && convMode==='voice' && conv.setMicMuted(true); }catch(e){} }
-function micStop(){ holding=false; $('#mic').classList.remove('rec'); $('#recbar').classList.add('hidden'); }
+function micUp(){
+  if (micState==='idle') return;
+  const quick = Date.now()-pressAt < 450;
+  if (micState==='connecting' || quick) { if(!tapMode){ tapMode=true; if(micState==='rec') recUI('rec', t.tapMode); } return; }  // toque corto → modo toque
+  if (!tapMode) micStop();                                        // soltar tras mantener → enviar
+}
+function micStop(){ try{ conv && convMode==='voice' && conv.setMicMuted(true); }catch(e){} micState='idle'; tapMode=false; recUI('idle'); }
 
 const mic=$('#mic');
 mic.addEventListener('pointerdown',micDown);
-['pointerup','pointercancel','pointerleave'].forEach(ev=>mic.addEventListener(ev,micUp));
+mic.addEventListener('pointerup',micUp);
+mic.addEventListener('pointercancel',()=>{ if(!tapMode) micStop(); });
 mic.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)micDown(e)});
 mic.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')micUp()});
 mic.addEventListener('contextmenu',e=>e.preventDefault());
@@ -346,6 +368,7 @@ $('#msg').addEventListener('input',toggleSend);
 $('#send').onclick=send;
 $('#msg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()}});
 window.addEventListener('pagehide',endSession);
+const barEl=document.querySelector('.bar'); const setBar=()=>document.documentElement.style.setProperty('--barh', barEl.offsetHeight+'px'); if(window.ResizeObserver){ new ResizeObserver(setBar).observe(barEl); } setBar();
 </script>
 </body>
 </html>
