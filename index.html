@@ -181,17 +181,17 @@ const T = {
     tiles:[['Wi-Fi','How to connect'],['Breakfast & restaurant','Opening hours'],['Check-in / check-out','Times'],['Room service','Order to your room'],['Transfers','Airport & city'],['Pool, spa & gym','Opening hours'],['Cleaning & repairs','Tell reception'],['Things to see nearby','Recommendations']],
     chatLabel:'Talk to the virtual receptionist · 24/7',placeholder:'Type your question…',send:'Send',close:'Close',chatTitle:'Virtual receptionist',confirmNote:'Reception confirms every request',
     greet:'Hi! I am the hotel’s virtual receptionist. How can I help you?',ask:'Ask the virtual receptionist',askPrefix:'I have a question about: ',
-    connecting:'Connecting…',error:'Sorry, the virtual receptionist is not available right now. Please dial 0 to contact reception.',sent:'✓ Your request has been passed to reception.',hold:'Hold to talk',listening:'Listening… release to send',tapMode:'Listening… tap the microphone again to send',micConnecting:'Connecting the microphone…',micDenied:'The microphone is not available. Please allow it in your browser or type your message.',viaVoice:'Voice message',voiceEnded:'Voice conversation ended. Tap the microphone to talk again.'},
+    connecting:'Connecting…',error:'Sorry, the virtual receptionist is not available right now. Please dial 0 to contact reception.',sent:'✓ Your request has been passed to reception.',hold:'Hold to talk',listening:'Listening… release to send',tapMode:'Listening… tap the microphone again to send',micConnecting:'Connecting the microphone…',micDenied:'The microphone is not available. Please allow it in your browser or type your message.',viaVoice:'Voice message',replyWindow:'Listening… (ends if you stay silent)',voiceEnded:'Voice conversation ended. Tap the microphone to talk again.'},
   es:{name:'Español',langName:'Spanish',welcome:'Bienvenido a',tagline:'Su estancia, en un solo lugar. Recepcionista virtual 24/7.',
     tiles:[['Wi-Fi','Cómo conectarse'],['Desayuno y restaurante','Horarios'],['Check-in / check-out','Horas'],['Room service','Pedir a la habitación'],['Traslados','Aeropuerto y ciudad'],['Piscina, spa y gym','Horarios'],['Limpieza y averías','Avisar a recepción'],['Qué ver cerca','Recomendaciones']],
     chatLabel:'Hable con el recepcionista virtual · 24/7',placeholder:'Escriba su pregunta…',send:'Enviar',close:'Cerrar',chatTitle:'Recepcionista virtual',confirmNote:'Recepción confirma todas las solicitudes',
     greet:'¡Hola! Soy el recepcionista virtual del hotel. ¿En qué puedo ayudarle?',ask:'Preguntar al recepcionista virtual',askPrefix:'Tengo una pregunta sobre: ',
-    connecting:'Conectando…',error:'Lo sentimos, el recepcionista virtual no está disponible ahora mismo. Por favor, contacte con recepción marcando el 0.',sent:'✓ Su solicitud se ha pasado a recepción.',hold:'Mantenga pulsado para hablar',listening:'Escuchando… suelte para enviar',tapMode:'Escuchando… toque el micrófono otra vez para enviar',micConnecting:'Conectando el micrófono…',micDenied:'El micrófono no está disponible. Permítalo en el navegador o escriba su mensaje.',viaVoice:'Mensaje de voz',voiceEnded:'Conversación de voz finalizada. Pulse el micrófono para volver a hablar.'},
+    connecting:'Conectando…',error:'Lo sentimos, el recepcionista virtual no está disponible ahora mismo. Por favor, contacte con recepción marcando el 0.',sent:'✓ Su solicitud se ha pasado a recepción.',hold:'Mantenga pulsado para hablar',listening:'Escuchando… suelte para enviar',tapMode:'Escuchando… toque el micrófono otra vez para enviar',micConnecting:'Conectando el micrófono…',micDenied:'El micrófono no está disponible. Permítalo en el navegador o escriba su mensaje.',viaVoice:'Mensaje de voz',replyWindow:'Le escucho… (se cierra si no habla)',voiceEnded:'Conversación de voz finalizada. Pulse el micrófono para volver a hablar.'},
   fr:{name:'Français',langName:'French',welcome:'Bienvenue à',tagline:'Votre séjour, au même endroit. Réceptionniste virtuel 24h/24.',
     tiles:[['Wi-Fi','Comment se connecter'],['Petit-déjeuner & restaurant','Horaires'],['Arrivée / départ','Heures'],['Room service','Commander en chambre'],['Transferts','Aéroport et ville'],['Piscine, spa & gym','Horaires'],['Ménage & dépannage','Prévenir la réception'],['À voir à proximité','Recommandations']],
     chatLabel:'Parlez au réceptionniste virtuel · 24h/24',placeholder:'Écrivez votre question…',send:'Envoyer',close:'Fermer',chatTitle:'Réceptionniste virtuel',confirmNote:'La réception confirme chaque demande',
     greet:'Bonjour ! Je suis le réceptionniste virtuel de l’hôtel. Comment puis-je vous aider ?',ask:'Demander au réceptionniste virtuel',askPrefix:'J’ai une question sur : ',
-    connecting:'Connexion…',error:'Désolé, le réceptionniste virtuel n’est pas disponible pour le moment. Veuillez composer le 0 pour joindre la réception.',sent:'✓ Votre demande a été transmise à la réception.',hold:'Maintenez pour parler',listening:'Je vous écoute… relâchez pour envoyer',tapMode:'Je vous écoute… touchez à nouveau le micro pour envoyer',micConnecting:'Connexion du micro…',micDenied:'Le micro n’est pas disponible. Autorisez-le dans le navigateur ou écrivez votre message.',viaVoice:'Message vocal',voiceEnded:'Conversation vocale terminée. Touchez le micro pour parler à nouveau.'}
+    connecting:'Connexion…',error:'Désolé, le réceptionniste virtuel n’est pas disponible pour le moment. Veuillez composer le 0 pour joindre la réception.',sent:'✓ Votre demande a été transmise à la réception.',hold:'Maintenez pour parler',listening:'Je vous écoute… relâchez pour envoyer',tapMode:'Je vous écoute… touchez à nouveau le micro pour envoyer',micConnecting:'Connexion du micro…',micDenied:'Le micro n’est pas disponible. Autorisez-le dans le navigateur ou écrivez votre message.',viaVoice:'Message vocal',replyWindow:'Je vous écoute… (se ferme si vous ne parlez pas)',voiceEnded:'Conversation vocale terminée. Touchez le micro pour parler à nouveau.'}
 };
 const OTHER = ['中文','ខ្មែរ','한국어','日本語','ไทย','Tiếng Việt','ລາວ','हिन्दी','Bahasa Indonesia','Bahasa Melayu','العربية','Deutsch','Italiano','Русский','Português'];
 
@@ -258,7 +258,7 @@ function resetChat(){$('#msgs').innerHTML='';history=[];add('a',t.greet)}
 function openChat(){$('#sheet').classList.add('hidden');$('#chat').classList.remove('hidden');syncOverlay()}
 
 function handleAgent(text){
-  typing(false); awaiting=false; idleCheck();
+  typing(false); if (convMode==='voice' && !agentSpeaking) setTimeout(()=>{ if(!agentSpeaking) idleCheck(); },1500);
   const m = text.match(NOTICE_START);           // red de seguridad: nunca mostrar un aviso escrito
   const guest = (m ? text.slice(0,m.index) : text).trim();
   if (guest){ add('a',guest); history.push('Receptionist: '+guest); }
@@ -290,11 +290,11 @@ async function startSession(mode){
     onMessage: (msg) => {
       const who = msg && (msg.source || msg.role);
       if (who === 'ai' || who === 'agent') handleAgent(msg.message);
-      else if (convMode === 'voice' && lastInput === 'voice' && msg && msg.message) { typing(true); add('u', msg.message, t.viaVoice); history.push('Guest: '+msg.message); }
+      else if (convMode === 'voice' && lastInput === 'voice' && msg && msg.message) { if(!agentSpeaking) heard(); typing(true); add('u', msg.message, t.viaVoice); history.push('Guest: '+msg.message); }
     },
-    onModeChange: (m) => { agentSpeaking = !!(m && m.mode === 'speaking'); dbg('mode '+(m&&m.mode)); idleCheck(); },
+    onModeChange: (m) => { const was=agentSpeaking; agentSpeaking = !!(m && m.mode === 'speaking'); dbg('mode '+(m&&m.mode)); if (agentSpeaking) clearWin(); else if (was) { awaiting=false; idleCheck(); } },
     onError: (e) => console.error('[KodeDesk]', e),
-    onDisconnect: (d) => { dbg('disconnected: '+JSON.stringify(d||{})); conv=null; convMode=null; connecting=null; agentSpeaking=false; awaiting=false; clearTimeout(idleTimer); if (micState!=='idle') micStop(); }
+    onDisconnect: (d) => { dbg('disconnected: '+JSON.stringify(d||{})); conv=null; convMode=null; connecting=null; agentSpeaking=false; awaiting=false; clearWin(); micState='idle'; tapMode=false; recUI('idle'); }
   };
   if (mode === 'text'){ opts.textOnly = true; opts.overrides.conversation = { textOnly: true }; }
   const c = await Conversation.startSession(opts);
@@ -313,26 +313,48 @@ async function ensureSession(mode){
   connecting = startSession(mode).finally(()=>{ connecting=null; });
   return connecting;
 }
-function endSession(){ clearTimeout(idleTimer); try{conv&&conv.endSession()}catch(e){} conv=null; convMode=null; agentSpeaking=false; awaiting=false; }
+function endSession(){ clearWin(); try{conv&&conv.endSession()}catch(e){} conv=null; convMode=null; agentSpeaking=false; awaiting=false; }
 
-/* Cierre automático de la voz: 5 s después de que el recepcionista termine de hablar,
-   si el huésped no está grabando, se cierra la sesión de voz (se paga por minuto).
-   Para volver a hablar basta con pulsar otra vez el micrófono. */
+/* Conversación de voz como una llamada corta:
+   cuando el recepcionista termina de hablar, el micrófono queda abierto 5 s.
+   Si el huésped habla, sigue la conversación; si calla 5 s, se cuelga.
+   Para volver a hablar, se pulsa otra vez el micrófono. (Se paga por minuto de voz.) */
 const dbg = (x)=>console.info('[KodeDesk] '+new Date().toISOString().slice(11,23)+' '+x);
-const VOICE_IDLE_MS = 5000, MAX_WAIT_MS = 15000;
-let idleTimer=null, agentSpeaking=false, awaiting=false, awaitingSince=0;
-function idleCheck(){
-  clearTimeout(idleTimer);
-  if (!conv || convMode!=='voice' || micState!=='idle' || agentSpeaking) return;
-  if (awaiting){                                   // esperando la respuesta: no cortar (máx. 15 s)
-    const left = MAX_WAIT_MS - (Date.now()-awaitingSince);
-    idleTimer = setTimeout(()=>{ awaiting=false; idleCheck(); }, Math.max(left,0));
-    return;
-  }
-  dbg('idle timer started ('+VOICE_IDLE_MS/1000+' s)');
-  idleTimer = setTimeout(()=>{ if (conv && convMode==='voice' && micState==='idle' && !agentSpeaking && !awaiting){ dbg('voice session closed by idle timer'); endSession(); add('sys', t.voiceEnded); } }, VOICE_IDLE_MS);
+const VOICE_IDLE_MS = 5000, FIRST_WORDS_MS = 8000, NO_REPLY_MS = 10000, SPEECH_LEVEL = 0.08;
+let idleTimer=null, pollTimer=null, agentSpeaking=false, awaiting=false;
+function clearWin(){ clearTimeout(idleTimer); clearInterval(pollTimer); idleTimer=null; pollTimer=null; }
+function hangUp(why){
+  if (!conv || convMode!=='voice') return;
+  dbg('voice conversation closed: '+why);
+  clearWin(); endSession(); micState='idle'; tapMode=false; recUI('idle'); add('sys', t.voiceEnded);
 }
-function expectReply(){ awaiting=true; awaitingSince=Date.now(); idleCheck(); }
+function watchVoice(onSpeech){                     // detecta si el huésped está hablando
+  let hits=0; clearInterval(pollTimer);
+  pollTimer=setInterval(()=>{ let v=0; try{ v=conv&&conv.getInputVolume?conv.getInputVolume():0 }catch(e){}
+    if (micState==='rec' && v>SPEECH_LEVEL){ if(++hits>=3){ hits=0; onSpeech(); } } else hits=0; },100);
+}
+function heard(){                                  // el huésped habló: esperar la respuesta
+  if (!conv || convMode!=='voice') return;
+  clearWin(); awaiting=true;
+  idleTimer=setTimeout(()=>hangUp('no reply'), NO_REPLY_MS);
+  watchVoice(()=>{ clearTimeout(idleTimer); idleTimer=setTimeout(()=>hangUp('no reply'), NO_REPLY_MS); });
+}
+function openWindow(ms){                           // micrófono abierto unos segundos para contestar
+  if (!conv || convMode!=='voice') return;
+  clearWin(); awaiting=false;
+  if (lastInput==='voice' && micState!=='rec'){ try{ conv.setMicMuted(false); conv.setVolume({volume:1}); }catch(e){} micState='rec'; tapMode=true; }
+  if (micState==='rec') recUI('rec', t.replyWindow);
+  dbg('reply window '+(ms/1000)+' s');
+  idleTimer=setTimeout(()=>hangUp('guest silent '+(ms/1000)+' s'), ms);
+  watchVoice(()=>{ dbg('guest speaking'); heard(); });
+}
+function idleCheck(){
+  if (!conv || convMode!=='voice' || micState==='connecting') return;
+  if (agentSpeaking){ clearWin(); return; }
+  if (awaiting && idleTimer) return;               // ya esperando la respuesta
+  openWindow(VOICE_IDLE_MS);
+}
+function expectReply(){ if (convMode==='voice') heard(); }
 
 /* texto */
 async function send(){
@@ -354,7 +376,7 @@ async function micDown(e){
   e.preventDefault();
   if (micState==='rec' && tapMode) { micStop(); return; }      // segundo toque: enviar
   if (micState!=='idle') return;
-  clearTimeout(idleTimer);
+  clearWin();
   pressAt=Date.now(); tapMode=false; micState='connecting'; lastInput='voice';
   openChat(); recUI('connecting', t.micConnecting);
   try {
@@ -363,6 +385,7 @@ async function micDown(e){
     try{ c.setVolume({volume:1}); }catch(err){}
     c.setMicMuted(false); micState='rec';
     recUI('rec', tapMode ? t.tapMode : t.listening);
+    clearWin(); idleTimer=setTimeout(()=>hangUp('no words'), FIRST_WORDS_MS); watchVoice(()=>heard());
   } catch(err){
     console.error('[KodeDesk]',err); micState='idle'; recUI('idle');
     add('sys', /permission|NotAllowed|denied/i.test(String(err&&(err.name||err.message)||err)) ? t.micDenied : t.error);
@@ -374,7 +397,7 @@ function micUp(){
   if (micState==='connecting' || quick) { if(!tapMode){ tapMode=true; if(micState==='rec') recUI('rec', t.tapMode); } return; }  // toque corto → modo toque
   if (!tapMode) micStop();                                        // soltar tras mantener → enviar
 }
-function micStop(){ const wasRec = micState==='rec'; try{ conv && convMode==='voice' && conv.setMicMuted(true); }catch(e){} micState='idle'; tapMode=false; recUI('idle'); if (wasRec) expectReply(); else idleCheck(); }
+function micStop(){ const wasRec = micState==='rec'; try{ conv && convMode==='voice' && conv.setMicMuted(true); }catch(e){} micState='idle'; tapMode=false; recUI('idle'); if (wasRec) expectReply(); }
 
 const mic=$('#mic');
 mic.addEventListener('pointerdown',micDown);
