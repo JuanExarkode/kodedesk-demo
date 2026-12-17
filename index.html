@@ -258,7 +258,7 @@ function resetChat(){$('#msgs').innerHTML='';history=[];add('a',t.greet)}
 function openChat(){$('#sheet').classList.add('hidden');$('#chat').classList.remove('hidden');syncOverlay()}
 
 function handleAgent(text){
-  typing(false);
+  typing(false); awaiting=false; idleCheck();
   const m = text.match(NOTICE_START);           // red de seguridad: nunca mostrar un aviso escrito
   const guest = (m ? text.slice(0,m.index) : text).trim();
   if (guest){ add('a',guest); history.push('Receptionist: '+guest); }
@@ -292,8 +292,9 @@ async function startSession(mode){
       if (who === 'ai' || who === 'agent') handleAgent(msg.message);
       else if (convMode === 'voice' && lastInput === 'voice' && msg && msg.message) { typing(true); add('u', msg.message, t.viaVoice); history.push('Guest: '+msg.message); }
     },
+    onModeChange: (m) => { agentSpeaking = !!(m && m.mode === 'speaking'); idleCheck(); },
     onError: (e) => console.error('[KodeDesk]', e),
-    onDisconnect: () => { conv=null; convMode=null; connecting=null; }
+    onDisconnect: () => { conv=null; convMode=null; connecting=null; agentSpeaking=false; awaiting=false; clearTimeout(idleTimer); if (micState!=='idle') micStop(); }
   };
   if (mode === 'text'){ opts.textOnly = true; opts.overrides.conversation = { textOnly: true }; }
   const c = await Conversation.startSession(opts);
@@ -312,7 +313,24 @@ async function ensureSession(mode){
   connecting = startSession(mode).finally(()=>{ connecting=null; });
   return connecting;
 }
-function endSession(){ try{conv&&conv.endSession()}catch(e){} conv=null; convMode=null; }
+function endSession(){ clearTimeout(idleTimer); try{conv&&conv.endSession()}catch(e){} conv=null; convMode=null; agentSpeaking=false; awaiting=false; }
+
+/* Cierre automático de la voz: 5 s después de que el recepcionista termine de hablar,
+   si el huésped no está grabando, se cierra la sesión de voz (se paga por minuto).
+   Para volver a hablar basta con pulsar otra vez el micrófono. */
+const VOICE_IDLE_MS = 5000, MAX_WAIT_MS = 15000;
+let idleTimer=null, agentSpeaking=false, awaiting=false, awaitingSince=0;
+function idleCheck(){
+  clearTimeout(idleTimer);
+  if (!conv || convMode!=='voice' || micState!=='idle' || agentSpeaking) return;
+  if (awaiting){                                   // esperando la respuesta: no cortar (máx. 15 s)
+    const left = MAX_WAIT_MS - (Date.now()-awaitingSince);
+    idleTimer = setTimeout(()=>{ awaiting=false; idleCheck(); }, Math.max(left,0));
+    return;
+  }
+  idleTimer = setTimeout(()=>{ if (conv && convMode==='voice' && micState==='idle' && !agentSpeaking && !awaiting) endSession(); }, VOICE_IDLE_MS);
+}
+function expectReply(){ awaiting=true; awaitingSince=Date.now(); idleCheck(); }
 
 /* texto */
 async function send(){
@@ -323,7 +341,7 @@ async function send(){
   try {
     const c = await ensureSession('text');
     if (convMode === 'voice'){ try{ c.setMicMuted(true); c.setVolume({volume:0}); }catch(e){} }  // escrito → respuesta solo en texto
-    c.sendUserMessage(text);
+    c.sendUserMessage(text); expectReply();
   } catch(e){ typing(false); add('sys',t.error); console.error('[KodeDesk]',e); }
 }
 
@@ -334,6 +352,7 @@ async function micDown(e){
   e.preventDefault();
   if (micState==='rec' && tapMode) { micStop(); return; }      // segundo toque: enviar
   if (micState!=='idle') return;
+  clearTimeout(idleTimer);
   pressAt=Date.now(); tapMode=false; micState='connecting'; lastInput='voice';
   openChat(); recUI('connecting', t.micConnecting);
   try {
@@ -353,7 +372,7 @@ function micUp(){
   if (micState==='connecting' || quick) { if(!tapMode){ tapMode=true; if(micState==='rec') recUI('rec', t.tapMode); } return; }  // toque corto → modo toque
   if (!tapMode) micStop();                                        // soltar tras mantener → enviar
 }
-function micStop(){ try{ conv && convMode==='voice' && conv.setMicMuted(true); }catch(e){} micState='idle'; tapMode=false; recUI('idle'); }
+function micStop(){ const wasRec = micState==='rec'; try{ conv && convMode==='voice' && conv.setMicMuted(true); }catch(e){} micState='idle'; tapMode=false; recUI('idle'); if (wasRec) expectReply(); else idleCheck(); }
 
 const mic=$('#mic');
 mic.addEventListener('pointerdown',micDown);
