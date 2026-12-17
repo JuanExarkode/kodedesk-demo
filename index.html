@@ -181,17 +181,17 @@ const T = {
     tiles:[['Wi-Fi','How to connect'],['Breakfast & restaurant','Opening hours'],['Check-in / check-out','Times'],['Room service','Order to your room'],['Transfers','Airport & city'],['Pool, spa & gym','Opening hours'],['Cleaning & repairs','Tell reception'],['Things to see nearby','Recommendations']],
     chatLabel:'Talk to the virtual receptionist · 24/7',placeholder:'Type your question…',send:'Send',close:'Close',chatTitle:'Virtual receptionist',confirmNote:'Reception confirms every request',
     greet:'Hi! I am the hotel’s virtual receptionist. How can I help you?',ask:'Ask the virtual receptionist',askPrefix:'I have a question about: ',
-    connecting:'Connecting…',error:'Sorry, the virtual receptionist is not available right now. Please dial 0 to contact reception.',sent:'✓ Your request has been passed to reception.',hold:'Hold to talk',listening:'Listening… release to send',tapMode:'Listening… tap the microphone again to send',micConnecting:'Connecting the microphone…',micDenied:'The microphone is not available. Please allow it in your browser or type your message.',viaVoice:'Voice message'},
+    connecting:'Connecting…',error:'Sorry, the virtual receptionist is not available right now. Please dial 0 to contact reception.',sent:'✓ Your request has been passed to reception.',hold:'Hold to talk',listening:'Listening… release to send',tapMode:'Listening… tap the microphone again to send',micConnecting:'Connecting the microphone…',micDenied:'The microphone is not available. Please allow it in your browser or type your message.',viaVoice:'Voice message',voiceEnded:'Voice conversation ended. Tap the microphone to talk again.'},
   es:{name:'Español',langName:'Spanish',welcome:'Bienvenido a',tagline:'Su estancia, en un solo lugar. Recepcionista virtual 24/7.',
     tiles:[['Wi-Fi','Cómo conectarse'],['Desayuno y restaurante','Horarios'],['Check-in / check-out','Horas'],['Room service','Pedir a la habitación'],['Traslados','Aeropuerto y ciudad'],['Piscina, spa y gym','Horarios'],['Limpieza y averías','Avisar a recepción'],['Qué ver cerca','Recomendaciones']],
     chatLabel:'Hable con el recepcionista virtual · 24/7',placeholder:'Escriba su pregunta…',send:'Enviar',close:'Cerrar',chatTitle:'Recepcionista virtual',confirmNote:'Recepción confirma todas las solicitudes',
     greet:'¡Hola! Soy el recepcionista virtual del hotel. ¿En qué puedo ayudarle?',ask:'Preguntar al recepcionista virtual',askPrefix:'Tengo una pregunta sobre: ',
-    connecting:'Conectando…',error:'Lo sentimos, el recepcionista virtual no está disponible ahora mismo. Por favor, contacte con recepción marcando el 0.',sent:'✓ Su solicitud se ha pasado a recepción.',hold:'Mantenga pulsado para hablar',listening:'Escuchando… suelte para enviar',tapMode:'Escuchando… toque el micrófono otra vez para enviar',micConnecting:'Conectando el micrófono…',micDenied:'El micrófono no está disponible. Permítalo en el navegador o escriba su mensaje.',viaVoice:'Mensaje de voz'},
+    connecting:'Conectando…',error:'Lo sentimos, el recepcionista virtual no está disponible ahora mismo. Por favor, contacte con recepción marcando el 0.',sent:'✓ Su solicitud se ha pasado a recepción.',hold:'Mantenga pulsado para hablar',listening:'Escuchando… suelte para enviar',tapMode:'Escuchando… toque el micrófono otra vez para enviar',micConnecting:'Conectando el micrófono…',micDenied:'El micrófono no está disponible. Permítalo en el navegador o escriba su mensaje.',viaVoice:'Mensaje de voz',voiceEnded:'Conversación de voz finalizada. Pulse el micrófono para volver a hablar.'},
   fr:{name:'Français',langName:'French',welcome:'Bienvenue à',tagline:'Votre séjour, au même endroit. Réceptionniste virtuel 24h/24.',
     tiles:[['Wi-Fi','Comment se connecter'],['Petit-déjeuner & restaurant','Horaires'],['Arrivée / départ','Heures'],['Room service','Commander en chambre'],['Transferts','Aéroport et ville'],['Piscine, spa & gym','Horaires'],['Ménage & dépannage','Prévenir la réception'],['À voir à proximité','Recommandations']],
     chatLabel:'Parlez au réceptionniste virtuel · 24h/24',placeholder:'Écrivez votre question…',send:'Envoyer',close:'Fermer',chatTitle:'Réceptionniste virtuel',confirmNote:'La réception confirme chaque demande',
     greet:'Bonjour ! Je suis le réceptionniste virtuel de l’hôtel. Comment puis-je vous aider ?',ask:'Demander au réceptionniste virtuel',askPrefix:'J’ai une question sur : ',
-    connecting:'Connexion…',error:'Désolé, le réceptionniste virtuel n’est pas disponible pour le moment. Veuillez composer le 0 pour joindre la réception.',sent:'✓ Votre demande a été transmise à la réception.',hold:'Maintenez pour parler',listening:'Je vous écoute… relâchez pour envoyer',tapMode:'Je vous écoute… touchez à nouveau le micro pour envoyer',micConnecting:'Connexion du micro…',micDenied:'Le micro n’est pas disponible. Autorisez-le dans le navigateur ou écrivez votre message.',viaVoice:'Message vocal'}
+    connecting:'Connexion…',error:'Désolé, le réceptionniste virtuel n’est pas disponible pour le moment. Veuillez composer le 0 pour joindre la réception.',sent:'✓ Votre demande a été transmise à la réception.',hold:'Maintenez pour parler',listening:'Je vous écoute… relâchez pour envoyer',tapMode:'Je vous écoute… touchez à nouveau le micro pour envoyer',micConnecting:'Connexion du micro…',micDenied:'Le micro n’est pas disponible. Autorisez-le dans le navigateur ou écrivez votre message.',viaVoice:'Message vocal',voiceEnded:'Conversation vocale terminée. Touchez le micro pour parler à nouveau.'}
 };
 const OTHER = ['中文','ខ្មែរ','한국어','日本語','ไทย','Tiếng Việt','ລາວ','हिन्दी','Bahasa Indonesia','Bahasa Melayu','العربية','Deutsch','Italiano','Русский','Português'];
 
@@ -292,9 +292,9 @@ async function startSession(mode){
       if (who === 'ai' || who === 'agent') handleAgent(msg.message);
       else if (convMode === 'voice' && lastInput === 'voice' && msg && msg.message) { typing(true); add('u', msg.message, t.viaVoice); history.push('Guest: '+msg.message); }
     },
-    onModeChange: (m) => { agentSpeaking = !!(m && m.mode === 'speaking'); idleCheck(); },
+    onModeChange: (m) => { agentSpeaking = !!(m && m.mode === 'speaking'); dbg('mode '+(m&&m.mode)); idleCheck(); },
     onError: (e) => console.error('[KodeDesk]', e),
-    onDisconnect: () => { conv=null; convMode=null; connecting=null; agentSpeaking=false; awaiting=false; clearTimeout(idleTimer); if (micState!=='idle') micStop(); }
+    onDisconnect: (d) => { dbg('disconnected: '+JSON.stringify(d||{})); conv=null; convMode=null; connecting=null; agentSpeaking=false; awaiting=false; clearTimeout(idleTimer); if (micState!=='idle') micStop(); }
   };
   if (mode === 'text'){ opts.textOnly = true; opts.overrides.conversation = { textOnly: true }; }
   const c = await Conversation.startSession(opts);
@@ -318,6 +318,7 @@ function endSession(){ clearTimeout(idleTimer); try{conv&&conv.endSession()}catc
 /* Cierre automático de la voz: 5 s después de que el recepcionista termine de hablar,
    si el huésped no está grabando, se cierra la sesión de voz (se paga por minuto).
    Para volver a hablar basta con pulsar otra vez el micrófono. */
+const dbg = (x)=>console.info('[KodeDesk] '+new Date().toISOString().slice(11,23)+' '+x);
 const VOICE_IDLE_MS = 5000, MAX_WAIT_MS = 15000;
 let idleTimer=null, agentSpeaking=false, awaiting=false, awaitingSince=0;
 function idleCheck(){
@@ -328,7 +329,8 @@ function idleCheck(){
     idleTimer = setTimeout(()=>{ awaiting=false; idleCheck(); }, Math.max(left,0));
     return;
   }
-  idleTimer = setTimeout(()=>{ if (conv && convMode==='voice' && micState==='idle' && !agentSpeaking && !awaiting) endSession(); }, VOICE_IDLE_MS);
+  dbg('idle timer started ('+VOICE_IDLE_MS/1000+' s)');
+  idleTimer = setTimeout(()=>{ if (conv && convMode==='voice' && micState==='idle' && !agentSpeaking && !awaiting){ dbg('voice session closed by idle timer'); endSession(); add('sys', t.voiceEnded); } }, VOICE_IDLE_MS);
 }
 function expectReply(){ awaiting=true; awaitingSince=Date.now(); idleCheck(); }
 
