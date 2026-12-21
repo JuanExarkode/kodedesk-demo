@@ -27,7 +27,8 @@ window.KODEDESK = {
       "Airport transfer every day, booking at least 6 hours ahead. Indicative price EUR 40 per car (up to 3 people); reception confirms.",
       "Rooftop pool with sea view 09:00–20:00 (8th floor). Spa 10:00–20:00, booking required. Gym open 24 h (2nd floor).",
       "Housekeeping daily 09:00–15:00. Tell us about anything that needs fixing.",
-      "Las Canteras beach (2 min on foot), Santa Catalina park and the Mercado del Puerto (10 min on foot), Vegueta old town (15 min by taxi or bus)."
+      "Las Canteras beach (2 min on foot), Santa Catalina park and the Mercado del Puerto (10 min on foot), Vegueta old town (15 min by taxi or bus).",
+      "Offers at La Barra Hotel (until 31 March 2027):\n\n1. Sky Bar 2x1: two local beers or selected cocktails for the price of one, every day 18:00–19:30 (rooftop, 8th floor).\n\n2. Spa · Feet & Relax: foot reflexology 40 min + relaxing oil massage 50 min for EUR 89 (instead of EUR 105), Monday to Thursday, booking required.\n\n3. Atlántico Restaurant · Canarian dinner for two: papas arrugadas with mojo, grilled Canarian cheese, fish of the day, bienmesabe and a bottle of Canarian wine for EUR 59 for two, Sunday to Thursday.\n\n4. Free late check-out until 14:00 for stays of 3 nights or more, subject to availability.\n\nIndicative prices; reception confirms every booking."
     ],
     es: [
       "Wi-Fi gratis. Red: LaBarra-Guest. La contraseña está en la tarjeta de su habitación.",
@@ -37,7 +38,8 @@ window.KODEDESK = {
       "Traslado al aeropuerto todos los días, reservando con al menos 6 horas. Precio orientativo 40 € por coche (hasta 3 personas); recepción confirma.",
       "Piscina en la azotea con vistas al mar 09:00–20:00 (planta 8). Spa 10:00–20:00 con reserva. Gimnasio 24 h (planta 2).",
       "Limpieza diaria 09:00–15:00. Avísenos de cualquier avería.",
-      "Playa de Las Canteras (2 min a pie), parque Santa Catalina y Mercado del Puerto (10 min a pie), casco antiguo de Vegueta (15 min en taxi o guagua)."
+      "Playa de Las Canteras (2 min a pie), parque Santa Catalina y Mercado del Puerto (10 min a pie), casco antiguo de Vegueta (15 min en taxi o guagua).",
+      "Promociones de La Barra Hotel (hasta el 31 de marzo de 2027):\n\n1. Sky Bar 2x1: dos cervezas locales o cócteles seleccionados por el precio de uno, todos los días de 18:00 a 19:30 (azotea, planta 8).\n\n2. Spa · Pack Pies y Relax: reflexología podal 40 min + masaje relajante con aceite 50 min por 89 € (antes 105 €), de lunes a jueves, con reserva.\n\n3. Restaurante Atlántico · Cena canaria para dos: papas arrugadas con mojo, queso asado, pescado del día, bienmesabe y botella de vino canario por 59 € para dos personas, de domingo a jueves.\n\n4. Late check-out gratis hasta las 14:00 en estancias de 3 noches o más, según disponibilidad.\n\nPrecios orientativos; recepción confirma cada reserva."
     ],
     fr: [
       "Wi-Fi gratuit. Réseau : LaBarra-Guest. Le mot de passe est sur la carte dans votre chambre.",
@@ -47,7 +49,8 @@ window.KODEDESK = {
       "Transfert aéroport tous les jours, à réserver au moins 6 heures avant. Prix indicatif 40 € par voiture (jusqu’à 3 personnes) ; la réception confirme.",
       "Piscine sur le toit avec vue sur la mer 09:00–20:00 (8e étage). Spa 10:00–20:00 sur réservation. Salle de sport 24 h/24 (2e étage).",
       "Ménage tous les jours 09:00–15:00. Signalez-nous toute panne.",
-      "Plage de Las Canteras (2 min à pied), parc Santa Catalina et Mercado del Puerto (10 min à pied), vieille ville de Vegueta (15 min en taxi ou en bus)."
+      "Plage de Las Canteras (2 min à pied), parc Santa Catalina et Mercado del Puerto (10 min à pied), vieille ville de Vegueta (15 min en taxi ou en bus).",
+      "Offres de La Barra Hotel (jusqu’au 31 mars 2027) :\n\n1. Sky Bar 2x1 : deux bières locales ou cocktails sélectionnés pour le prix d’un, tous les jours de 18:00 à 19:30 (toit, 8e étage).\n\n2. Spa · Pieds & Relax : réflexologie plantaire 40 min + massage relaxant à l’huile 50 min pour 89 € (au lieu de 105 €), du lundi au jeudi, sur réservation.\n\n3. Restaurant Atlántico · Dîner canarien pour deux : papas arrugadas au mojo, fromage canarien grillé, poisson du jour, bienmesabe et une bouteille de vin canarien pour 59 € pour deux, du dimanche au jeudi.\n\n4. Départ tardif offert jusqu’à 14:00 pour les séjours de 3 nuits ou plus, selon disponibilité.\n\nPrix indicatifs ; la réception confirme chaque réservation."
     ]
   }
 };
@@ -86,6 +89,8 @@ button,input{font:inherit;color:inherit}
 #main .hero p{margin:0;font-size:14px;line-height:1.4;opacity:.85}
 .tiles{padding:16px 16px 130px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{min-height:80px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer}
+.tile.promo{grid-column:1/-1;min-height:68px;background:var(--accent);color:var(--on-accent);border-color:transparent}
+.tile.promo svg{color:var(--on-accent)!important}.tile.promo small{color:inherit;opacity:.85}
 .tile b{font-size:14px;font-weight:600}.tile small{font-size:12px;color:var(--muted)}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--gb);width:calc(100% - 2*var(--gap));max-width:480px;padding:10px 16px 16px;border-radius:0 0 var(--r) var(--r);background:#fff;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;z-index:30}
 .bar label{font-size:12px;color:#4A5560;display:flex;align-items:center;gap:6px}
@@ -176,20 +181,20 @@ const C = window.KODEDESK;
 const $ = (s) => document.querySelector(s);
 
 /* ---------- textos ---------- */
-const ICONS = ['M5 12.5a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01','M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-2 6 0 8v10','M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0','M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6','M5 17h14l-1.5-6h-11zM7 17v2M17 17v2M7 11l1.5-4h7l1.5 4','M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0','M14 4l6 6-9 9H5v-6z','M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4'];
+const ICONS = ['M5 12.5a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01','M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-2 6 0 8v10','M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0','M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6','M5 17h14l-1.5-6h-11zM7 17v2M17 17v2M7 11l1.5-4h7l1.5 4','M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0','M14 4l6 6-9 9H5v-6z','M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4','M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01'];
 const T = {
   en:{name:'English',langName:'English',welcome:'Welcome to',tagline:'Your stay, all in one place. 24/7 virtual receptionist.',
-    tiles:[['Wi-Fi','How to connect'],['Breakfast & restaurant','Opening hours'],['Check-in / check-out','Times'],['Room service','Order to your room'],['Transfers','Airport & city'],['Pool, spa & gym','Opening hours'],['Cleaning & repairs','Tell reception'],['Things to see nearby','Recommendations']],
+    tiles:[['Wi-Fi','How to connect'],['Breakfast & restaurant','Opening hours'],['Check-in / check-out','Times'],['Room service','Order to your room'],['Transfers','Airport & city'],['Pool, spa & gym','Opening hours'],['Cleaning & repairs','Tell reception'],['Things to see nearby','Recommendations'],['Offers','4 offers for your stay']],
     chatLabel:'Talk to the virtual receptionist · 24/7',placeholder:'Type your question…',send:'Send',close:'Close',chatTitle:'Virtual receptionist',confirmNote:'Reception confirms every request',
     greet:'Hi! I am the hotel’s virtual receptionist. How can I help you?',ask:'Ask the virtual receptionist',askPrefix:'I have a question about: ',
     connecting:'Connecting…',error:'Sorry, the virtual receptionist is not available right now. Please dial 0 to contact reception.',sent:'✓ Your request has been passed to reception.',hold:'Hold to talk',listening:'Listening… release to send',tapMode:'Listening… tap the microphone again to send',micConnecting:'Connecting the microphone…',micDenied:'The microphone is not available. Please allow it in your browser or type your message.',viaVoice:'Voice message',replyWindow:'Listening… (ends if you stay silent)',voiceEnded:'Voice conversation ended. Tap the microphone to talk again.'},
   es:{name:'Español',langName:'Spanish',welcome:'Bienvenido a',tagline:'Su estancia, en un solo lugar. Recepcionista virtual 24/7.',
-    tiles:[['Wi-Fi','Cómo conectarse'],['Desayuno y restaurante','Horarios'],['Check-in / check-out','Horas'],['Room service','Pedir a la habitación'],['Traslados','Aeropuerto y ciudad'],['Piscina, spa y gym','Horarios'],['Limpieza y averías','Avisar a recepción'],['Qué ver cerca','Recomendaciones']],
+    tiles:[['Wi-Fi','Cómo conectarse'],['Desayuno y restaurante','Horarios'],['Check-in / check-out','Horas'],['Room service','Pedir a la habitación'],['Traslados','Aeropuerto y ciudad'],['Piscina, spa y gym','Horarios'],['Limpieza y averías','Avisar a recepción'],['Qué ver cerca','Recomendaciones'],['Promociones','4 ofertas para su estancia']],
     chatLabel:'Hable con el recepcionista virtual · 24/7',placeholder:'Escriba su pregunta…',send:'Enviar',close:'Cerrar',chatTitle:'Recepcionista virtual',confirmNote:'Recepción confirma todas las solicitudes',
     greet:'¡Hola! Soy el recepcionista virtual del hotel. ¿En qué puedo ayudarle?',ask:'Preguntar al recepcionista virtual',askPrefix:'Tengo una pregunta sobre: ',
     connecting:'Conectando…',error:'Lo sentimos, el recepcionista virtual no está disponible ahora mismo. Por favor, contacte con recepción marcando el 0.',sent:'✓ Su solicitud se ha pasado a recepción.',hold:'Mantenga pulsado para hablar',listening:'Escuchando… suelte para enviar',tapMode:'Escuchando… toque el micrófono otra vez para enviar',micConnecting:'Conectando el micrófono…',micDenied:'El micrófono no está disponible. Permítalo en el navegador o escriba su mensaje.',viaVoice:'Mensaje de voz',replyWindow:'Le escucho… (se cierra si no habla)',voiceEnded:'Conversación de voz finalizada. Pulse el micrófono para volver a hablar.'},
   fr:{name:'Français',langName:'French',welcome:'Bienvenue à',tagline:'Votre séjour, au même endroit. Réceptionniste virtuel 24h/24.',
-    tiles:[['Wi-Fi','Comment se connecter'],['Petit-déjeuner & restaurant','Horaires'],['Arrivée / départ','Heures'],['Room service','Commander en chambre'],['Transferts','Aéroport et ville'],['Piscine, spa & gym','Horaires'],['Ménage & dépannage','Prévenir la réception'],['À voir à proximité','Recommandations']],
+    tiles:[['Wi-Fi','Comment se connecter'],['Petit-déjeuner & restaurant','Horaires'],['Arrivée / départ','Heures'],['Room service','Commander en chambre'],['Transferts','Aéroport et ville'],['Piscine, spa & gym','Horaires'],['Ménage & dépannage','Prévenir la réception'],['À voir à proximité','Recommandations'],['Offres','4 offres pour votre séjour']],
     chatLabel:'Parlez au réceptionniste virtuel · 24h/24',placeholder:'Écrivez votre question…',send:'Envoyer',close:'Fermer',chatTitle:'Réceptionniste virtuel',confirmNote:'La réception confirme chaque demande',
     greet:'Bonjour ! Je suis le réceptionniste virtuel de l’hôtel. Comment puis-je vous aider ?',ask:'Demander au réceptionniste virtuel',askPrefix:'J’ai une question sur : ',
     connecting:'Connexion…',error:'Désolé, le réceptionniste virtuel n’est pas disponible pour le moment. Veuillez composer le 0 pour joindre la réception.',sent:'✓ Votre demande a été transmise à la réception.',hold:'Maintenez pour parler',listening:'Je vous écoute… relâchez pour envoyer',tapMode:'Je vous écoute… touchez à nouveau le micro pour envoyer',micConnecting:'Connexion du micro…',micDenied:'Le micro n’est pas disponible. Autorisez-le dans le navigateur ou écrivez votre message.',viaVoice:'Message vocal',replyWindow:'Je vous écoute… (se ferme si vous ne parlez pas)',voiceEnded:'Conversation vocale terminée. Touchez le micro pour parler à nouveau.'}
@@ -235,10 +240,10 @@ function openMain(code){
   $('#mic').setAttribute('aria-label',t.hold); $('#mic').title=t.hold; $('#rectext').textContent=t.listening; $('#chatclose').setAttribute('aria-label',t.close);
   const tiles=$('#tiles'); tiles.innerHTML='';
   t.tiles.forEach(([label,sub],i)=>{
-    const b=document.createElement('button');b.className='tile';
+    const b=document.createElement('button');b.className=i===8?'tile promo':'tile';
     b.innerHTML=`<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--icon)"><path d="${ICONS[i]}"/></svg><b></b><small></small>`;
     b.querySelector('b').textContent=label; b.querySelector('small').textContent=sub;
-    b.onclick=()=>openTopic(i); tiles.appendChild(b);
+    b.onclick=()=>openTopic(i); if(i===8) tiles.prepend(b); else tiles.appendChild(b);
   });
   resetChat();
 }
