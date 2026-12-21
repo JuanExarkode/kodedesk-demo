@@ -120,6 +120,14 @@ body.locked{overflow:hidden}
 @keyframes pulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.recdot{animation:none}}
 .m.u .via{display:block;font-size:11px;opacity:.8;margin-bottom:2px}
+/* ordenador y tableta: la app como una tarjeta con esquinas redondeadas arriba y abajo */
+@media (min-width:520px) and (min-height:640px){
+  .app{margin:24px auto;min-height:calc(100% - 48px);border-radius:28px;overflow:hidden;box-shadow:0 10px 40px rgba(20,30,40,.14)}
+  .bar{bottom:24px;border-radius:0 0 28px 28px}
+  #sheet{bottom:calc(var(--barh,112px) + 24px);max-height:calc(100% - var(--barh,112px) - 88px)}
+  #chat{top:calc(36px + env(safe-area-inset-top));bottom:calc(var(--barh,112px) + 24px)}
+  .toast{bottom:44px}
+}
 </style>
 </head>
 <body>
