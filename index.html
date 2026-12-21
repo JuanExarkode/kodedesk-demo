@@ -14,6 +14,7 @@ window.KODEDESK = {
   hotelName: "La Barra Hotel",
   accent: "#0E3B5C",                 // color del hotel
   logoUrl: "logo.svg",               // ruta del logo (vacío = recuadro "Hotel logo")
+  heroImage: "hero.jpg",             // foto de fondo de la cabecera (vacío = color liso)
   agentId: "agent_1401m9yy5anqebnbracj4kh1y91s",  // agente de ElevenLabs del hotel
   demoMode: true,                    // true = muestra el aviso para recepción (solo pruebas)
   // Texto de cada ficha, por idioma. Solo información aprobada por el hotel.
@@ -62,6 +63,10 @@ button,input{font:inherit;color:inherit}
 .logo{width:80px;height:80px;border-radius:18px;background:#fff;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:contain;padding:8px}
 .hidden{display:none!important}
+.hero.photo{background-image:linear-gradient(180deg,rgba(var(--accent-rgb),.90) 0%,rgba(var(--accent-rgb),.72) 52%,rgba(var(--accent-rgb),.08) 100%),var(--hero-img);background-size:cover;background-position:center 60%;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+#lang .hero.photo{min-height:340px}
+#main .hero.photo{min-height:300px}
+.hero.photo .logo{box-shadow:0 4px 14px rgba(0,0,0,.25);text-shadow:none}
 /* idioma */
 #lang .hero{padding:28px 24px 20px}
 #lang .hero p{margin:8px 0 0;font-size:15px;opacity:.85}
@@ -202,6 +207,11 @@ const OTHER = ['中文','ខ្មែរ','한국어','日本語','ไทย','T
   const lum = 0.2126*ch[0]+0.7152*ch[1]+0.0722*ch[2];
   const r = document.documentElement.style;
   r.setProperty('--accent',hex); r.setProperty('--on-accent',lum>0.18?'#1B1F24':'#FFFFFF'); r.setProperty('--icon',lum>0.35?'#1B1F24':hex);
+  r.setProperty('--accent-rgb',[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16)).join(','));
+  if (C.heroImage) {
+    r.setProperty('--hero-img',`url("${C.heroImage}")`);
+    document.querySelectorAll('.hero').forEach(h=>h.classList.add('photo'));
+  }
 })();
 document.querySelectorAll('[data-hotel]').forEach(e=>e.textContent=C.hotelName);
 if (C.logoUrl) document.querySelectorAll('[data-logo]').forEach(e=>{e.textContent='';const i=new Image();i.src=C.logoUrl;i.alt=C.hotelName;e.appendChild(i)});
