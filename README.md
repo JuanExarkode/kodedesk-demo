@@ -13,6 +13,7 @@ Demo de la página que abre el huésped al escanear el QR del hotel: elige idiom
 | `index.html` | La página (todo en un archivo). Lo que cambia por hotel está en el bloque `KODEDESK` del principio: nombre, color, logo, foto de cabecera, ID del agente y textos de las 8 fichas en en/es/fr. |
 | `logo.svg` | Logo del hotel. |
 | `hero.jpg` | Foto de fondo de la cabecera. |
+| `img/` | Fotos de las promociones (se guardan aquí, no se enlazan a otras webs, para que se vean siempre). |
 | `agente/prompt.md` | Copia del prompt del agente. |
 | `agente/base-de-conocimiento/` | Copia de los 8 documentos de la base de conocimiento del agente (el 08, promociones, cambia cada semana). |
 
@@ -27,7 +28,7 @@ Demo de la página que abre el huésped al escanear el QR del hotel: elige idiom
 
 Se cambian en tres sitios, con las mismas fechas y las mismas ofertas:
 1. ElevenLabs: documento «KodeDesk Demo Hotel – promotions (FICTIONAL)» (ID 4zT2SoUTETlblrE8n0DX), en inglés; el agente responde en el idioma del huésped.
-2. `index.html`: bloque `promos` dentro de `KODEDESK` (fechas y las 4 promociones en en, es y fr; fotos en `promos.img`, de Unsplash, uso libre).
+2. `index.html`: bloque `promos` dentro de `KODEDESK` (fechas y las 4 promociones en en, es y fr; fotos en `promos.img`, guardadas en la carpeta `img/` del repositorio; las actuales son de Unsplash, uso libre).
 3. `agente/base-de-conocimiento/08-promociones.md` (copia).
 
 Exarkode
