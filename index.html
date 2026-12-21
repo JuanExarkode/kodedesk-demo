@@ -17,6 +17,30 @@ window.KODEDESK = {
   heroImage: "hero.jpg",             // foto de fondo de la cabecera (vacío = color liso)
   agentId: "agent_1401m9yy5anqebnbracj4kh1y91s",  // agente de ElevenLabs del hotel
   demoMode: true,                    // true = muestra el aviso para recepción (solo pruebas)
+  // Promociones de la semana (botón Promociones). Cambian cada lunes: cambiar también el documento «promotions» del agente.
+  promos: {
+    img: [
+      "https://images.unsplash.com/photo-1558383738-8e44bbf6b093?w=800&q=70&fm=jpg&fit=crop&ar=16:9",
+      "https://images.unsplash.com/photo-1675159364615-38e1f6b62282?w=800&q=70&fm=jpg&fit=crop&ar=16:9",
+      "https://images.unsplash.com/photo-1672636401322-b909b15b7c57?w=800&q=70&fm=jpg&fit=crop&ar=16:9",
+      "https://images.unsplash.com/photo-1549638441-b787d2e11f14?w=800&q=70&fm=jpg&fit=crop&ar=16:9"
+    ],
+    en: { title:"Offers of the week", dates:"Monday 21 – Sunday 27 December 2026", more:"More information", ask:"Ask the virtual receptionist", askPrefix:"I have a question about the offer: ", items:[
+      { t:"Sky Bar 2x1", price:"2 drinks for the price of 1", short:"Two local beers or selected cocktails for the price of one, every day 18:00–19:30.", more:"At the Sky Bar on the rooftop (8th floor), with sea views. Same drink, no booking needed. Alcohol only for guests aged 18 or over.", alt:"Cocktails on a rooftop bar" },
+      { t:"Spa · Feet & Relax", price:"EUR 89 (instead of EUR 105)", short:"Foot reflexology 40 min + relaxing oil massage 50 min, Monday to Thursday.", more:"About 1 h 30 min in the Atlántico Spa (3rd floor). Booking required; reception confirms the time. Minimum age 16. Free cancellation up to 4 hours before. If you are pregnant or have a health condition, please mention it when booking.", alt:"Foot massage with oil" },
+      { t:"Canarian dinner for two", price:"EUR 59 for two", short:"Papas arrugadas with mojo, grilled Canarian cheese, fish of the day, bienmesabe and a bottle of Canarian wine.", more:"Atlántico Restaurant (ground floor), Sunday to Thursday, dinner 19:30–23:00. Table booking required; reception confirms. Without wine on request. Tell us about any allergies: the kitchen confirms what can be adapted.", alt:"Glass of white wine and a seafood dish on a terrace" },
+      { t:"Free late check-out", price:"Until 14:00, free", short:"For stays of 3 nights or more, subject to availability.", more:"Ask the virtual receptionist or reception; reception confirms on the day. After 14:00 the usual late check-out prices apply.", alt:"Hotel bed next to a sunny window" } ] },
+    es: { title:"Promociones de la semana", dates:"Del lunes 21 al domingo 27 de diciembre de 2026", more:"Más información", ask:"Preguntar al recepcionista virtual", askPrefix:"Tengo una pregunta sobre la promoción: ", items:[
+      { t:"Sky Bar 2x1", price:"2 consumiciones por el precio de 1", short:"Dos cervezas locales o cócteles seleccionados por el precio de uno, todos los días de 18:00 a 19:30.", more:"En el Sky Bar de la azotea (planta 8), con vistas al mar. Misma bebida, sin reserva. Alcohol solo para mayores de 18 años.", alt:"Cócteles en un bar de azotea" },
+      { t:"Spa · Pack Pies y Relax", price:"89 € (antes 105 €)", short:"Reflexología podal 40 min + masaje relajante con aceite 50 min, de lunes a jueves.", more:"Alrededor de 1 h 30 min en el Atlántico Spa (planta 3). Con reserva; recepción confirma la hora. Edad mínima 16 años. Cancelación gratuita hasta 4 horas antes. Si está embarazada o tiene algún problema de salud, indíquelo al reservar.", alt:"Masaje de pies con aceite" },
+      { t:"Cena canaria para dos", price:"59 € para dos personas", short:"Papas arrugadas con mojo, queso asado, pescado del día, bienmesabe y botella de vino canario.", more:"Restaurante Atlántico (planta baja), de domingo a jueves, cenas de 19:30 a 23:00. Con reserva de mesa; recepción confirma. Sin vino si lo prefiere. Indíquenos cualquier alergia: la cocina confirma qué se puede adaptar.", alt:"Copa de vino blanco y un plato de marisco en una terraza" },
+      { t:"Late check-out gratis", price:"Hasta las 14:00, sin coste", short:"En estancias de 3 noches o más, según disponibilidad.", more:"Pídalo al recepcionista virtual o en recepción; recepción lo confirma el mismo día. Después de las 14:00 se aplican los precios habituales de late check-out.", alt:"Cama de hotel junto a una ventana soleada" } ] },
+    fr: { title:"Offres de la semaine", dates:"Du lundi 21 au dimanche 27 décembre 2026", more:"Plus d’informations", ask:"Demander au réceptionniste virtuel", askPrefix:"J’ai une question sur l’offre : ", items:[
+      { t:"Sky Bar 2x1", price:"2 boissons pour le prix d’1", short:"Deux bières locales ou cocktails sélectionnés pour le prix d’un, tous les jours de 18:00 à 19:30.", more:"Au Sky Bar sur le toit (8e étage), avec vue sur la mer. Même boisson, sans réservation. Alcool réservé aux plus de 18 ans.", alt:"Cocktails sur un bar en terrasse sur le toit" },
+      { t:"Spa · Pieds & Relax", price:"89 € (au lieu de 105 €)", short:"Réflexologie plantaire 40 min + massage relaxant à l’huile 50 min, du lundi au jeudi.", more:"Environ 1 h 30 à l’Atlántico Spa (3e étage). Sur réservation ; la réception confirme l’heure. Âge minimum 16 ans. Annulation gratuite jusqu’à 4 heures avant. Si vous êtes enceinte ou avez un problème de santé, merci de le préciser lors de la réservation.", alt:"Massage des pieds à l’huile" },
+      { t:"Dîner canarien pour deux", price:"59 € pour deux", short:"Papas arrugadas au mojo, fromage canarien grillé, poisson du jour, bienmesabe et une bouteille de vin canarien.", more:"Restaurant Atlántico (rez-de-chaussée), du dimanche au jeudi, dîner de 19:30 à 23:00. Réservation de table ; la réception confirme. Sans vin sur demande. Signalez-nous toute allergie : la cuisine confirme ce qui peut être adapté.", alt:"Verre de vin blanc et plat de fruits de mer en terrasse" },
+      { t:"Départ tardif offert", price:"Jusqu’à 14:00, gratuit", short:"Pour les séjours de 3 nuits ou plus, selon disponibilité.", more:"Demandez-le au réceptionniste virtuel ou à la réception ; la réception confirme le jour même. Après 14:00, les tarifs habituels de départ tardif s’appliquent.", alt:"Lit d’hôtel près d’une fenêtre ensoleillée" } ] }
+  },
   // Texto de cada ficha, por idioma. Solo información aprobada por el hotel.
   info: {
     en: [
@@ -27,8 +51,7 @@ window.KODEDESK = {
       "Airport transfer every day, booking at least 6 hours ahead. Indicative price EUR 40 per car (up to 3 people); reception confirms.",
       "Rooftop pool with sea view 09:00–20:00 (8th floor). Spa 10:00–20:00, booking required. Gym open 24 h (2nd floor).",
       "Housekeeping daily 09:00–15:00. Tell us about anything that needs fixing.",
-      "Las Canteras beach (2 min on foot), Santa Catalina park and the Mercado del Puerto (10 min on foot), Vegueta old town (15 min by taxi or bus).",
-      "Offers of the week at La Barra Hotel (Monday 21 – Sunday 27 December 2026):\n\n1. Sky Bar 2x1: two local beers or selected cocktails for the price of one, every day 18:00–19:30 (rooftop, 8th floor).\n\n2. Spa · Feet & Relax: foot reflexology 40 min + relaxing oil massage 50 min for EUR 89 (instead of EUR 105), Monday to Thursday, booking required.\n\n3. Atlántico Restaurant · Canarian dinner for two: papas arrugadas with mojo, grilled Canarian cheese, fish of the day, bienmesabe and a bottle of Canarian wine for EUR 59 for two, Sunday to Thursday.\n\n4. Free late check-out until 14:00 for stays of 3 nights or more, subject to availability.\n\nIndicative prices; reception confirms every booking."
+      "Las Canteras beach (2 min on foot), Santa Catalina park and the Mercado del Puerto (10 min on foot), Vegueta old town (15 min by taxi or bus)."
     ],
     es: [
       "Wi-Fi gratis. Red: LaBarra-Guest. La contraseña está en la tarjeta de su habitación.",
@@ -38,8 +61,7 @@ window.KODEDESK = {
       "Traslado al aeropuerto todos los días, reservando con al menos 6 horas. Precio orientativo 40 € por coche (hasta 3 personas); recepción confirma.",
       "Piscina en la azotea con vistas al mar 09:00–20:00 (planta 8). Spa 10:00–20:00 con reserva. Gimnasio 24 h (planta 2).",
       "Limpieza diaria 09:00–15:00. Avísenos de cualquier avería.",
-      "Playa de Las Canteras (2 min a pie), parque Santa Catalina y Mercado del Puerto (10 min a pie), casco antiguo de Vegueta (15 min en taxi o guagua).",
-      "Promociones de la semana en La Barra Hotel (del lunes 21 al domingo 27 de diciembre de 2026):\n\n1. Sky Bar 2x1: dos cervezas locales o cócteles seleccionados por el precio de uno, todos los días de 18:00 a 19:30 (azotea, planta 8).\n\n2. Spa · Pack Pies y Relax: reflexología podal 40 min + masaje relajante con aceite 50 min por 89 € (antes 105 €), de lunes a jueves, con reserva.\n\n3. Restaurante Atlántico · Cena canaria para dos: papas arrugadas con mojo, queso asado, pescado del día, bienmesabe y botella de vino canario por 59 € para dos personas, de domingo a jueves.\n\n4. Late check-out gratis hasta las 14:00 en estancias de 3 noches o más, según disponibilidad.\n\nPrecios orientativos; recepción confirma cada reserva."
+      "Playa de Las Canteras (2 min a pie), parque Santa Catalina y Mercado del Puerto (10 min a pie), casco antiguo de Vegueta (15 min en taxi o guagua)."
     ],
     fr: [
       "Wi-Fi gratuit. Réseau : LaBarra-Guest. Le mot de passe est sur la carte dans votre chambre.",
@@ -49,8 +71,7 @@ window.KODEDESK = {
       "Transfert aéroport tous les jours, à réserver au moins 6 heures avant. Prix indicatif 40 € par voiture (jusqu’à 3 personnes) ; la réception confirme.",
       "Piscine sur le toit avec vue sur la mer 09:00–20:00 (8e étage). Spa 10:00–20:00 sur réservation. Salle de sport 24 h/24 (2e étage).",
       "Ménage tous les jours 09:00–15:00. Signalez-nous toute panne.",
-      "Plage de Las Canteras (2 min à pied), parc Santa Catalina et Mercado del Puerto (10 min à pied), vieille ville de Vegueta (15 min en taxi ou en bus).",
-      "Offres de la semaine à La Barra Hotel (du lundi 21 au dimanche 27 décembre 2026) :\n\n1. Sky Bar 2x1 : deux bières locales ou cocktails sélectionnés pour le prix d’un, tous les jours de 18:00 à 19:30 (toit, 8e étage).\n\n2. Spa · Pieds & Relax : réflexologie plantaire 40 min + massage relaxant à l’huile 50 min pour 89 € (au lieu de 105 €), du lundi au jeudi, sur réservation.\n\n3. Restaurant Atlántico · Dîner canarien pour deux : papas arrugadas au mojo, fromage canarien grillé, poisson du jour, bienmesabe et une bouteille de vin canarien pour 59 € pour deux, du dimanche au jeudi.\n\n4. Départ tardif offert jusqu’à 14:00 pour les séjours de 3 nuits ou plus, selon disponibilité.\n\nPrix indicatifs ; la réception confirme chaque réservation."
+      "Plage de Las Canteras (2 min à pied), parc Santa Catalina et Mercado del Puerto (10 min à pied), vieille ville de Vegueta (15 min en taxi ou en bus)."
     ]
   }
 };
@@ -91,7 +112,7 @@ button,input{font:inherit;color:inherit}
 .tile{min-height:80px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer}
 .tile.promo{grid-column:1/-1;min-height:68px;background:var(--accent);color:var(--on-accent);border-color:transparent;align-items:center;justify-content:center;text-align:center}
 .tile.promo svg{display:none}.tile.promo b{font-size:19px;font-weight:700}.tile.promo small{font-size:13px}
-.tile.promo b::after{content:' *';color:#D9B77A;font-weight:800}.tile.promo small{color:inherit;opacity:.85}
+.tile.promo b::before{content:'* ';color:#D9B77A;font-weight:800}.tile.promo small{color:inherit;opacity:.85}
 .tile b{font-size:14px;font-weight:600}.tile small{font-size:12px;color:var(--muted)}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--gb);width:calc(100% - 2*var(--gap));max-width:480px;padding:10px 16px 16px;border-radius:0 0 var(--r) var(--r);background:#fff;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;z-index:30}
 .bar label{font-size:12px;color:#4A5560;display:flex;align-items:center;gap:6px}
@@ -126,6 +147,21 @@ body.locked .app{overflow:hidden}
 @keyframes pulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.recdot{animation:none}}
 .m.u .via{display:block;font-size:11px;opacity:.8;margin-bottom:2px}
+/* promociones */
+#promos{top:var(--gt);bottom:calc(var(--gb) + var(--barh,112px));display:flex;flex-direction:column}
+#promos .sheethead{padding:14px 16px;border-bottom:1px solid #ECEAE4}
+#promos .t1{font-size:17px;font-weight:700}#promos .t2{font-size:12px;color:var(--muted)}
+#promolist{flex:1;overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px}
+.pcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;flex-shrink:0}
+.pcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#E9E7E1}
+.pbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.pbody h3{margin:0;font-size:17px;line-height:1.25}
+.pprice{font-size:15px;font-weight:700;color:var(--icon)}
+.pbody p{margin:0;font-size:14px;line-height:1.45;color:#3A4048}
+.pbody details{border-top:1px solid #ECEAE4;margin-top:4px}
+.pbody summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--icon);cursor:pointer}
+.pbody details p{padding-bottom:8px}
+.pask{height:44px;border-radius:22px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14px;cursor:pointer;margin-top:2px}
 /* ordenador y tableta: más margen y esquinas algo mayores */
 @media (min-width:520px) and (min-height:640px){:root{--gap:24px;--r:28px}}
 </style>
@@ -157,6 +193,11 @@ body.locked .app{overflow:hidden}
     <div class="tiles" id="tiles"></div>
 
     <div class="backdrop hidden" id="backdrop"></div>
+    <div class="sheet hidden" id="promos" role="dialog" aria-labelledby="promotitle">
+      <div class="sheethead"><div><div class="t1" id="promotitle"></div><div class="t2" id="promodates"></div></div><button class="x" id="promoclose">×</button></div>
+      <div id="promolist"></div>
+    </div>
+
     <div class="sheet hidden" id="chat" role="dialog">
       <div class="sheethead"><span class="dot" style="width:10px;height:10px"></span><div><div class="t1" id="chattitle"></div><div class="t2" id="chatnote"></div></div><button class="x" id="chatclose">×</button></div>
       <div id="msgs" aria-live="polite"></div>
@@ -250,11 +291,12 @@ function openMain(code){
 }
 $('#langchip').onclick=()=>{endSession();micState='idle';tapMode=false;$('#main').classList.add('hidden');$('#lang').classList.remove('hidden');closeAll();document.documentElement.lang='en'};
 
-function syncOverlay(){const open=!$('#chat').classList.contains('hidden');$('#backdrop').classList.toggle('hidden',!open);document.body.classList.toggle('locked',open)}
-function closeAll(){$('#chat').classList.add('hidden');syncOverlay()}
+function syncOverlay(){const open=!$('#chat').classList.contains('hidden')||!$('#promos').classList.contains('hidden');$('#backdrop').classList.toggle('hidden',!open);document.body.classList.toggle('locked',open)}
+function closeAll(){$('#chat').classList.add('hidden');$('#promos').classList.add('hidden');syncOverlay()}
 $('#backdrop').onclick=closeAll;
 /* al tocar un botón se abre directamente el chat y el recepcionista virtual da la información aprobada */
 function openTopic(i){
+  if (i===8 && C.promos) { openPromos(); return; }
   const title=t.tiles[i][0], info=(C.info[lang]||[])[i]||'';
   openChat();
   const last=$('#msgs').lastElementChild;
@@ -264,6 +306,27 @@ function openTopic(i){
   d.appendChild(document.createTextNode(info)); $('#msgs').appendChild(d); $('#msgs').scrollTop=1e9;
   history.push('Receptionist ('+title+'): '+info);
 }
+/* promociones: una tarjeta por promoción con foto, más información y acceso al chat */
+function openPromos(){
+  const P=C.promos[lang]; $('#promotitle').textContent=P.title; $('#promodates').textContent=P.dates;
+  $('#promoclose').setAttribute('aria-label',t.close);
+  const list=$('#promolist'); list.innerHTML='';
+  P.items.forEach((it,k)=>{
+    const c=document.createElement('article'); c.className='pcard';
+    c.innerHTML='<img loading="lazy"><div class="pbody"><h3></h3><div class="pprice"></div><p class="pshort"></p><details><summary></summary><p></p></details><button class="pask" type="button"></button></div>';
+    const im=c.querySelector('img'); im.src=C.promos.img[k]; im.alt=it.alt;
+    c.querySelector('h3').textContent=it.t; c.querySelector('.pprice').textContent=it.price; c.querySelector('.pshort').textContent=it.short;
+    c.querySelector('summary').textContent=P.more; c.querySelector('details p').textContent=it.more;
+    const b=c.querySelector('.pask'); b.textContent=P.ask;
+    b.onclick=()=>{ $('#promos').classList.add('hidden'); openChat();
+      const d=add('a',`${it.t} · ${it.price}\n${it.short} ${it.more}`); d.dataset.topic='promo'+k;
+      history.push('Receptionist (offer '+it.t+'): '+it.short+' '+it.more);
+      $('#msg').value=P.askPrefix+it.t; if(typeof toggleSend==='function') toggleSend(); $('#msg').focus(); };
+    list.appendChild(c);
+  });
+  $('#chat').classList.add('hidden'); $('#promos').classList.remove('hidden'); list.scrollTop=0; syncOverlay();
+}
+$('#promoclose').onclick=()=>{$('#promos').classList.add('hidden');syncOverlay()};
 $('#chatclose').onclick=()=>{$('#chat').classList.add('hidden');syncOverlay()};
 $('#msg').addEventListener('focus',openChat);
 
@@ -274,7 +337,7 @@ const NOTICE_START = /-{2,}\s*RECEPTION NOTICE\s*-{2,}/i;
 function add(cls,text,via){const d=document.createElement('div');d.className='m '+cls;if(via){const v=document.createElement('span');v.className='via';v.textContent=via;d.appendChild(v)}d.appendChild(document.createTextNode(text));$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;return d}
 function typing(on){if(on&&!typingEl){typingEl=document.createElement('div');typingEl.className='typing';typingEl.textContent='…';$('#msgs').appendChild(typingEl)}else if(!on&&typingEl){typingEl.remove();typingEl=null}$('#msgs').scrollTop=1e9}
 function resetChat(){$('#msgs').innerHTML='';history=[];add('a',t.greet)}
-function openChat(){$('#chat').classList.remove('hidden');syncOverlay()}
+function openChat(){$('#promos').classList.add('hidden');$('#chat').classList.remove('hidden');syncOverlay()}
 
 function handleAgent(text){
   typing(false); if (convMode==='voice' && !agentSpeaking) setTimeout(()=>{ if(!agentSpeaking) idleCheck(); },1500);
