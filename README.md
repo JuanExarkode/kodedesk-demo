@@ -27,7 +27,7 @@ Demo de la página que abre el huésped al escanear el QR del hotel: elige idiom
 
 Se cambian en tres sitios, con las mismas fechas y las mismas ofertas:
 1. ElevenLabs: documento «KodeDesk Demo Hotel – promotions (FICTIONAL)» (ID 4zT2SoUTETlblrE8n0DX), en inglés; el agente responde en el idioma del huésped.
-2. `index.html`: texto del botón Promociones (último texto de `info` en en, es y fr).
+2. `index.html`: bloque `promos` dentro de `KODEDESK` (fechas y las 4 promociones en en, es y fr; fotos en `promos.img`, de Unsplash, uso libre).
 3. `agente/base-de-conocimiento/08-promociones.md` (copia).
 
 Exarkode
