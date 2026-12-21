@@ -176,15 +176,15 @@ body.locked .app{overflow:hidden}
 <body>
 <div class="app">
 
-  <!-- 1 · Pantalla de idioma (siempre en inglés) -->
+  <!-- 1 · Pantalla de idioma (en inglés; en español o francés si la dirección lleva ?lang=es o ?lang=fr, como en exarkode.com) -->
   <section id="lang">
     <div class="hero">
       <div class="logo" data-logo>Hotel logo</div>
-      <p>Welcome to</p>
+      <p id="langwelcome">Welcome to</p>
       <h1 data-hotel></h1>
     </div>
     <main>
-      <h2>Choose your language</h2>
+      <h2 id="langtitle">Choose your language</h2>
       <div class="grid2" id="langgrid"></div>
     </main>
   </section>
@@ -268,6 +268,12 @@ if (C.logoUrl) document.querySelectorAll('[data-logo]').forEach(e=>{e.textConten
 document.title = C.hotelName + ' · Virtual receptionist';
 
 /* ---------- pantalla de idioma ---------- */
+// Idioma de la primera pantalla: inglés, salvo que la dirección lleve ?lang=es o ?lang=fr (lo usa exarkode.com).
+(function(){
+  const code=new URLSearchParams(location.search).get('lang');
+  const title={es:'Elija su idioma',fr:'Choisissez votre langue'}[code];
+  if(title){ $('#langwelcome').textContent=T[code].welcome; $('#langtitle').textContent=title; }
+})();
 let toastTimer;
 function toast(txt){const t=$('#toast');t.textContent=txt;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),4000)}
 const grid = $('#langgrid');
