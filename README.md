@@ -3,7 +3,24 @@
 Demo de la página que abre el huésped al escanear el QR del hotel: elige idioma, consulta la información del hotel y habla con el recepcionista virtual 24/7 (por texto o nota de voz).
 
 - **Hotel ficticio** («La Barra Hotel», Las Palmas de Gran Canaria). No contiene datos reales de ningún hotel ni huésped.
-- Recepcionista virtual: agente de ElevenLabs de prueba.
-- Página: `index.html` (todo en un archivo). Lo que cambia por hotel está en el bloque `KODEDESK` del principio.
+- Web publicada: https://juanexarkode.github.io/kodedesk-demo/ (GitHub Pages; se actualiza sola en 1–2 minutos con cada cambio guardado en `main`).
+- Recepcionista virtual: agente de ElevenLabs de prueba («KodeDesk – Demo (prueba)»).
+
+## Qué hay en el repositorio
+
+| Ruta | Qué es |
+|---|---|
+| `index.html` | La página (todo en un archivo). Lo que cambia por hotel está en el bloque `KODEDESK` del principio: nombre, color, logo, foto de cabecera, ID del agente y textos de las 8 fichas en en/es/fr. |
+| `logo.svg` | Logo del hotel. |
+| `hero.jpg` | Foto de fondo de la cabecera. |
+| `agente/prompt.md` | Copia del prompt del agente. |
+| `agente/base-de-conocimiento/` | Copia de los 7 documentos de la base de conocimiento del agente. |
+
+## Cómo trabajamos (Juan y Dani)
+
+1. Este repositorio es el sitio común: cualquier cambio de la demo se guarda aquí.
+2. La página se publica sola desde aquí.
+3. El agente vive en ElevenLabs: si se cambia el prompt o la base de conocimiento allí, se actualiza la copia de `agente/` el mismo día, y al revés.
+4. Antes de editar, traer siempre los últimos cambios.
 
 Exarkode
