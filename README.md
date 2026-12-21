@@ -14,7 +14,7 @@ Demo de la página que abre el huésped al escanear el QR del hotel: elige idiom
 | `logo.svg` | Logo del hotel. |
 | `hero.jpg` | Foto de fondo de la cabecera. |
 | `agente/prompt.md` | Copia del prompt del agente. |
-| `agente/base-de-conocimiento/` | Copia de los 7 documentos de la base de conocimiento del agente. |
+| `agente/base-de-conocimiento/` | Copia de los 8 documentos de la base de conocimiento del agente (el 08, promociones, cambia cada semana). |
 
 ## Cómo trabajamos (Juan y Dani)
 
@@ -22,5 +22,12 @@ Demo de la página que abre el huésped al escanear el QR del hotel: elige idiom
 2. La página se publica sola desde aquí.
 3. El agente vive en ElevenLabs: si se cambia el prompt o la base de conocimiento allí, se actualiza la copia de `agente/` el mismo día, y al revés.
 4. Antes de editar, traer siempre los últimos cambios.
+
+## Promociones semanales (cada lunes)
+
+Se cambian en tres sitios, con las mismas fechas y las mismas ofertas:
+1. ElevenLabs: documento «KodeDesk Demo Hotel – promotions (FICTIONAL)» (ID 4zT2SoUTETlblrE8n0DX), en inglés; el agente responde en el idioma del huésped.
+2. `index.html`: texto del botón Promociones (último texto de `info` en en, es y fr).
+3. `agente/base-de-conocimiento/08-promociones.md` (copia).
 
 Exarkode
