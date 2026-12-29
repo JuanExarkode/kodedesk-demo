@@ -8,7 +8,7 @@ const ICONS = {
   clock: "M12 7v5l3.5 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0", pool: "M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2-1.5 4.500-1.500S19 17 21 17M3 21c2 0 2-1.500 4.500-1.500S10 21 12 21s2-1.500 4.500-1.500S19 21 21 21M8 13V5.500a2 2 0 0 1 4 0M16 13V5.500a2 2 0 0 1 4 0M8 9h8",
   pin: "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5", bed: "M3 19V6M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6M7 12a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3",
   dish: "M3 18h18M5 15a7 7 0 0 1 14 0zM12 8V6", table: "M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 21v-7M17 14c-2 0-3-2-3-5s1-6 3-6v11", car: "M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2.500M17 16v2.500M7.500 14h.01M16.500 14h.01",
-  go: "M9 6l6 6-6 6", back: "M15 5l-7 7 7 7", send: "M12 19V5M6 11l6-6 6 6", mic: "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 12a6.500 6.500 0 0 0 13 0M12 18.500V21", ok: "M5 12.500l4.500 4.500L19 7.500", bell: "M4 17h16M6 17a6 6 0 0 1 12 0M12 11V8M10 8h4"
+  go: "M9 6l6 6-6 6", back: "M15 5l-7 7 7 7", send: "M12 19V5M6 11l6-6 6 6", mic: "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 12a6.500 6.500 0 0 0 13 0M12 18.500V21", x: "M6 6l12 12M18 6L6 18", ok: "M5 12.500l4.500 4.500L19 7.500", bell: "M4 17h16M6 17a6 6 0 0 1 12 0M12 11V8M10 8h4"
 };
 const icon = n => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICONS[n]); s.append(p); return s; };
 const now = () => new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", hour12: false });
@@ -28,21 +28,33 @@ for (const code of ["es", "en", "fr"]) {
   const b = el("button", "", T[code].lang); b.type = "button"; b.lang = code; b.append(icon("go"));
   b.onclick = () => choose(code); $("langs").append(b);
 }
+/* information sheet over the guest page */
+let from = null;
+function sheet(title, nodes, opener) { from = opener; $("shT").textContent = title; $("shB").replaceChildren(...nodes); $("sheet").hidden = false; $("shB").scrollTop = 0; $("shX").focus({ preventScroll: true }); }
+function shut() { if ($("sheet").hidden) return; $("sheet").hidden = true; if (from) from.focus({ preventScroll: true }); }
+function ask(label, say) { const b = el("button", "go", label); b.type = "button"; b.onclick = () => write(say); return b; }
+$("shX").append(icon("x")); $("shX").onclick = shut;
+$("sheet").onclick = e => { if (e.target === $("sheet")) shut(); };
+addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+$("offers").onclick = () => sheet(t.offer, H.offers[lang].map(([src, name, text, say]) => { const d = el("div", "deal"), i = el("img"); i.src = src; i.alt = ""; d.append(i, el("b", "", name), el("p", "", text), ask(t.book, say)); return d; }), $("offers"));
 function show(name) {
+  shut();
   for (const s of ["lang", "home", "chat"]) $("s-" + s).hidden = s !== name;
-  $("bar").hidden = name === "lang";
+  $("bar").hidden = name === "lang"; $("talkto").hidden = name !== "home";
 }
 function choose(code) {
   lang = code; t = T[code]; $("phone").lang = code;
-  $("welcome").textContent = t.welcome; $("ask").textContent = t.ask; $("hint").textContent = t.hint; $("infoT").textContent = t.info;
+  $("welcome").textContent = t.welcome;
   $("change").textContent = t.lang; $("change").setAttribute("aria-label", t.change);
   $("cTitle").textContent = t.title; $("cSub").textContent = t.sub; $("hang").textContent = t.hang;
   $("msg").placeholder = t.placeholder; $("msg").setAttribute("aria-label", t.placeholder);
   $("send").setAttribute("aria-label", t.send); $("mic").setAttribute("aria-label", t.talk); $("back").setAttribute("aria-label", t.back);
-  $("acts").replaceChildren(...t.actions.map(([ic, label, say]) => { const b = el("button"); b.type = "button"; b.append(icon(ic), el("span", "", label), icon("go")); b.onclick = () => write(say); return b; }));
-  const [name, text, say] = H.offer[code], book = el("button", "", t.book); book.type = "button"; book.onclick = () => write(say);
-  $("offer").replaceChildren(el("small", "", t.offer), el("b", "", name), el("p", "", text), book);
-  $("infos").replaceChildren(...H.info[code].map(([ic, label, body]) => { const d = el("details"), s = el("summary"); d.name = "info"; s.append(icon(ic), el("span", "", label)); d.append(s, el("p", "", body)); return d; }));
+  $("talkto").textContent = t.talkTo; $("shX").setAttribute("aria-label", t.close);
+  $("offers").replaceChildren(el("b", "", t.offer), el("span", "", t.offerSub));
+  $("tiles").replaceChildren(...H.info[code].map(([ic, name, line, text, label, say]) => {
+    const b = el("button"); b.type = "button"; b.append(icon(ic), el("b", "", name), el("span", "", line));
+    b.onclick = () => sheet(name, [...text.map(x => el("p", "", x)), ask(label, say)], b); return b;
+  }));
   if (!history.length) $("msgs").replaceChildren(el("div", "m a", t.hello));
   show("home");
 }
@@ -189,7 +201,7 @@ function draw() {
 }
 function deskLang(code) {
   desk = code; const d = D[code]; $("desk").lang = code; document.documentElement.lang = code;
-  $("dTitle").textContent = `${d.title} ${H.name}`; $("gLabel").textContent = d.guest; $("gLine").textContent = d.guestLine; $("rLabel").textContent = d.desk; $("rLine").textContent = d.line; $("note").textContent = d.note; $("reset").textContent = d.reset;
+  $("dTitle").textContent = `${d.title} ${H.name}`; $("gLine").textContent = "* " + d.guestLine; $("rLine").textContent = "* " + d.line; $("note").textContent = d.note; $("reset").textContent = d.reset;
   document.querySelector("[data-go=guest]").textContent = d.guest; document.querySelector("[data-go=desk] span").textContent = d.desk;
   $("dlang").replaceChildren(...Object.keys(D).map(c => { const b = el("button", "", c.toUpperCase()); b.type = "button"; b.setAttribute("aria-label", T[c].lang); b.setAttribute("aria-pressed", c === code); b.onclick = () => { deskLang(c); if (session) session.sendContextualUpdate(`The reception language for notices is now ${{ es: "Spanish", en: "English", fr: "French" }[c]}.`); }; return b; }));
   draw();
@@ -204,5 +216,9 @@ function restart() {
 }
 $("reset").onclick = restart;
 addEventListener("pagehide", close);
+/* the phone keeps real phone proportions: it is drawn at 340 x 716 and scaled to the window height */
+const fit = () => document.documentElement.style.setProperty("--z", Math.max(.6, Math.min(1.2, (innerHeight - 58) / 716)).toFixed(3));
+addEventListener("resize", fit); fit();
+document.body.dataset.monitor = new URLSearchParams(location.search).get("monitor") || "0";
 deskLang(desk); view("guest"); restart();
 })();

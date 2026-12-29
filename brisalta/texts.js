@@ -1,8 +1,6 @@
 window.TEXTS = {
   es: {
-    lang: "Español", welcome: "Bienvenido", ask: "¿Qué necesita?", hint: "Escríbalo o dígalo. Le atendemos a cualquier hora.",
-    actions: [["bed", "Pedir algo para la habitación", "Necesito algo para la habitación."], ["dish", "Pedir comida", "Quiero pedir comida a la habitación."], ["table", "Reservar mesa", "Quiero reservar una mesa en el restaurante."], ["car", "Traslado o taxi", "Necesito un traslado al aeropuerto."]],
-    info: "Información del hotel", offer: "Esta semana", book: "Reservar",
+    lang: "Español", welcome: "Bienvenido", offer: "Ofertas de la semana", offerSub: "Cena y spa a mejor precio", close: "Cerrar", talkTo: "Recepcionista virtual, 24 horas", book: "Reservar",
     placeholder: "Escriba su mensaje", send: "Enviar", talk: "Hablar", back: "Volver", change: "Cambiar idioma",
     title: "Recepcionista virtual", sub: "Asistente de IA. Recepción confirma cada solicitud.",
     hello: "Hola, soy el recepcionista virtual. ¿En qué puedo ayudarle?",
@@ -11,9 +9,7 @@ window.TEXTS = {
     error: "El recepcionista virtual no está disponible ahora. Marque el 0 para hablar con recepción.", mic: "No hay acceso al micrófono. Permítalo en el navegador o escriba su mensaje."
   },
   en: {
-    lang: "English", welcome: "Welcome", ask: "What do you need?", hint: "Type it or say it. We are here at any hour.",
-    actions: [["bed", "Something for the room", "I need something for my room."], ["dish", "Order food", "I would like to order food to my room."], ["table", "Book a table", "I would like to book a table at the restaurant."], ["car", "Transfer or taxi", "I need a transfer to the airport."]],
-    info: "Hotel information", offer: "This week", book: "Book",
+    lang: "English", welcome: "Welcome", offer: "Offers of the week", offerSub: "Dinner and spa at a better price", close: "Close", talkTo: "Virtual receptionist, 24 hours", book: "Book",
     placeholder: "Type your message", send: "Send", talk: "Talk", back: "Back", change: "Change language",
     title: "Virtual receptionist", sub: "AI assistant. Reception confirms every request.",
     hello: "Hello, I am the virtual receptionist. How can I help you?",
@@ -22,9 +18,7 @@ window.TEXTS = {
     error: "The virtual receptionist is not available right now. Please dial 0 for reception.", mic: "There is no access to the microphone. Allow it in the browser or type your message."
   },
   fr: {
-    lang: "Français", welcome: "Bienvenue", ask: "De quoi avez-vous besoin ?", hint: "Écrivez ou parlez. Nous vous répondons à toute heure.",
-    actions: [["bed", "Quelque chose pour la chambre", "J’ai besoin de quelque chose pour ma chambre."], ["dish", "Commander à manger", "Je voudrais commander à manger dans ma chambre."], ["table", "Réserver une table", "Je voudrais réserver une table au restaurant."], ["car", "Transfert ou taxi", "J’ai besoin d’un transfert à l’aéroport."]],
-    info: "Informations sur l’hôtel", offer: "Cette semaine", book: "Réserver",
+    lang: "Français", welcome: "Bienvenue", offer: "Offres de la semaine", offerSub: "Dîner et spa à meilleur prix", close: "Fermer", talkTo: "Réceptionniste virtuel, 24 h sur 24", book: "Réserver",
     placeholder: "Écrivez votre message", send: "Envoyer", talk: "Parler", back: "Retour", change: "Changer de langue",
     title: "Réceptionniste virtuel", sub: "Assistant IA. La réception confirme chaque demande.",
     hello: "Bonjour, je suis le réceptionniste virtuel. Comment puis-je vous aider ?",

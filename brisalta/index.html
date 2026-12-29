@@ -19,8 +19,8 @@
 </header>
 
 <main class="stage">
-  <section class="side guest" aria-labelledby="gLabel">
-  <div class="label"><h2 id="gLabel"></h2><p id="gLine"></p></div>
+  <section class="side guest" aria-labelledby="gLine">
+  <p class="label" id="gLine"></p>
   <div class="handset"><div class="phone" id="phone">
     <div class="screen welcome" id="s-lang">
       <div class="hotel"><h1 data-name></h1><p data-town></p></div>
@@ -30,9 +30,8 @@
     <div class="screen home" id="s-home" hidden>
       <div class="scroll">
         <div class="cover"><button type="button" class="pill" id="change"></button><div><p id="welcome"></p><h2 data-name></h2></div></div>
-        <div class="need"><h3 id="ask"></h3><p id="hint"></p><div class="acts" id="acts"></div></div>
-        <div class="offer" id="offer"></div>
-        <div class="infos"><h3 id="infoT"></h3><div id="infos"></div></div>
+        <button type="button" class="offers" id="offers"></button>
+        <div class="tiles" id="tiles"></div>
       </div>
     </div>
 
@@ -42,16 +41,18 @@
     </div>
 
     <div class="call" id="call" hidden><span class="wave"><i></i><i></i><i></i><i></i></span><b id="callT" role="status"></b><button type="button" id="hang"></button></div>
+    <p class="talkto" id="talkto" hidden></p>
     <form class="bar" id="bar" hidden>
       <input id="msg" autocomplete="off" enterkeyhint="send" maxlength="500">
       <button type="submit" class="ic send" id="send"></button>
       <button type="button" class="ic mic" id="mic"></button>
     </form>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="paper"><div class="shead"><h3 id="shT"></h3><button type="button" class="ic" id="shX"></button></div><div id="shB"></div></div></div>
   </div></div>
   </section>
 
-  <section class="side hotel-side" aria-labelledby="rLabel">
-  <div class="label"><h2 id="rLabel"></h2><p id="rLine"></p></div>
+  <section class="side hotel-side" aria-labelledby="rLine">
+  <p class="label" id="rLine"></p>
   <div class="monitor"><div class="desk" id="desk">
     <div class="dhead"><h3 id="dTitle"></h3>
       <div class="dlang" id="dlang"></div></div>
