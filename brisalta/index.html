@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>KODEDESK, Hotel Brisalta</title>
+<link rel="icon" href="img/exarkode-x.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="guest">
+<header class="top">
+  <strong class="mark">KODEDESK</strong>
+  <nav class="views">
+    <button type="button" data-go="guest"></button>
+    <button type="button" data-go="desk"><span></span><i id="badge" hidden></i></button>
+  </nav>
+  <img class="exa" src="img/exarkode-white.png" alt="Exarkode">
+</header>
+
+<main class="stage">
+  <section class="phone" id="phone" aria-label="Guest page">
+    <div class="screen welcome" id="s-lang">
+      <div class="hotel"><h1 data-name></h1><p data-town></p></div>
+      <div class="langs" id="langs"></div>
+    </div>
+
+    <div class="screen home" id="s-home" hidden>
+      <div class="scroll">
+        <div class="cover"><button type="button" class="pill" id="change"></button><div><p id="welcome"></p><h2 data-name></h2></div></div>
+        <div class="need"><h3 id="ask"></h3><p id="hint"></p><div class="acts" id="acts"></div></div>
+        <div class="offer" id="offer"></div>
+        <div class="infos"><h3 id="infoT"></h3><div id="infos"></div></div>
+      </div>
+    </div>
+
+    <div class="screen chat" id="s-chat" hidden>
+      <div class="chead"><button type="button" class="ic" id="back"></button><div><b id="cTitle"></b><small id="cSub"></small></div></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+    </div>
+
+    <div class="call" id="call" hidden><span class="wave"><i></i><i></i><i></i><i></i></span><b id="callT" role="status"></b><button type="button" id="hang"></button></div>
+    <form class="bar" id="bar" hidden>
+      <input id="msg" autocomplete="off" enterkeyhint="send" maxlength="500">
+      <button type="submit" class="ic send" id="send"></button>
+      <button type="button" class="ic mic" id="mic"></button>
+    </form>
+  </section>
+
+  <section class="desk" id="desk">
+    <div class="dhead"><div><h2 id="dTitle"></h2><p id="dLine"></p></div>
+      <div class="dlang" id="dlang"></div></div>
+    <dl class="nums" id="nums"></dl>
+    <div class="list" id="list"></div>
+    <footer><span id="note"></span><button type="button" id="reset"></button></footer>
+  </section>
+</main>
+<script src="hotel.js"></script>
+<script src="texts.js"></script>
+<script src="lib/elevenlabs-1.45.0.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
