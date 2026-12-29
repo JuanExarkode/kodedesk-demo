@@ -3,7 +3,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--black);color:var(--text);font:500 16px/1.45 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{background:linear-gradient(rgba(11,10,9,.72),rgba(11,10,9,.3) 20%,rgba(11,10,9,0) 45%),url(img/reception.jpg) 50% 100%/cover var(--black);color:var(--text);font:500 16px/1.45 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -13,10 +13,25 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 .exa{height:20px;width:auto;margin-left:auto}
 .views{display:none}
 
-.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:4px clamp(16px,3vw,44px) 28px;max-width:1480px;width:100%;margin:auto}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);gap:clamp(28px,7vw,130px);padding:4px clamp(16px,3vw,44px) 22px;max-width:1440px;width:100%;margin:0 auto}
+.side{display:flex;flex-direction:column;min-height:0}
+.label{padding:0 4px 12px;text-shadow:0 1px 10px #000}
+.label h2{font-size:24px;line-height:1.15;font-weight:700}.label p{font-size:15px;color:#e9dfd4}
+
+/* the guest's phone: plain, no particular brand */
+.handset{position:relative;flex:1;min-height:0;max-height:800px;padding:30px 9px 26px;border-radius:30px;background:#34302d;box-shadow:inset 0 0 0 2px #6d655e,0 24px 50px rgba(0,0,0,.6)}
+.handset::before{content:"";position:absolute;top:13px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:#0d0c0b}
+.handset::after{content:"";position:absolute;right:-4px;top:120px;width:4px;height:64px;border-radius:0 3px 3px 0;background:#6d655e}
+
+/* the reception computer */
+.hotel-side{padding-bottom:4px}
+.monitor{flex:1;min-height:0;max-height:720px;display:flex;padding:12px 12px 26px;border-radius:16px;background:#34302d;box-shadow:inset 0 0 0 2px #6d655e,0 24px 60px rgba(0,0,0,.6)}
+.stand{flex:none;height:52px;position:relative}
+.stand::before{content:"";position:absolute;left:50%;top:0;width:110px;height:42px;margin-left:-55px;background:linear-gradient(#1d1a18,#4a443f)}
+.stand::after{content:"";position:absolute;left:50%;bottom:0;width:270px;height:12px;margin-left:-135px;border-radius:6px 6px 3px 3px;background:#6d655e;box-shadow:0 10px 18px rgba(0,0,0,.7)}
 
 /* guest */
-.phone{position:relative;background:#fff;color:var(--ink);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;color-scheme:light;height:100%;max-height:860px}
+.phone{position:relative;background:#fff;color:var(--ink);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;color-scheme:light;height:100%}
 .screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .welcome,.cover{background:linear-gradient(180deg,rgba(11,10,9,.5),rgba(11,10,9,.05) 40%,rgba(11,10,9,.88)),var(--photo) 66% 50%/cover;color:#fff}
 .welcome{justify-content:space-between;padding:44px 26px 28px}
@@ -67,15 +82,14 @@ details p{padding:0 0 16px 36px;color:#4a413a;font-size:15px}
 @keyframes w{to{height:24px}}
 
 /* reception */
-.desk{display:flex;flex-direction:column;min-height:0;max-height:860px}
-.dhead{display:flex;gap:24px;justify-content:space-between;align-items:flex-start}
-.dhead h2{font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
-.dhead p{color:var(--soft);margin-top:8px;max-width:46ch}
+.desk{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--black);border-radius:6px;padding:20px 24px 10px}
+.dhead{display:flex;gap:24px;justify-content:space-between;align-items:center}
+.dhead h3{font-size:clamp(22px,2.3vw,32px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .dlang{display:flex;gap:2px;flex:none}
 .dlang button{min-width:44px;height:44px;border-radius:22px;font-weight:600;font-size:14px;color:var(--soft)}
 .dlang button[aria-pressed=true]{background:var(--text);color:var(--black)}
-.nums{display:flex;gap:clamp(24px,5vw,64px);padding:24px 0 20px}
-.nums div{display:flex;align-items:baseline;gap:10px}.nums dd{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.nums dt{color:var(--soft);font-size:15px;order:2}
+.nums{display:flex;gap:clamp(24px,5vw,64px);padding:14px 0 16px}
+.nums div{display:flex;align-items:baseline;gap:10px}.nums dd{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.nums dt{color:var(--soft);font-size:15px;order:2}
 .nums .hot dd{color:var(--red)}
 .list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .req{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 20px;background:var(--card);border-radius:20px;padding:20px 22px;flex:none}
@@ -103,8 +117,10 @@ details p{padding:0 0 16px 36px;color:#4a413a;font-size:15px}
   .views [aria-pressed=true]{background:var(--text);color:var(--black)}
   #badge{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;background:var(--orange);color:var(--black);font:700 13px/1 Montserrat,sans-serif}
   .stage{display:block;padding:0;min-height:0;overflow:hidden}
-  .phone{border-radius:24px 24px 0 0;max-height:none}.desk{height:100%;max-height:none;padding:12px 16px 16px}
-  body[data-view=guest] .desk,body[data-view=desk] .phone{display:none}
+  .label,.stand,.handset::before,.handset::after{display:none}.side{height:100%;padding:0}
+  .handset{max-height:none;padding:0;border-radius:0;background:none;box-shadow:none}.phone{border-radius:24px 24px 0 0}
+  .monitor{max-height:none;margin:0 10px 14px;padding:8px 8px 16px}.desk{padding:14px 14px 8px}
+  body[data-view=guest] .hotel-side,body[data-view=desk] .guest{display:none}
   .nums{gap:18px;padding:18px 0 14px}.nums div{flex-direction:column;gap:4px;flex:1}.nums dd{font-size:32px}.nums dt{font-size:14px;line-height:1.25}
   .req{grid-template-columns:minmax(0,1fr);padding:16px 18px}.do,.state{grid-column:1}.dhead{gap:8px}
   .desk footer{font-size:13px}.desk footer button{flex:none}

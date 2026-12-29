@@ -70,12 +70,18 @@ function open(kind) {
     onMessage: m => {
       if (!live() || !m.message) return;
       const guest = (m.role || m.source) === "user";
-      if (guest) { if (mode === "voice") { bubble("u", m.message); history.push("Guest: " + m.message); wait(true); } return; }
+      if (guest) { if (mode === "voice") { if (!speaking) heard(); bubble("u", m.message); history.push("Guest: " + m.message); wait(true); } return; }
+      if (mode === "voice" && !speaking) setTimeout(() => { if (live() && !speaking) replyWindow(); }, 1500);
       wait(false); bubble("a", m.message.trim()); history.push("Receptionist: " + m.message.trim());
     },
-    onModeChange: m => { if (live() && mode === "voice") callState(m.mode === "speaking" ? "speaking" : "listening"); },
+    onModeChange: m => {
+      if (!live() || mode !== "voice") return;
+      const was = speaking; speaking = m.mode === "speaking";
+      if (speaking) { clearTimers(); callState("speaking"); }
+      else if (was) { awaiting = false; replyWindow(); }
+    },
     onError: e => console.error("KODEDESK", e),
-    onDisconnect: () => { if (!live()) return; const was = mode; run++; session = opening = mode = null; wait(false); $("call").hidden = true; if (was === "voice") bubble("s", t.ended); }
+    onDisconnect: () => { if (!live()) return; const was = mode; run++; stopVoice(); session = opening = mode = null; wait(false); $("call").hidden = true; if (was === "voice") bubble("s", t.ended); }
   };
   if (kind === "text") { options.textOnly = true; options.overrides.conversation = { textOnly: true }; }
   opening = window.ElevenLabs.Conversation.startSession(options).then(s => {
@@ -88,7 +94,26 @@ function open(kind) {
   }).catch(e => { if (live()) { opening = session = mode = null; } throw e; });
   return opening;
 }
-function close() { run++; const s = session; session = opening = mode = null; wait(false); $("call").hidden = true; if (s) Promise.resolve(s.endSession()).catch(() => {}); }
+function close() { run++; stopVoice(); const s = session; session = opening = mode = null; wait(false); $("call").hidden = true; if (s) Promise.resolve(s.endSession()).catch(() => {}); }
+
+/* A voice conversation is a short call. The microphone closes by itself:
+   8 s without a first word, 5 s of silence after the receptionist speaks, or 10 s without an answer.
+   To talk again, the guest taps the microphone. Same times as the first KODEDESK demo. */
+const FIRST_WORDS = 8000, SILENCE = 5000, NO_ANSWER = 10000, SPEECH_LEVEL = 0.08;
+let speaking = false, awaiting = false, idle = null, poll = null;
+function clearTimers() { clearTimeout(idle); clearInterval(poll); idle = poll = null; }
+function stopVoice() { clearTimers(); speaking = awaiting = false; }
+function hangUp() { if (!session || mode !== "voice") return; close(); bubble("s", t.ended); }
+function closeIn(ms) { clearTimeout(idle); idle = setTimeout(hangUp, ms); }
+function onVoice(fn) {                 // calls fn when the guest is heard for about 0.3 s
+  let hits = 0; clearInterval(poll);
+  poll = setInterval(() => { const v = session && session.getInputVolume ? session.getInputVolume() : 0; if (v > SPEECH_LEVEL) { if (++hits >= 3) { hits = 0; fn(); } } else hits = 0; }, 100);
+}
+function heard() { if (!session || mode !== "voice") return; awaiting = true; callState("listening"); closeIn(NO_ANSWER); onVoice(() => closeIn(NO_ANSWER)); }
+function replyWindow() {
+  if (!session || mode !== "voice" || speaking || (awaiting && idle)) return;
+  awaiting = false; callState("window"); closeIn(SILENCE); onVoice(heard);
+}
 
 async function write(text) {
   text = text.trim(); if (!text) return;
@@ -110,7 +135,8 @@ $("mic").onclick = async () => {
     (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(x => x.stop());
     if ($("call").hidden) return;       // cancelled while asking for permission
     const ready = open("voice"); callState("connecting");
-    await ready; callState("listening");
+    await ready;
+    if (!speaking) { callState("listening"); closeIn(FIRST_WORDS); onVoice(heard); }
   } catch (e) {
     if (e.message === "replaced") return;
     console.error("KODEDESK", e); $("call").hidden = true;
@@ -163,7 +189,7 @@ function draw() {
 }
 function deskLang(code) {
   desk = code; const d = D[code]; $("desk").lang = code; document.documentElement.lang = code;
-  $("dTitle").textContent = `${d.title} ${H.name}`; $("dLine").textContent = d.line; $("note").textContent = d.note; $("reset").textContent = d.reset;
+  $("dTitle").textContent = `${d.title} ${H.name}`; $("gLabel").textContent = d.guest; $("gLine").textContent = d.guestLine; $("rLabel").textContent = d.desk; $("rLine").textContent = d.line; $("note").textContent = d.note; $("reset").textContent = d.reset;
   document.querySelector("[data-go=guest]").textContent = d.guest; document.querySelector("[data-go=desk] span").textContent = d.desk;
   $("dlang").replaceChildren(...Object.keys(D).map(c => { const b = el("button", "", c.toUpperCase()); b.type = "button"; b.setAttribute("aria-label", T[c].lang); b.setAttribute("aria-pressed", c === code); b.onclick = () => { deskLang(c); if (session) session.sendContextualUpdate(`The reception language for notices is now ${{ es: "Spanish", en: "English", fr: "French" }[c]}.`); }; return b; }));
   draw();

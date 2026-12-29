@@ -19,7 +19,9 @@
 </header>
 
 <main class="stage">
-  <section class="phone" id="phone" aria-label="Guest page">
+  <section class="side guest" aria-labelledby="gLabel">
+  <div class="label"><h2 id="gLabel"></h2><p id="gLine"></p></div>
+  <div class="handset"><div class="phone" id="phone">
     <div class="screen welcome" id="s-lang">
       <div class="hotel"><h1 data-name></h1><p data-town></p></div>
       <div class="langs" id="langs"></div>
@@ -45,14 +47,19 @@
       <button type="submit" class="ic send" id="send"></button>
       <button type="button" class="ic mic" id="mic"></button>
     </form>
+  </div></div>
   </section>
 
-  <section class="desk" id="desk">
-    <div class="dhead"><div><h2 id="dTitle"></h2><p id="dLine"></p></div>
+  <section class="side hotel-side" aria-labelledby="rLabel">
+  <div class="label"><h2 id="rLabel"></h2><p id="rLine"></p></div>
+  <div class="monitor"><div class="desk" id="desk">
+    <div class="dhead"><h3 id="dTitle"></h3>
       <div class="dlang" id="dlang"></div></div>
     <dl class="nums" id="nums"></dl>
     <div class="list" id="list"></div>
     <footer><span id="note"></span><button type="button" id="reset"></button></footer>
+  </div></div>
+  <div class="stand" aria-hidden="true"></div>
   </section>
 </main>
 <script src="hotel.js"></script>
