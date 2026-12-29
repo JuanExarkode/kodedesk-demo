@@ -201,7 +201,7 @@ function draw() {
 }
 function deskLang(code) {
   desk = code; const d = D[code]; $("desk").lang = code; document.documentElement.lang = code;
-  $("dTitle").textContent = `${d.title} ${H.name}`; $("gLine").textContent = "* " + d.guestLine; $("rLine").textContent = "* " + d.line; $("note").textContent = d.note; $("reset").textContent = d.reset;
+  $("dTitle").textContent = `${d.title} ${H.name}`; $("tagline").textContent = d.tagline; $("gLine").textContent = "* " + d.guestLine; $("rLine").textContent = "* " + d.line; $("note").textContent = d.note; $("reset").textContent = d.reset;
   document.querySelector("[data-go=guest]").textContent = d.guest; document.querySelector("[data-go=desk] span").textContent = d.desk;
   $("dlang").replaceChildren(...Object.keys(D).map(c => { const b = el("button", "", c.toUpperCase()); b.type = "button"; b.setAttribute("aria-label", T[c].lang); b.setAttribute("aria-pressed", c === code); b.onclick = () => { deskLang(c); if (session) session.sendContextualUpdate(`The reception language for notices is now ${{ es: "Spanish", en: "English", fr: "French" }[c]}.`); }; return b; }));
   draw();
@@ -216,8 +216,10 @@ function restart() {
 }
 $("reset").onclick = restart;
 addEventListener("pagehide", close);
-/* the phone keeps real phone proportions: it is drawn at 340 x 716 and scaled to the window height */
-const fit = () => document.documentElement.style.setProperty("--z", Math.max(.6, Math.min(1.2, (innerHeight - 58) / 716)).toFixed(3));
+/* The phone and the monitor are one drawing, 1450 x 716, scaled as a whole, so they look the same on every screen.
+   52 px above and below and 65 px at the sides stay free around it. The strips above (at least 42 px)
+   and below (at least 32 px) take up whatever height is left. */
+const fit = () => document.documentElement.style.setProperty("--z", Math.max(.45, Math.min(innerWidth / 1580, (innerHeight - 42 - 32) / 820)).toFixed(4));
 addEventListener("resize", fit); fit();
 document.body.dataset.monitor = new URLSearchParams(location.search).get("monitor") || "1";
 deskLang(desk); view("guest"); restart();

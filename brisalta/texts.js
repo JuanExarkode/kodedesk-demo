@@ -29,7 +29,7 @@ window.TEXTS = {
 };
 window.DESK = {
   es: {
-    guest: "Huésped", desk: "Recepción", title: "Recepción", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
+    guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas, en español, inglés y francés", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
     pending: "Por atender", urgent: "Urgentes", done: "Resueltas", room: "Habitación", example: "Ejemplo", isUrgent: "Urgente",
     confirm: "Confirmar", decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
     langs: { es: "Español", en: "Inglés", fr: "Francés", other: "Otro idioma" },
@@ -37,7 +37,7 @@ window.DESK = {
     samples: [["transfer", "305", "fr", "Traslado al aeropuerto a las 06:00", "Dos personas, tres maletas. Un coche, precio orientativo 35 euros.", "NORMAL"], ["housekeeping", "112", "en", "Una almohada extra, firme", "Para esta noche, antes de las 22:00.", "NORMAL", "confirmed"]]
   },
   en: {
-    guest: "Guest", desk: "Reception", title: "Reception", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
+    guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist in Spanish, English and French", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
     pending: "To handle", urgent: "Urgent", done: "Resolved", room: "Room", example: "Example", isUrgent: "Urgent",
     confirm: "Confirm", decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
     langs: { es: "Spanish", en: "English", fr: "French", other: "Other language" },
@@ -45,7 +45,7 @@ window.DESK = {
     samples: [["transfer", "305", "fr", "Airport transfer at 06:00", "Two people, three suitcases. One car, indicative price 35 euros.", "NORMAL"], ["housekeeping", "112", "en", "One extra pillow, firm", "For tonight, before 22:00.", "NORMAL", "confirmed"]]
   },
   fr: {
-    guest: "Client", desk: "Réception", title: "Réception", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
+    guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24, en espagnol, anglais et français", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
     pending: "À traiter", urgent: "Urgentes", done: "Traitées", room: "Chambre", example: "Exemple", isUrgent: "Urgent",
     confirm: "Confirmer", decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
     langs: { es: "Espagnol", en: "Anglais", fr: "Français", other: "Autre langue" },
