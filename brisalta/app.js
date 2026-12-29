@@ -219,6 +219,6 @@ addEventListener("pagehide", close);
 /* the phone keeps real phone proportions: it is drawn at 340 x 716 and scaled to the window height */
 const fit = () => document.documentElement.style.setProperty("--z", Math.max(.6, Math.min(1.2, (innerHeight - 58) / 716)).toFixed(3));
 addEventListener("resize", fit); fit();
-document.body.dataset.monitor = new URLSearchParams(location.search).get("monitor") || "0";
+document.body.dataset.monitor = new URLSearchParams(location.search).get("monitor") || "1";
 deskLang(desk); view("guest"); restart();
 })();
