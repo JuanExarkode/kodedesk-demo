@@ -4,9 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<script>
+/* version 7: if the browser shows a saved, older page, load the newest one */
+fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
+  const n = parseInt(x, 10), u = new URL(location.href);
+  if (n > 7 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+}).catch(() => {});
+</script>
 <title>KODEDESK, Hotel Brisalta</title>
 <link rel="icon" href="img/exarkode-x.svg">
-<link rel="stylesheet" href="styles.css?v=6">
+<style>
+@font-face{font-family:Montserrat;src:url(lib/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--gold:#f8bd62;--orange:#faa046;--black:#0b0a09;--wood:#1b1410;--card:#17130f;--line:#352a21;--text:#f7f2ec;--soft:#b9ada1;--ink:#1a1512;--mute:#6a5f56;--red:#ff8a70;--green:#83d391}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(rgba(11,10,9,.72),rgba(11,10,9,.3) 45%),url(img/reception.jpg) 50% 100%/cover var(--black);color:var(--text);font:500 16px/1.45 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{display:flex;align-items:center;gap:20px}
+.mark{font-weight:800;font-size:26px;line-height:1.2;color:var(--gold);letter-spacing:-.01em}
+.exa{height:20px;width:auto;margin-left:auto}
+.views,.tag-line,.notes{display:none}
+.side{display:flex;flex-direction:column;min-height:0}
+@media(min-width:1001px){
+  /* sizes of the phone (--pw x 716) and the monitor (--mw x --mh); --sw is the total width */
+  body{--pw:326;--mw:1060;--mh:610;--sw:1450}
+  /* upper strip, scene, lower strip */
+  body{display:grid;grid-template-rows:minmax(42px,1fr) auto minmax(32px,1fr);background:var(--black)}
+  .top,.notes{width:calc(1px*var(--sw)*var(--z,.8));margin:0 auto}
+  .top{display:grid;grid-template-columns:1fr auto 1fr}.exa{justify-self:end}
+  .tag-line{display:block;font-size:14px;color:var(--soft);white-space:nowrap}
+  .notes{display:grid;grid-template-columns:calc(1px*var(--pw)*var(--z,.8)) calc(64px*var(--z,.8)) 1fr;align-items:center;font-size:min(13px,calc(17px*var(--z,.8)));color:var(--soft);white-space:nowrap}.notes p:last-child{grid-column:3}
+  .stage{overflow:hidden;background:linear-gradient(rgba(11,10,9,.25),rgba(11,10,9,0) 30%),url(img/reception.jpg) 50% 100%/cover}
+  .scene{zoom:var(--z,.8);width:calc(1px*var(--sw));height:820px;padding:52px 0;margin:0 auto;display:grid;grid-template-columns:calc(1px*var(--pw)) calc(1px*var(--mw));gap:64px}
+  .handset{width:100%;height:716px}
+  .hotel-side{justify-content:flex-end}.hotel-side .monitor{flex:none;height:calc(1px*var(--mh))}
+}
+
+/* the guest's phone: plain, no particular brand */
+.handset{position:relative;flex:none;padding:28px 9px 24px;border-radius:34px;background:#34302d;box-shadow:inset 0 0 0 2px #6d655e,0 24px 50px rgba(0,0,0,.6)}
+.handset::before{content:"";position:absolute;top:13px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:#0d0c0b}
+.handset::after{content:"";position:absolute;right:-4px;top:120px;width:4px;height:64px;border-radius:0 3px 3px 0;background:#6d655e}
+
+/* the reception computer */
+.monitor{flex:1;min-height:0;display:flex;padding:12px 12px 26px;border-radius:16px;background:#34302d;box-shadow:inset 0 0 0 2px #6d655e,0 24px 60px rgba(0,0,0,.6)}
+.stand{flex:none;height:52px;position:relative}
+.stand::before{content:"";position:absolute;left:50%;top:0;width:110px;height:42px;margin-left:-55px;background:linear-gradient(#1d1a18,#4a443f)}
+.stand::after{content:"";position:absolute;left:50%;bottom:0;width:270px;height:12px;margin-left:-135px;border-radius:6px 6px 3px 3px;background:#6d655e;box-shadow:0 10px 18px rgba(0,0,0,.7)}
+
+/* monitor options, chosen with data-monitor on <body> */
+[data-monitor="1"] .monitor{padding:5px 5px 9px;border-radius:9px;background:#0a0a0a;box-shadow:0 0 0 1px #8b8681,0 24px 60px rgba(0,0,0,.6)}
+[data-monitor="1"] .stand::before{width:26px;margin-left:-13px;height:44px;background:linear-gradient(90deg,#77716c,#d6d1cc 45%,#8b8580)}
+[data-monitor="1"] .stand::after{width:330px;margin-left:-165px;height:8px;border-radius:4px;background:linear-gradient(#dcd7d2,#8b8580)}
+[data-monitor="2"] .monitor{padding:16px;border-radius:22px;background:linear-gradient(#fbf9f6,#dcd6cf);box-shadow:inset 0 0 0 1px #fff,0 24px 60px rgba(0,0,0,.6)}
+[data-monitor="2"] .stand::before{width:150px;margin-left:-75px;height:46px;background:linear-gradient(#aaa39b,#eee9e3 60%);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+[data-monitor="2"] .stand::after{width:250px;margin-left:-125px;height:14px;border-radius:50%/60% 60% 100% 100%;background:linear-gradient(#fbf9f6,#c4bdb5)}
+[data-monitor="3"] .monitor{padding:20px;border-radius:12px;background:repeating-linear-gradient(1deg,rgba(0,0,0,.16) 0 1px,transparent 1px 7px),repeating-linear-gradient(-1deg,rgba(255,205,150,.07) 0 2px,transparent 2px 11px),linear-gradient(#8a5630,#633a1e);box-shadow:inset 0 1px 0 #c08a5c,inset 0 0 0 1px #4a2a14,0 24px 60px rgba(0,0,0,.65)}
+[data-monitor="3"] .desk{box-shadow:0 0 0 3px #d9ab5c}
+[data-monitor="3"] .stand::before,[data-monitor="3"] .stand::after{background:linear-gradient(90deg,#8f6426,#f3d291 40%,#a87a35)}
+[data-monitor="3"] .stand::before{width:18px;margin-left:-70px;box-shadow:122px 0 0 #c4954b}
+[data-monitor="3"] .stand::after{width:240px;margin-left:-120px;height:10px}
+
+/* guest */
+.phone{position:relative;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color-scheme:light;height:100%}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column}
+.welcome,.cover{background:linear-gradient(180deg,rgba(11,10,9,.5),rgba(11,10,9,.05) 40%,rgba(11,10,9,.88)),var(--photo) 66% 50%/cover;color:#fff}
+.welcome{justify-content:space-between;padding:40px 20px 22px}
+.hotel h1{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.hotel p{margin-top:8px;font-size:17px}
+.langs{display:grid;gap:10px}
+.langs button{min-height:58px;border-radius:16px;background:#fff;color:var(--ink);font-weight:650;font-size:18px;text-align:left;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.langs button:hover{background:var(--gold)}
+.scroll{overflow-y:auto;flex:1}
+.phone *{scrollbar-width:none}
+.cover{min-height:138px;padding:12px 14px 14px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.cover p{font-size:15px;text-shadow:0 1px 6px #000}.cover h2{font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.pill{align-self:flex-end;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(11,10,9,.6);color:#fff;font-weight:600;font-size:14px}
+.offers{display:block;width:calc(100% - 28px);margin:14px 14px 10px;padding:13px 16px;border-radius:16px;background:var(--gold);text-align:left}
+.offers b,.offers span{display:block}.offers b{font-size:18px;line-height:1.25;font-weight:700}.offers span{font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 16px}
+.tiles button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 13px;border-radius:16px;background:#f3efeb;min-height:104px}
+.tiles button:hover{background:#ffe6c4}.tiles svg{margin-bottom:7px;color:#a4560a}
+.tiles b{font-size:15px;line-height:1.2;font-weight:650}.tiles span{font-size:13px;line-height:1.3;color:var(--mute);margin-top:3px}
+.talkto{padding:9px 18px 0;font-size:13px;line-height:18px;color:var(--mute);border-top:1px solid #ebe5df}.talkto+.bar{border-top:0;padding-top:6px}.talkto[hidden]+.bar{border-top:1px solid #ebe5df;padding-top:12px}
+.sheet{position:absolute;inset:0;background:rgba(11,10,9,.55);display:flex;align-items:flex-end;z-index:2}
+.paper{width:100%;max-height:92%;display:flex;flex-direction:column;background:#fff;border-radius:22px 22px 0 0;padding:14px 18px 20px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px}.shead h3{font-size:21px;line-height:1.2;font-weight:700}.shead .ic{margin-right:-10px}
+#shB{overflow-y:auto;min-height:0}#shB>p{padding:9px 0;font-size:15px;color:#3d352f}#shB>p+p{border-top:1px solid #ebe5df}
+.go{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:24px;background:var(--orange);font-weight:650}
+.deal{padding:6px 0 18px}.deal img{display:block;width:100%;height:120px;object-fit:cover;border-radius:14px;margin-bottom:10px}.deal b{font-size:17px}.deal p{font-size:14.5px;color:#4a413a}
+.ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #ebe5df}
+.chead b,.chead small{display:block}.chead small{color:var(--mute);font-size:13px;line-height:1.3}
+.msgs{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:84%;padding:11px 15px;border-radius:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.m.a{align-self:flex-start;background:#f3efeb;border-bottom-left-radius:6px}
+.m.u{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.m.s{align-self:center;text-align:center;color:var(--mute);font-size:14px;padding:4px}
+.m.r{align-self:stretch;max-width:none;display:flex;gap:12px;align-items:flex-start;background:#fff3df;font-weight:600}
+.m.r.ok{background:#dff3e2}.m.r.no{background:#ffe5de}
+.m.r span{display:block}.m.r em{display:block;font-style:normal;font-weight:500;font-size:14px;color:#4a413a}
+.dots{display:inline-flex;gap:5px;padding:5px 0}.dots i{width:7px;height:7px;border-radius:50%;background:#978a7f;animation:up 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes up{40%{transform:translateY(-4px)}}
+.bar{display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #ebe5df}
+.bar input{flex:1;height:48px;border-radius:24px;border:1px solid #cfc5bb;background:#fff;padding:0 18px;font-size:16px}
+.bar input::placeholder{color:var(--mute);opacity:1}
+.bar input:placeholder-shown~.send{display:none}.send{background:#f3efeb}.mic{background:var(--orange)}
+.call{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 20px;background:var(--ink);color:#fff}
+.call button{margin-left:auto;min-height:44px;padding:0 20px;border-radius:22px;background:#fff;color:var(--ink);font-weight:650}
+.wave{display:flex;gap:4px;align-items:center;height:24px}.wave i{width:4px;height:8px;border-radius:2px;background:var(--gold)}
+.call[data-on] .wave i{animation:w .8s infinite alternate}.wave i:nth-child(2){animation-delay:.2s!important}.wave i:nth-child(3){animation-delay:.4s!important}.wave i:nth-child(4){animation-delay:.1s!important}
+@keyframes w{to{height:24px}}
+
+/* reception */
+.desk{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--black);border-radius:6px;padding:20px 24px 10px}
+.dhead{display:flex;gap:24px;justify-content:space-between;align-items:center}
+.dhead h3{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.dlang{display:flex;gap:2px;flex:none}
+.dlang button{min-width:44px;height:44px;border-radius:22px;font-weight:600;font-size:14px;color:var(--soft)}
+.dlang button[aria-pressed=true]{background:var(--text);color:var(--black)}
+.nums{display:flex;gap:56px;padding:14px 0 16px}
+.nums div{display:flex;align-items:baseline;gap:10px}.nums dd{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.nums dt{color:var(--soft);font-size:15px;order:2}
+.nums .hot dd{color:var(--red)}
+.list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.req{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 20px;background:var(--card);border-radius:20px;padding:20px 22px;flex:none}
+.req.new{animation:in 1.6s}@keyframes in{0%{background:var(--gold);color:var(--black)}}
+.req.urgent{background:#48170d}
+.req time{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.req .meta{color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:2px 14px}.req.urgent .meta{color:#f3c3b8}
+.req h3{font-size:19px;line-height:1.25;font-weight:650;margin:3px 0 4px;overflow-wrap:anywhere}
+.req p{color:#ddd3c9;font-size:15px;overflow-wrap:anywhere}
+.req .why{color:#ffd0c4;font-weight:600}
+.tag{color:var(--red);font-weight:700}
+.do{display:flex;flex-direction:column;gap:8px;align-items:stretch;justify-content:center}
+.do button{min-height:44px;padding:0 20px;border-radius:22px;font-weight:650;white-space:nowrap;background:#33291f}
+.do .yes{background:var(--gold);color:var(--black)}
+.state{font-weight:650;color:var(--green);align-self:center}.state.no{color:var(--soft)}
+.req.closed{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.desk footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;color:var(--soft);font-size:14px}
+.desk footer button{min-height:44px;font-weight:600;color:var(--text);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+
+@media(max-width:1000px){
+  .top{padding:12px 16px 10px;gap:10px 12px;flex-wrap:wrap}.mark{font-size:20px}.exa{height:14px}
+  .views{display:flex;gap:2px;order:3;width:100%;background:#241c16;border-radius:22px}
+  .views button{flex:1;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:22px;font-size:14px;font-weight:600;color:var(--soft)}
+  .views [aria-pressed=true]{background:var(--text);color:var(--black)}
+  #badge{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;background:var(--orange);color:var(--black);font:700 13px/1 Montserrat,sans-serif}
+  .stage{flex:1;min-height:0;overflow:hidden}.scene{height:100%}.dhead h3{font-size:22px}.stand,.handset::before,.handset::after{display:none}.side{height:100%;padding:0}
+  .handset{height:100%;padding:0;border-radius:0;background:none;box-shadow:none}.phone{border-radius:24px 24px 0 0}
+  .monitor{max-height:none;margin:0 10px 14px;padding:8px 8px 16px}.desk{padding:14px 14px 8px}
+  body[data-view=guest] .hotel-side,body[data-view=desk] .guest{display:none}
+  .nums{gap:18px;padding:18px 0 14px}.nums div{flex-direction:column;gap:4px;flex:1}.nums dd{font-size:32px}.nums dt{font-size:14px;line-height:1.25}
+  .req{grid-template-columns:minmax(0,1fr);padding:16px 18px}.do,.state{grid-column:1;flex-direction:row;justify-content:flex-start;align-self:auto;margin-top:10px;flex-wrap:wrap}.dhead{gap:8px}
+  .desk footer{font-size:13px}.desk footer button{flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
 <body data-view="guest">
 <header class="top">
@@ -63,9 +219,340 @@
   </section>
 </div></main>
 <footer class="notes"><p id="gLine"></p><p id="rLine"></p></footer>
-<script src="hotel.js?v=6"></script>
-<script src="texts.js?v=6"></script>
+<script>
+/* The hotel. For another hotel, change this file, the photos and the knowledge base. */
+window.HOTEL = {
+  name: "Hotel Brisalta",
+  town: "Puerto Claro",
+  photo: "img/lobby.jpg",
+  agentId: "agent_8301mb0j9x3xe7macs9kw1kyxrgv", // ElevenLabs agent
+  // Fixed answers shown without using the AI. Keep them equal to the knowledge base.
+  // Each one: icon, title, short line, information, button, what the button says to the receptionist
+  info: {
+    es: [
+      ["wifi", "Wi-Fi", "Cómo conectarse", ["Gratis en todo el hotel.", "Red: Brisalta-Guest", "La contraseña está en la tarjeta de su habitación."], "Necesito ayuda", "Necesito ayuda con el Wi-Fi."],
+      ["table", "Desayuno y restaurante", "Horarios y mesas", ["Desayuno bufé: 07:30 a 10:30, fines de semana hasta las 11:00.", "Restaurante Marea, planta baja: comidas de 13:00 a 15:30, cenas de 19:30 a 22:30.", "Terraza Bar, planta 4: de 12:00 a 00:00."], "Reservar mesa", "Quiero reservar una mesa en el restaurante."],
+      ["clock", "Entrada y salida", "Horas y equipaje", ["Entrada desde las 15:00. Salida hasta las 12:00.", "Salida tardía hasta las 14:00, precio orientativo 25 €. La confirma recepción.", "Consigna de equipaje gratis."], "Pedir salida tardía", "Quiero pedir una salida tardía."],
+      ["dish", "Comida a la habitación", "Carta y pedidos", ["De 07:30 a 23:00. Suele tardar de 30 a 40 minutos, sin coste de entrega.", "Hamburguesa Brisalta 17 €. Sándwich club 14 €. Pizza margarita 13 €. Lubina a la plancha 23 €.", "Pregunte por la carta completa y las alergias."], "Pedir comida", "Quiero pedir comida a la habitación."],
+      ["car", "Traslados", "Aeropuerto y taxi", ["Aeropuerto: todos los días, con 6 horas de antelación. Unos 30 minutos.", "Coche hasta 3 personas, 35 €. Furgoneta hasta 7, 55 €. Precios orientativos.", "Taxi: suele llegar en 10 minutos."], "Pedir traslado", "Necesito un traslado al aeropuerto."],
+      ["pool", "Piscina, spa y gimnasio", "Horarios y reservas", ["Piscina en la azotea, planta 4: de 09:00 a 20:00.", "Spa Sal, planta -1: de 10:00 a 20:00, con reserva. Masaje relajante de 50 minutos, 65 €.", "Gimnasio, planta -1: de 06:00 a 23:00."], "Reservar en el spa", "Quiero reservar un tratamiento en el spa."],
+      ["bed", "Limpieza y averías", "Avise a recepción", ["Limpieza diaria de 09:00 a 14:00.", "Gratis si lo pide: toallas, almohadas, mantas, artículos de baño, plancha y cargador.", "Díganos si algo no funciona."], "Pedir algo", "Necesito algo para la habitación."],
+      ["pin", "Cerca del hotel", "Qué visitar", ["Playa del Faro, a 3 minutos a pie.", "Puerto viejo, con restaurantes de marisco, a 10 minutos.", "Mercado de Puerto Claro, a 12 minutos, de lunes a sábado de 08:00 a 14:00.", "Camino del faro, 4 km fáciles con vistas al mar."], "Pedir consejo", "¿Qué me recomienda visitar cerca del hotel?"]
+    ],
+    en: [
+      ["wifi", "Wi-Fi", "How to connect", ["Free in the whole hotel.", "Network: Brisalta-Guest", "The password is on the card in your room."], "I need help", "I need help with the Wi-Fi."],
+      ["table", "Breakfast & restaurant", "Hours and tables", ["Breakfast buffet: 07:30 to 10:30, until 11:00 at weekends.", "Restaurante Marea, ground floor: lunch 13:00 to 15:30, dinner 19:30 to 22:30.", "Terraza Bar, 4th floor: 12:00 to 00:00."], "Book a table", "I would like to book a table at the restaurant."],
+      ["clock", "Check-in & check-out", "Times and luggage", ["Check-in from 15:00. Check-out until 12:00.", "Late check-out until 14:00, indicative price €25. Reception confirms.", "Free luggage storage."], "Ask for late check-out", "I would like to ask for a late check-out."],
+      ["dish", "Room service", "Menu and orders", ["07:30 to 23:00. Usually 30 to 40 minutes, no delivery charge.", "Brisalta burger €17. Club sandwich €14. Margherita pizza €13. Grilled sea bass €23.", "Ask about the full menu and allergies."], "Order food", "I would like to order food to my room."],
+      ["car", "Transfers", "Airport and taxi", ["Airport: every day, booked 6 hours ahead. About 30 minutes.", "Car for up to 3 people, €35. Van for up to 7, €55. Indicative prices.", "Taxi: usually arrives in 10 minutes."], "Request a transfer", "I need a transfer to the airport."],
+      ["pool", "Pool, spa & gym", "Hours and bookings", ["Rooftop pool, 4th floor: 09:00 to 20:00.", "Spa Sal, floor -1: 10:00 to 20:00, booking required. Relaxing massage, 50 minutes, €65.", "Gym, floor -1: 06:00 to 23:00."], "Book the spa", "I would like to book a spa treatment."],
+      ["bed", "Cleaning & repairs", "Tell reception", ["Daily cleaning 09:00 to 14:00.", "Free on request: towels, pillows, blankets, toiletries, iron and charger.", "Tell us if something is not working."], "Ask for something", "I need something for my room."],
+      ["pin", "Near the hotel", "What to visit", ["Playa del Faro beach, 3 minutes on foot.", "Old harbour, with seafood restaurants, 10 minutes.", "Puerto Claro market, 12 minutes, Monday to Saturday 08:00 to 14:00.", "Lighthouse path, an easy 4 km walk with sea views."], "Ask for advice", "What do you recommend visiting near the hotel?"]
+    ],
+    fr: [
+      ["wifi", "Wi-Fi", "Comment se connecter", ["Gratuit dans tout l’hôtel.", "Réseau : Brisalta-Guest", "Le mot de passe est sur la carte dans votre chambre."], "J’ai besoin d’aide", "J’ai besoin d’aide avec le Wi-Fi."],
+      ["table", "Petit-déjeuner et restaurant", "Horaires et tables", ["Petit-déjeuner buffet : 07:30 à 10:30, jusqu’à 11:00 le week-end.", "Restaurante Marea, rez-de-chaussée : déjeuner de 13:00 à 15:30, dîner de 19:30 à 22:30.", "Terraza Bar, 4e étage : de 12:00 à 00:00."], "Réserver une table", "Je voudrais réserver une table au restaurant."],
+      ["clock", "Arrivée et départ", "Heures et bagages", ["Arrivée à partir de 15:00. Départ jusqu’à 12:00.", "Départ tardif jusqu’à 14:00, prix indicatif 25 €. La réception confirme.", "Consigne à bagages gratuite."], "Demander un départ tardif", "Je voudrais demander un départ tardif."],
+      ["dish", "Repas en chambre", "Carte et commandes", ["De 07:30 à 23:00. En général 30 à 40 minutes, livraison gratuite.", "Burger Brisalta 17 €. Club sandwich 14 €. Pizza margherita 13 €. Bar grillé 23 €.", "Demandez la carte complète et signalez vos allergies."], "Commander", "Je voudrais commander à manger dans ma chambre."],
+      ["car", "Transferts", "Aéroport et taxi", ["Aéroport : tous les jours, à réserver 6 heures avant. Environ 30 minutes.", "Voiture jusqu’à 3 personnes, 35 €. Van jusqu’à 7, 55 €. Prix indicatifs.", "Taxi : arrive en général en 10 minutes."], "Demander un transfert", "J’ai besoin d’un transfert à l’aéroport."],
+      ["pool", "Piscine, spa et sport", "Horaires et réservations", ["Piscine sur le toit, 4e étage : de 09:00 à 20:00.", "Spa Sal, niveau -1 : de 10:00 à 20:00, sur réservation. Massage relaxant de 50 minutes, 65 €.", "Salle de sport, niveau -1 : de 06:00 à 23:00."], "Réserver au spa", "Je voudrais réserver un soin au spa."],
+      ["bed", "Ménage et pannes", "Prévenir la réception", ["Ménage tous les jours de 09:00 à 14:00.", "Gratuit sur demande : serviettes, oreillers, couvertures, articles de toilette, fer et chargeur.", "Dites-nous si quelque chose ne fonctionne pas."], "Demander quelque chose", "J’ai besoin de quelque chose pour ma chambre."],
+      ["pin", "Près de l’hôtel", "À visiter", ["Plage Playa del Faro, à 3 minutes à pied.", "Vieux port et ses restaurants de fruits de mer, à 10 minutes.", "Marché de Puerto Claro, à 12 minutes, du lundi au samedi de 08:00 à 14:00.", "Sentier du phare, 4 km faciles avec vue sur la mer."], "Demander conseil", "Que me recommandez-vous de visiter près de l’hôtel ?"]
+    ]
+  },
+  // Each offer: photo, title, text, what the button says to the receptionist
+  offers: {
+    es: [["img/offer-dinner.jpg", "Cena al atardecer", "Tres platos y una copa de vino, 32 € por persona. De domingo a jueves, de 19:30 a 20:30.", "Quiero reservar la cena al atardecer."], ["img/offer-spa.jpg", "15 % menos en masajes", "Masajes de 50 minutos en Spa Sal, de lunes a jueves, de 10:00 a 13:00.", "Quiero reservar un masaje con la oferta del 15 %."]],
+    en: [["img/offer-dinner.jpg", "Sunset dinner", "Three courses and a glass of wine, €32 per person. Sunday to Thursday, 19:30 to 20:30.", "I would like to book the sunset dinner."], ["img/offer-spa.jpg", "15% off massages", "50-minute massages at Spa Sal, Monday to Thursday, 10:00 to 13:00.", "I would like to book a massage with the 15% offer."]],
+    fr: [["img/offer-dinner.jpg", "Dîner au coucher du soleil", "Trois plats et un verre de vin, 32 € par personne. Du dimanche au jeudi, de 19:30 à 20:30.", "Je voudrais réserver le dîner au coucher du soleil."], ["img/offer-spa.jpg", "15 % de réduction sur les massages", "Massages de 50 minutes au Spa Sal, du lundi au jeudi, de 10:00 à 13:00.", "Je voudrais réserver un massage avec l’offre de 15 %."]]
+  }
+};
+</script>
+<script>
+window.TEXTS = {
+  es: {
+    lang: "Español", welcome: "Bienvenido", offer: "Ofertas de la semana", offerSub: "Cena y spa a mejor precio", close: "Cerrar", talkTo: "Recepcionista virtual, 24 horas", book: "Reservar",
+    placeholder: "Escriba su mensaje", send: "Enviar", talk: "Hablar", back: "Volver", change: "Cambiar idioma",
+    title: "Recepcionista virtual", sub: "Asistente de IA. Recepción confirma cada solicitud.",
+    hello: "Hola, soy el recepcionista virtual. ¿En qué puedo ayudarle?",
+    connecting: "Conectando", listening: "Le escucho", speaking: "Hablando", hang: "Terminar", window: "Le escucho. Se cierra si no habla", ended: "Conversación de voz terminada. Pulse el micrófono para volver a hablar.",
+    sent: "Enviado a recepción", confirmed: "Recepción ha confirmado su solicitud", declined: "Recepción no puede ofrecerlo tal como lo ha pedido. Puede proponer otra opción aquí o marcar el 0.", attended: "Recepción ha visto su aviso y se ocupa de ello",
+    error: "El recepcionista virtual no está disponible ahora. Marque el 0 para hablar con recepción.", mic: "No hay acceso al micrófono. Permítalo en el navegador o escriba su mensaje."
+  },
+  en: {
+    lang: "English", welcome: "Welcome", offer: "Offers of the week", offerSub: "Dinner and spa at a better price", close: "Close", talkTo: "Virtual receptionist, 24 hours", book: "Book",
+    placeholder: "Type your message", send: "Send", talk: "Talk", back: "Back", change: "Change language",
+    title: "Virtual receptionist", sub: "AI assistant. Reception confirms every request.",
+    hello: "Hello, I am the virtual receptionist. How can I help you?",
+    connecting: "Connecting", listening: "Listening", speaking: "Speaking", hang: "End", window: "Listening. Closes if you stay silent", ended: "Voice conversation ended. Tap the microphone to talk again.",
+    sent: "Sent to reception", confirmed: "Reception has confirmed your request", declined: "Reception cannot offer this as requested. You can suggest another option here or dial 0.", attended: "Reception has seen your message and is dealing with it",
+    error: "The virtual receptionist is not available right now. Please dial 0 for reception.", mic: "There is no access to the microphone. Allow it in the browser or type your message."
+  },
+  fr: {
+    lang: "Français", welcome: "Bienvenue", offer: "Offres de la semaine", offerSub: "Dîner et spa à meilleur prix", close: "Fermer", talkTo: "Réceptionniste virtuel, 24 h sur 24", book: "Réserver",
+    placeholder: "Écrivez votre message", send: "Envoyer", talk: "Parler", back: "Retour", change: "Changer de langue",
+    title: "Réceptionniste virtuel", sub: "Assistant IA. La réception confirme chaque demande.",
+    hello: "Bonjour, je suis le réceptionniste virtuel. Comment puis-je vous aider ?",
+    connecting: "Connexion", listening: "Je vous écoute", speaking: "Je parle", hang: "Terminer", window: "Je vous écoute. Se ferme sans réponse", ended: "Conversation vocale terminée. Touchez le micro pour parler à nouveau.",
+    sent: "Transmis à la réception", confirmed: "La réception a confirmé votre demande", declined: "La réception ne peut pas le proposer tel quel. Vous pouvez suggérer une autre option ici ou composer le 0.", attended: "La réception a vu votre message et s’en occupe",
+    error: "Le réceptionniste virtuel n’est pas disponible pour le moment. Composez le 0 pour joindre la réception.", mic: "Le micro n’est pas accessible. Autorisez-le dans le navigateur ou écrivez votre message."
+  }
+};
+window.DESK = {
+  es: {
+    guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas, en español, inglés y francés", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
+    pending: "Por atender", urgent: "Urgentes", done: "Resueltas", room: "Habitación", example: "Ejemplo", isUrgent: "Urgente",
+    confirm: "Confirmar", decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
+    langs: { es: "Español", en: "Inglés", fr: "Francés", other: "Otro idioma" },
+    types: { restaurant: "Restaurante", spa: "Spa", transfer: "Traslado", room_service: "Comida a la habitación", housekeeping: "Limpieza y habitación", maintenance: "Avería", checkout: "Entrada o salida", complaint: "Queja", emergency: "Emergencia", person: "Quiere hablar con una persona", other: "Otra solicitud" },
+    samples: [["transfer", "305", "fr", "Traslado al aeropuerto a las 06:00", "Dos personas, tres maletas. Un coche, precio orientativo 35 euros.", "NORMAL"], ["housekeeping", "112", "en", "Una almohada extra, firme", "Para esta noche, antes de las 22:00.", "NORMAL", "confirmed"]]
+  },
+  en: {
+    guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist in Spanish, English and French", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
+    pending: "To handle", urgent: "Urgent", done: "Resolved", room: "Room", example: "Example", isUrgent: "Urgent",
+    confirm: "Confirm", decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
+    langs: { es: "Spanish", en: "English", fr: "French", other: "Other language" },
+    types: { restaurant: "Restaurant", spa: "Spa", transfer: "Transfer", room_service: "Room service", housekeeping: "Housekeeping", maintenance: "Repair", checkout: "Check-in or check-out", complaint: "Complaint", emergency: "Emergency", person: "Wants to speak to a person", other: "Other request" },
+    samples: [["transfer", "305", "fr", "Airport transfer at 06:00", "Two people, three suitcases. One car, indicative price 35 euros.", "NORMAL"], ["housekeeping", "112", "en", "One extra pillow, firm", "For tonight, before 22:00.", "NORMAL", "confirmed"]]
+  },
+  fr: {
+    guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24, en espagnol, anglais et français", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
+    pending: "À traiter", urgent: "Urgentes", done: "Traitées", room: "Chambre", example: "Exemple", isUrgent: "Urgent",
+    confirm: "Confirmer", decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
+    langs: { es: "Espagnol", en: "Anglais", fr: "Français", other: "Autre langue" },
+    types: { restaurant: "Restaurant", spa: "Spa", transfer: "Transfert", room_service: "Repas en chambre", housekeeping: "Ménage et chambre", maintenance: "Panne", checkout: "Arrivée ou départ", complaint: "Réclamation", emergency: "Urgence", person: "Souhaite parler à une personne", other: "Autre demande" },
+    samples: [["transfer", "305", "fr", "Transfert à l’aéroport à 06:00", "Deux personnes, trois valises. Une voiture, prix indicatif 35 euros.", "NORMAL"], ["housekeeping", "112", "en", "Un oreiller supplémentaire, ferme", "Pour ce soir, avant 22:00.", "NORMAL", "confirmed"]]
+  }
+};
+</script>
 <script src="lib/elevenlabs-1.45.0.js"></script>
-<script src="app.js?v=6"></script>
+<script>
+"use strict";
+(() => {
+const H = window.HOTEL, T = window.TEXTS, D = window.DESK;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const ICONS = {
+  wifi: "M4 10a12 12 0 0 1 16 0M7 13.5a7.5 7.5 0 0 1 10 0M10 17a3 3 0 0 1 4 0", cup: "M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v3M13 3v3",
+  clock: "M12 7v5l3.5 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0", pool: "M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2-1.5 4.500-1.500S19 17 21 17M3 21c2 0 2-1.500 4.500-1.500S10 21 12 21s2-1.500 4.500-1.500S19 21 21 21M8 13V5.500a2 2 0 0 1 4 0M16 13V5.500a2 2 0 0 1 4 0M8 9h8",
+  pin: "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5", bed: "M3 19V6M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6M7 12a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3",
+  dish: "M3 18h18M5 15a7 7 0 0 1 14 0zM12 8V6", table: "M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 21v-7M17 14c-2 0-3-2-3-5s1-6 3-6v11", car: "M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2.500M17 16v2.500M7.500 14h.01M16.500 14h.01",
+  go: "M9 6l6 6-6 6", back: "M15 5l-7 7 7 7", send: "M12 19V5M6 11l6-6 6 6", mic: "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 12a6.500 6.500 0 0 0 13 0M12 18.500V21", x: "M6 6l12 12M18 6L6 18", ok: "M5 12.500l4.500 4.500L19 7.500", bell: "M4 17h16M6 17a6 6 0 0 1 12 0M12 11V8M10 8h4"
+};
+const icon = n => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICONS[n]); s.append(p); return s; };
+const now = () => new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", hour12: false });
+
+const wanted = new URLSearchParams(location.search).get("lang");
+let desk = D[wanted] ? wanted : "es", lang = desk, t = T[lang];
+let requests = [], nextId = 1, history = [], waiting = null;
+let session = null, mode = null, opening = null, run = 0;
+
+/* ---------- guest page ---------- */
+document.documentElement.style.setProperty("--photo", `url("${new URL(H.photo, location.href)}")`);
+document.querySelectorAll("[data-name]").forEach(e => e.textContent = H.name);
+document.querySelectorAll("[data-town]").forEach(e => e.textContent = H.town);
+$("back").append(icon("back")); $("send").append(icon("send")); $("mic").append(icon("mic"));
+
+for (const code of ["es", "en", "fr"]) {
+  const b = el("button", "", T[code].lang); b.type = "button"; b.lang = code; b.append(icon("go"));
+  b.onclick = () => choose(code); $("langs").append(b);
+}
+/* information sheet over the guest page */
+let from = null;
+function sheet(title, nodes, opener) { from = opener; $("shT").textContent = title; $("shB").replaceChildren(...nodes); $("sheet").hidden = false; $("shB").scrollTop = 0; $("shX").focus({ preventScroll: true }); }
+function shut() { if ($("sheet").hidden) return; $("sheet").hidden = true; if (from) from.focus({ preventScroll: true }); }
+function ask(label, say) { const b = el("button", "go", label); b.type = "button"; b.onclick = () => write(say); return b; }
+$("shX").append(icon("x")); $("shX").onclick = shut;
+$("sheet").onclick = e => { if (e.target === $("sheet")) shut(); };
+addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+$("offers").onclick = () => sheet(t.offer, H.offers[lang].map(([src, name, text, say]) => { const d = el("div", "deal"), i = el("img"); i.src = src; i.alt = ""; d.append(i, el("b", "", name), el("p", "", text), ask(t.book, say)); return d; }), $("offers"));
+function show(name) {
+  shut();
+  for (const s of ["lang", "home", "chat"]) $("s-" + s).hidden = s !== name;
+  $("bar").hidden = name === "lang"; $("talkto").hidden = name !== "home";
+}
+function choose(code) {
+  lang = code; t = T[code]; $("phone").lang = code;
+  $("welcome").textContent = t.welcome;
+  $("change").textContent = t.lang; $("change").setAttribute("aria-label", t.change);
+  $("cTitle").textContent = t.title; $("cSub").textContent = t.sub; $("hang").textContent = t.hang;
+  $("msg").placeholder = t.placeholder; $("msg").setAttribute("aria-label", t.placeholder);
+  $("send").setAttribute("aria-label", t.send); $("mic").setAttribute("aria-label", t.talk); $("back").setAttribute("aria-label", t.back);
+  $("talkto").textContent = t.talkTo; $("shX").setAttribute("aria-label", t.close);
+  $("offers").replaceChildren(el("b", "", t.offer), el("span", "", t.offerSub));
+  $("tiles").replaceChildren(...H.info[code].map(([ic, name, line, text, label, say]) => {
+    const b = el("button"); b.type = "button"; b.append(icon(ic), el("b", "", name), el("span", "", line));
+    b.onclick = () => sheet(name, [...text.map(x => el("p", "", x)), ask(label, say)], b); return b;
+  }));
+  if (!history.length) $("msgs").replaceChildren(el("div", "m a", t.hello));
+  show("home");
+}
+$("change").onclick = () => { close(); show("lang"); };
+$("back").onclick = () => show("home");
+
+function bubble(cls, text) { const b = el("div", "m " + cls, text); $("msgs").append(b); $("msgs").scrollTop = 1e9; return b; }
+function card(cls, ic, title, sub) { const b = el("div", "m r " + cls), box = el("div"); box.append(el("span", "", title)); if (sub) box.append(el("em", "", sub)); b.append(icon(ic), box); $("msgs").append(b); $("msgs").scrollTop = 1e9; return b; }
+function wait(on) {
+  if (waiting) { waiting.remove(); waiting = null; }
+  if (on) { waiting = bubble("a"); const d = el("span", "dots"); d.append(el("i"), el("i"), el("i")); waiting.append(d); }
+}
+
+/* ---------- conversation with the ElevenLabs agent ---------- */
+function open(kind) {
+  if (session && mode === kind) return Promise.resolve(session);
+  if (opening && mode === kind) return opening;
+  close();
+  mode = kind;
+  const mine = ++run, live = () => mine === run;
+  const options = {
+    agentId: H.agentId, connectionType: "websocket",
+    overrides: { agent: { language: lang } },
+    clientTools: { notify_reception: p => { if (live()) receive(p || {}); return "Delivered to reception."; } },
+    onMessage: m => {
+      if (!live() || !m.message) return;
+      const guest = (m.role || m.source) === "user";
+      if (guest) { if (mode === "voice") { if (!speaking) heard(); bubble("u", m.message); history.push("Guest: " + m.message); wait(true); } return; }
+      if (mode === "voice" && !speaking) setTimeout(() => { if (live() && !speaking) replyWindow(); }, 1500);
+      wait(false); bubble("a", m.message.trim()); history.push("Receptionist: " + m.message.trim());
+    },
+    onModeChange: m => {
+      if (!live() || mode !== "voice") return;
+      const was = speaking; speaking = m.mode === "speaking";
+      if (speaking) { clearTimers(); callState("speaking"); }
+      else if (was) { awaiting = false; replyWindow(); }
+    },
+    onError: e => console.error("KODEDESK", e),
+    onDisconnect: () => { if (!live()) return; const was = mode; run++; stopVoice(); session = opening = mode = null; wait(false); $("call").hidden = true; if (was === "voice") bubble("s", t.ended); }
+  };
+  if (kind === "text") { options.textOnly = true; options.overrides.conversation = { textOnly: true }; }
+  opening = window.ElevenLabs.Conversation.startSession(options).then(s => {
+    if (!live()) { s.endSession(); throw new Error("replaced"); }
+    session = s; opening = null;
+    let context = `The guest chose ${{ es: "Spanish", en: "English", fr: "French" }[lang]} on the page. The reception language for notices is ${{ es: "Spanish", en: "English", fr: "French" }[desk]}.`;
+    if (history.length) context += "\nThe conversation so far:\n" + history.slice(-14).join("\n");
+    s.sendContextualUpdate(context);
+    return s;
+  }).catch(e => { if (live()) { opening = session = mode = null; } throw e; });
+  return opening;
+}
+function close() { run++; stopVoice(); const s = session; session = opening = mode = null; wait(false); $("call").hidden = true; if (s) Promise.resolve(s.endSession()).catch(() => {}); }
+
+/* A voice conversation is a short call. The microphone closes by itself:
+   8 s without a first word, 5 s of silence after the receptionist speaks, or 10 s without an answer.
+   To talk again, the guest taps the microphone. Same times as the first KODEDESK demo. */
+const FIRST_WORDS = 8000, SILENCE = 5000, NO_ANSWER = 10000, SPEECH_LEVEL = 0.08;
+let speaking = false, awaiting = false, idle = null, poll = null;
+function clearTimers() { clearTimeout(idle); clearInterval(poll); idle = poll = null; }
+function stopVoice() { clearTimers(); speaking = awaiting = false; }
+function hangUp() { if (!session || mode !== "voice") return; close(); bubble("s", t.ended); }
+function closeIn(ms) { clearTimeout(idle); idle = setTimeout(hangUp, ms); }
+function onVoice(fn) {                 // calls fn when the guest is heard for about 0.3 s
+  let hits = 0; clearInterval(poll);
+  poll = setInterval(() => { const v = session && session.getInputVolume ? session.getInputVolume() : 0; if (v > SPEECH_LEVEL) { if (++hits >= 3) { hits = 0; fn(); } } else hits = 0; }, 100);
+}
+function heard() { if (!session || mode !== "voice") return; awaiting = true; callState("listening"); closeIn(NO_ANSWER); onVoice(() => closeIn(NO_ANSWER)); }
+function replyWindow() {
+  if (!session || mode !== "voice" || speaking || (awaiting && idle)) return;
+  awaiting = false; callState("window"); closeIn(SILENCE); onVoice(heard);
+}
+
+async function write(text) {
+  text = text.trim(); if (!text) return;
+  show("chat"); bubble("u", text);
+  try {
+    const ready = open("text"); wait(true);
+    const s = await ready;       // typed messages get written answers
+    s.sendUserMessage(text); history.push("Guest: " + text);
+  } catch (e) { if (e.message === "replaced") return; console.error("KODEDESK", e); wait(false); bubble("s", t.error); }
+}
+$("bar").onsubmit = e => { e.preventDefault(); const v = $("msg").value; $("msg").value = ""; write(v); };
+
+function callState(s) { $("call").hidden = false; $("callT").textContent = t[s]; $("call").toggleAttribute("data-on", s !== "connecting"); }
+$("mic").onclick = async () => {
+  if (!$("call").hidden) return;
+  show("chat"); callState("connecting");
+  try {
+    if (!navigator.mediaDevices) throw new DOMException("", "NotAllowedError");
+    (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(x => x.stop());
+    if ($("call").hidden) return;       // cancelled while asking for permission
+    const ready = open("voice"); callState("connecting");
+    await ready;
+    if (!speaking) { callState("listening"); closeIn(FIRST_WORDS); onVoice(heard); }
+  } catch (e) {
+    if (e.message === "replaced") return;
+    console.error("KODEDESK", e); $("call").hidden = true;
+    bubble("s", ["NotAllowedError", "NotFoundError", "NotReadableError"].includes(e.name) ? t.mic : t.error);
+  }
+};
+$("hang").onclick = () => { const talking = mode === "voice" && session; close(); if (talking) bubble("s", t.ended); };
+
+/* ---------- reception ---------- */
+const TYPES = Object.keys(D.es.types);
+function receive(p) {
+  const r = { id: nextId++, at: now(), fresh: true, state: "new", type: TYPES.includes(p.request_type) ? p.request_type : "other", urgent: p.priority === "URGENT",
+    room: String(p.room || ""), guest: D.es.langs[p.guest_language] ? p.guest_language : "other", summary: String(p.summary || ""), details: String(p.details || ""), why: String(p.urgent_reason || ""), unanswered: String(p.unanswered || "") };
+  requests.unshift(r);
+  card("", "bell", t.sent, D[lang].types[r.type]);
+  draw(); r.fresh = false;
+}
+function decide(r, state) {
+  r.state = state; draw();
+  if (r.sample) return;
+  card(state === "declined" ? "no" : "ok", state === "declined" ? "bell" : "ok", t[state], D[lang].types[r.type]);
+  const line = `Reception has ${state === "declined" ? "declined" : state === "confirmed" ? "confirmed" : "taken charge of"} this request: ${r.summary}`;
+  history.push("Note: " + line);
+  if (session) session.sendContextualUpdate(line + ". The guest has already been told.");
+}
+function draw() {
+  const d = D[desk], isNew = r => r.state === "new";
+  const open = requests.filter(isNew), hot = open.filter(r => r.urgent);
+  $("nums").replaceChildren(...[[open.length, d.pending], [hot.length, d.urgent, hot.length ? "hot" : ""], [requests.length - open.length, d.done]].map(([n, label, cls]) => { const x = el("div", cls); x.append(el("dt", "", label), el("dd", "", n)); return x; }));
+  $("badge").hidden = !open.length; $("badge").textContent = open.length;
+  const rank = r => isNew(r) ? (r.urgent ? 0 : 1) : 2;
+  $("list").replaceChildren(...[...requests].sort((a, b) => rank(a) - rank(b) || b.id - a.id).map(r => {
+    const s = r.sample != null ? d.samples[r.sample] : null;
+    const row = el("article", "req" + (r.urgent && isNew(r) ? " urgent" : "") + (isNew(r) ? "" : " closed") + (r.fresh ? " new" : ""));
+    const body = el("div"), meta = el("div", "meta");
+    if (r.urgent) meta.append(el("span", "tag", d.isUrgent));
+    const room = !r.room || r.room === "unknown" ? `${d.room} ?` : /^\d+$/.test(r.room) ? `${d.room} ${r.room}` : r.room;
+    meta.append(el("span", "", room), el("span", "", d.types[r.type]), el("span", "", d.langs[r.guest])); if (s) meta.append(el("span", "", d.example));
+    body.append(meta, el("h3", "", s ? s[3] : r.summary || d.types[r.type]), el("p", "", s ? s[4] : r.details));
+    if (r.why) body.append(el("p", "why", r.why));
+    if (r.unanswered) body.append(el("p", "why", `${d.unanswered}: ${r.unanswered}`));
+    row.append(el("time", "", r.at), body);
+    if (isNew(r)) {
+      const box = el("div", "do"), add = (label, state, cls) => { const b = el("button", cls, label); b.type = "button"; b.onclick = () => decide(r, state); box.append(b); };
+      if (r.urgent) add(d.attend, "attended", "yes"); else { add(d.confirm, "confirmed", "yes"); add(d.decline, "declined", ""); }
+      row.append(box);
+    } else row.append(el("div", "state" + (r.state === "declined" ? " no" : ""), d["s_" + r.state]));
+    return row;
+  }));
+}
+function deskLang(code) {
+  desk = code; const d = D[code]; $("desk").lang = code; document.documentElement.lang = code;
+  $("dTitle").textContent = `${d.title} ${H.name}`; $("tagline").textContent = d.tagline; $("gLine").textContent = "* " + d.guestLine; $("rLine").textContent = "* " + d.line; $("note").textContent = d.note; $("reset").textContent = d.reset;
+  document.querySelector("[data-go=guest]").textContent = d.guest; document.querySelector("[data-go=desk] span").textContent = d.desk;
+  $("dlang").replaceChildren(...Object.keys(D).map(c => { const b = el("button", "", c.toUpperCase()); b.type = "button"; b.setAttribute("aria-label", T[c].lang); b.setAttribute("aria-pressed", c === code); b.onclick = () => { deskLang(c); if (session) session.sendContextualUpdate(`The reception language for notices is now ${{ es: "Spanish", en: "English", fr: "French" }[c]}.`); }; return b; }));
+  draw();
+}
+function view(v) { document.body.dataset.view = v; document.querySelectorAll("[data-go]").forEach(b => b.setAttribute("aria-pressed", b.dataset.go === v)); }
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => view(b.dataset.go));
+
+function restart() {
+  close(); history = []; nextId = 1; $("msgs").replaceChildren(); $("msg").value = "";
+  requests = D.es.samples.map((s, i) => ({ id: -i, sample: i, at: ["03:12", "01:47"][i], state: s[6] || "new", type: s[0], room: s[1], guest: s[2], urgent: false }));
+  show("lang"); draw();
+}
+$("reset").onclick = restart;
+addEventListener("pagehide", close);
+/* The phone and the monitor are one drawing, 1450 x 716, scaled as a whole, so they look the same on every screen.
+   52 px above and below and 65 px at the sides stay free around it. The strips above (at least 42 px)
+   and below (at least 32 px) take up whatever height is left. */
+const fit = () => document.documentElement.style.setProperty("--z", Math.max(.45, Math.min(innerWidth / 1580, (innerHeight - 42 - 32) / 820)).toFixed(4));
+addEventListener("resize", fit); fit();
+document.body.dataset.monitor = new URLSearchParams(location.search).get("monitor") || "1";
+deskLang(desk); view("guest"); restart();
+})();
+</script>
 </body>
 </html>
