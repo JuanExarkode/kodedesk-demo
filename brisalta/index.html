@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 9: if the browser shows a saved, older page, load the newest one */
+/* version 10: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 9 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 10 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -147,6 +147,12 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 .do{display:flex;flex-direction:column;gap:8px;align-items:stretch;justify-content:center}
 .do button{min-height:44px;padding:0 20px;border-radius:22px;font-weight:650;white-space:nowrap;background:#33291f}
 .do .yes{background:var(--gold);color:var(--black)}
+.here{display:block;margin-bottom:8px;text-align:center;color:var(--gold);font-size:14px;font-weight:700;animation:nod 1.4s ease-in-out infinite}
+.cue .yes{position:relative;animation:ring 1.4s ease-out infinite}
+.cue .yes svg{position:absolute;right:-8px;bottom:-16px;width:32px;height:32px;fill:#fff;stroke:#14100c;stroke-width:1.6;pointer-events:none;animation:tap 1.4s ease-in-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(251,190,97,.75)}70%,100%{box-shadow:0 0 0 14px rgba(251,190,97,0)}}
+@keyframes tap{0%,100%{transform:none}50%{transform:translate(-7px,-7px) scale(.88)}}
+@keyframes nod{50%{transform:translateY(3px)}}
 .state{font-weight:650;color:var(--green);align-self:center}.state.no{color:var(--soft)}
 .req.closed{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .desk footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;color:var(--soft);font-size:14px}
@@ -163,7 +169,7 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
   .monitor{max-height:none;margin:0 10px 14px;padding:8px 8px 16px}.desk{padding:14px 14px 8px}
   body[data-view=guest] .hotel-side,body[data-view=desk] .guest{display:none}
   .nums{gap:18px;padding:18px 0 14px}.numrow{padding-bottom:12px}.numrow .nums{padding-bottom:4px;width:100%}#clock{font-size:14px}.nums div{flex-direction:column;gap:4px;flex:1}.nums dd{font-size:32px}.nums dt{font-size:14px;line-height:1.25}
-  .req{grid-template-columns:minmax(0,1fr);padding:16px 18px}.do,.state{grid-column:1;flex-direction:row;justify-content:flex-start;align-self:auto;margin-top:10px;flex-wrap:wrap}.dhead{gap:8px}
+  .req{grid-template-columns:minmax(0,1fr);padding:16px 18px}.here{flex-basis:100%;text-align:left}.do,.state{grid-column:1;flex-direction:row;justify-content:flex-start;align-self:auto;margin-top:10px;flex-wrap:wrap}.dhead{gap:8px}
   .desk footer{font-size:13px}.desk footer button{flex:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -282,7 +288,7 @@ window.TEXTS = {
     title: "Recepcionista virtual", sub: "Asistente de IA. Recepción confirma cada solicitud.",
     hello: "Hola, soy el recepcionista virtual. ¿En qué puedo ayudarle?",
     connecting: "Conectando", listening: "Le escucho", speaking: "Hablando", hang: "Terminar", done: "Enviar", sending: "Un momento", window: "Le escucho. Se cierra si no habla", ended: "Conversación de voz terminada. Pulse el micrófono para volver a hablar.",
-    sent: "Enviado a recepción", confirmed: "Recepción ha confirmado su solicitud", declined: "Recepción no puede ofrecerlo tal como lo ha pedido. Puede proponer otra opción aquí o marcar el 0.", attended: "Recepción ha visto su aviso y se ocupa de ello",
+    sent: "Enviado a recepción", waiting: "Enviado a recepción. Falta su confirmación", confirmed: "Recepción ha confirmado su solicitud", declined: "Recepción no puede ofrecerlo tal como lo ha pedido. Puede proponer otra opción aquí o marcar el 0.", attended: "Recepción ha visto su aviso y se ocupa de ello",
     error: "El recepcionista virtual no está disponible ahora. Marque el 0 para hablar con recepción.", mic: "No hay acceso al micrófono. Permítalo en el navegador o escriba su mensaje."
   },
   en: {
@@ -291,7 +297,7 @@ window.TEXTS = {
     title: "Virtual receptionist", sub: "AI assistant. Reception confirms every request.",
     hello: "Hello, I am the virtual receptionist. How can I help you?",
     connecting: "Connecting", listening: "Listening", speaking: "Speaking", hang: "End", done: "Send", sending: "One moment", window: "Listening. Closes if you stay silent", ended: "Voice conversation ended. Tap the microphone to talk again.",
-    sent: "Sent to reception", confirmed: "Reception has confirmed your request", declined: "Reception cannot offer this as requested. You can suggest another option here or dial 0.", attended: "Reception has seen your message and is dealing with it",
+    sent: "Sent to reception", waiting: "Sent to reception. Waiting for them to confirm", confirmed: "Reception has confirmed your request", declined: "Reception cannot offer this as requested. You can suggest another option here or dial 0.", attended: "Reception has seen your message and is dealing with it",
     error: "The virtual receptionist is not available right now. Please dial 0 for reception.", mic: "There is no access to the microphone. Allow it in the browser or type your message."
   },
   fr: {
@@ -300,7 +306,7 @@ window.TEXTS = {
     title: "Réceptionniste virtuel", sub: "Assistant IA. La réception confirme chaque demande.",
     hello: "Bonjour, je suis le réceptionniste virtuel. Comment puis-je vous aider ?",
     connecting: "Connexion", listening: "Je vous écoute", speaking: "Je parle", hang: "Terminer", done: "Envoyer", sending: "Un instant", window: "Je vous écoute. Se ferme sans réponse", ended: "Conversation vocale terminée. Touchez le micro pour parler à nouveau.",
-    sent: "Transmis à la réception", confirmed: "La réception a confirmé votre demande", declined: "La réception ne peut pas le proposer tel quel. Vous pouvez suggérer une autre option ici ou composer le 0.", attended: "La réception a vu votre message et s’en occupe",
+    sent: "Transmis à la réception", waiting: "Transmis à la réception. En attente de confirmation", confirmed: "La réception a confirmé votre demande", declined: "La réception ne peut pas le proposer tel quel. Vous pouvez suggérer une autre option ici ou composer le 0.", attended: "La réception a vu votre message et s’en occupe",
     error: "Le réceptionniste virtuel n’est pas disponible pour le moment. Composez le 0 pour joindre la réception.", mic: "Le micro n’est pas accessible. Autorisez-le dans le navigateur ou écrivez votre message."
   }
 };
@@ -308,21 +314,21 @@ window.DESK = {
   es: {
     guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
     pending: "Por atender", urgent: "Urgentes", done: "Resueltas", room: "Habitación", change: "Cambio", received: "Recibida", person: "persona", people: "personas", about: "aprox.", hotelTime: "Hora del hotel:", empty: "Todavía no hay solicitudes. Aparecen aquí en cuanto un huésped envía una.", s_replaced: "Sustituida", isUrgent: "Urgente",
-    confirm: "Confirmar", decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
+    confirm: "Confirmar", here: "Pulse aquí", example: "Ejemplo", samples: ["Mesa para cenar en Restaurante Marea", "Dos almohadas y una manta"], decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
     langs: { es: "Español", en: "Inglés", fr: "Francés", other: "Otro idioma" },
     types: { restaurant: "Restaurante", spa: "Spa", transfer: "Traslado", room_service: "Comida a la habitación", housekeeping: "Limpieza y habitación", maintenance: "Avería", checkout: "Entrada o salida", complaint: "Queja", emergency: "Emergencia", person: "Quiere hablar con una persona", other: "Otra solicitud" }
   },
   en: {
     guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
     pending: "To handle", urgent: "Urgent", done: "Resolved", room: "Room", change: "Change", received: "Received", person: "person", people: "people", about: "about", hotelTime: "Hotel time:", empty: "No requests yet. They appear here as soon as a guest sends one.", s_replaced: "Replaced", isUrgent: "Urgent",
-    confirm: "Confirm", decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
+    confirm: "Confirm", here: "Click here", example: "Example", samples: ["Dinner table at Restaurante Marea", "Two pillows and a blanket"], decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
     langs: { es: "Spanish", en: "English", fr: "French", other: "Other language" },
     types: { restaurant: "Restaurant", spa: "Spa", transfer: "Transfer", room_service: "Room service", housekeeping: "Housekeeping", maintenance: "Repair", checkout: "Check-in or check-out", complaint: "Complaint", emergency: "Emergency", person: "Wants to speak to a person", other: "Other request" }
   },
   fr: {
     guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
     pending: "À traiter", urgent: "Urgentes", done: "Traitées", room: "Chambre", change: "Modification", received: "Reçue", person: "personne", people: "personnes", about: "environ", hotelTime: "Heure de l’hôtel :", empty: "Pas encore de demande. Elles apparaissent ici dès qu’un client en envoie une.", s_replaced: "Remplacée", isUrgent: "Urgent",
-    confirm: "Confirmer", decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
+    confirm: "Confirmer", here: "Cliquez ici", example: "Exemple", samples: ["Table pour dîner au Restaurante Marea", "Deux oreillers et une couverture"], decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
     langs: { es: "Espagnol", en: "Anglais", fr: "Français", other: "Autre langue" },
     types: { restaurant: "Restaurant", spa: "Spa", transfer: "Transfert", room_service: "Repas en chambre", housekeeping: "Ménage et chambre", maintenance: "Panne", checkout: "Arrivée ou départ", complaint: "Réclamation", emergency: "Urgence", person: "Souhaite parler à une personne", other: "Autre demande" }
   }
@@ -340,17 +346,17 @@ const ICONS = {
   clock: "M12 7v5l3.5 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0", pool: "M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2-1.5 4.500-1.500S19 17 21 17M3 21c2 0 2-1.500 4.500-1.500S10 21 12 21s2-1.500 4.500-1.500S19 21 21 21M8 13V5.500a2 2 0 0 1 4 0M16 13V5.500a2 2 0 0 1 4 0M8 9h8",
   pin: "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5", bed: "M3 19V6M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6M7 12a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3",
   dish: "M3 18h18M5 15a7 7 0 0 1 14 0zM12 8V6", table: "M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 21v-7M17 14c-2 0-3-2-3-5s1-6 3-6v11", car: "M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2.500M17 16v2.500M7.500 14h.01M16.500 14h.01",
-  go: "M9 6l6 6-6 6", back: "M15 5l-7 7 7 7", send: "M12 19V5M6 11l6-6 6 6", mic: "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 12a6.500 6.500 0 0 0 13 0M12 18.500V21", x: "M6 6l12 12M18 6L6 18", ok: "M5 12.500l4.500 4.500L19 7.500", bell: "M4 17h16M6 17a6 6 0 0 1 12 0M12 11V8M10 8h4"
+  go: "M9 6l6 6-6 6", back: "M15 5l-7 7 7 7", send: "M12 19V5M6 11l6-6 6 6", mic: "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 12a6.500 6.500 0 0 0 13 0M12 18.500V21", x: "M6 6l12 12M18 6L6 18", hand: "M9 12V4.500a1.500 1.500 0 0 1 3 0V11l5.500 1a2 2 0 0 1 1.600 2.300l-.8 4.200a3 3 0 0 1-3 2.500H12a4 4 0 0 1-3.200-1.600L5 14.500a1.500 1.500 0 0 1 2.300-1.900z", ok: "M5 12.500l4.500 4.500L19 7.500", bell: "M4 17h16M6 17a6 6 0 0 1 12 0M12 11V8M10 8h4"
 };
 const icon = n => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICONS[n]); s.append(p); return s; };
 /* Reception works with the hotel's own time, wherever the page is opened. */
 const now = () => new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: H.timeZone });
 const LOCALE = { es: "es-ES", en: "en-GB", fr: "fr-FR" }, ENGLISH = { es: "Spanish", en: "English", fr: "French" };
 /* The facts of a request (date, time, people, price) as short texts. Guest and reception read the same data. */
-function facts(r, code) {
+function facts(r, code, forGuest) {
   const d = D[code], out = [];
   if (r.date) out.push(new Date(r.date + "T12:00:00Z").toLocaleDateString(LOCALE[code], { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }));
-  if (r.time) out.push(r.time);
+  if (r.time) { const [h, m] = r.time.split(":").map(Number); out.push(forGuest && code === "en" ? `${r.time} (${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "a.m." : "p.m."})` : r.time); }
   if (r.people) out.push(`${r.people} ${r.people === 1 ? d.person : d.people}`);
   if (r.price) out.push(`${d.about} ${r.price.toLocaleString(LOCALE[code], { style: "currency", currency: "EUR", minimumFractionDigits: r.price % 1 ? 2 : 0 })}`);
   return out;
@@ -518,16 +524,17 @@ function receive(p) {
     date: /^\d{4}-\d\d-\d\d$/.test(p.date) && !isNaN(new Date(p.date)) ? p.date : "", time: /^\d{1,2}:\d\d$/.test(p.time) ? p.time.padStart(5, "0") : "", people: Math.round(num(p.people, 1000)), price: num(p.price, 1e6), state: "new", type: TYPES.includes(p.request_type) ? p.request_type : "other", urgent: p.priority === "URGENT",
     room: String(p.room || ""), guest: D.es.langs[p.guest_language] ? p.guest_language : "other", summary: String(p.summary || ""), details: String(p.details || ""), why: String(p.urgent_reason || ""), unanswered: String(p.unanswered || "") };
   // a changed request takes the place of the earlier one, so reception never works with old information
-  if (r.change) { const old = requests.find(x => x.type === r.type && x.state !== "replaced"); if (old) old.state = "replaced"; }
+  if (r.change) { const old = requests.find(x => !x.sample && x.type === r.type && x.state !== "replaced"); if (old) old.state = "replaced"; }
   requests.unshift(r);
   history.push("Note: already sent to reception: " + inWords(r));
-  card("", "bell", t.sent, [D[lang].types[r.type], ...facts(r, lang)].join(", "));
-  draw(); r.fresh = false;
+  r.card = card("", "bell", r.urgent ? t.sent : t.waiting, [D[lang].types[r.type], ...facts(r, lang, true)].join(", "));
+  draw(); r.fresh = false; $("list").scrollTop = 0;
 }
 const inWords = r => [r.summary, r.room && "room " + r.room, ...facts(r, "en"), r.details].filter(Boolean).join(", ");
+// Only the buttons on the reception screen call this. Nothing confirms a request by itself.
 function decide(r, state) {
-  r.state = state; draw();
-  card(state === "declined" ? "no" : "ok", state === "declined" ? "bell" : "ok", t[state], [D[lang].types[r.type], ...facts(r, lang)].join(", "));
+  r.state = state; draw(); if (r.card) r.card.querySelector("span").textContent = t.sent;
+  card(state === "declined" ? "no" : "ok", state === "declined" ? "bell" : "ok", t[state], [D[lang].types[r.type], ...facts(r, lang, true)].join(", "));
   const line = `Reception has ${state === "declined" ? "declined" : state === "confirmed" ? "confirmed" : "taken charge of"} this request: ${inWords(r)}`;
   history.push("Note: " + line);
   if (session) session.sendContextualUpdate(line + ". The guest has already been told.");
@@ -537,14 +544,15 @@ function draw() {
   const open = requests.filter(isNew), hot = open.filter(r => r.urgent);
   $("nums").replaceChildren(...[[open.length, d.pending], [hot.length, d.urgent, hot.length ? "hot" : ""], [requests.length - open.length, d.done]].map(([n, label, cls]) => { const x = el("div", cls); x.append(el("dt", "", label), el("dd", "", n)); return x; }));
   $("badge").hidden = !open.length; $("badge").textContent = open.length;
+  let cue = true;            // the "click here" sign goes on the first request that is waiting
   const rank = r => isNew(r) ? (r.urgent ? 0 : 1) : 2;
   $("list").replaceChildren(...[...requests].sort((a, b) => rank(a) - rank(b) || b.id - a.id).map(r => {
     const row = el("article", "req" + (r.urgent && isNew(r) ? " urgent" : "") + (isNew(r) ? "" : " closed") + (r.fresh ? " new" : ""));
     const body = el("div"), meta = el("div", "meta");
     if (r.urgent) meta.append(el("span", "tag", d.isUrgent));
     const room = !r.room || r.room === "unknown" ? `${d.room} ?` : /^\d+$/.test(r.room) ? `${d.room} ${r.room}` : r.room;
-    meta.append(el("span", "", room), el("span", "", d.types[r.type]), el("span", "", d.langs[r.guest])); if (r.change) meta.append(el("span", "chg", d.change));
-    body.append(meta, el("h3", "", r.summary || d.types[r.type]));
+    if (r.sample) meta.append(el("span", "chg", d.example)); meta.append(el("span", "", room), el("span", "", d.types[r.type]), el("span", "", d.langs[r.guest])); if (r.change) meta.append(el("span", "chg", d.change));
+    body.append(meta, el("h3", "", (r.sample ? d.samples[r.sample - 1] : r.summary) || d.types[r.type]));
     const f = facts(r, desk); if (f.length) { const row = el("p", "facts"); row.append(...f.map(x => el("span", "", x))); body.append(row); }
     if (r.details) body.append(el("p", "", r.details));
     if (r.why) body.append(el("p", "why", r.why));
@@ -553,6 +561,7 @@ function draw() {
     if (isNew(r)) {
       const box = el("div", "do"), add = (label, state, cls) => { const b = el("button", cls, label); b.type = "button"; b.onclick = () => decide(r, state); box.append(b); };
       if (r.urgent) add(d.attend, "attended", "yes"); else { add(d.confirm, "confirmed", "yes"); add(d.decline, "declined", ""); }
+      if (cue) { cue = false; box.classList.add("cue"); box.prepend(el("span", "here", d.here)); box.querySelector(".yes").append(icon("hand")); }
       row.append(box);
     } else row.append(el("div", "state" + (r.state === "confirmed" || r.state === "attended" ? "" : " no"), d["s_" + r.state]));
     return row;
@@ -571,9 +580,16 @@ function deskLang(code) {
 function view(v) { document.body.dataset.view = v; document.querySelectorAll("[data-go]").forEach(b => b.setAttribute("aria-pressed", b.dataset.go === v)); }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => view(b.dataset.go));
 
+/* Two finished examples, always at the bottom, so the screen is not empty. None is waiting for an answer. */
+function samples() {
+  const ago = min => new Date(Date.now() - min * 6e4).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: H.timeZone });
+  const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString("en-CA", { timeZone: H.timeZone });
+  const base = { state: "confirmed", details: "", why: "", unanswered: "", price: 0, urgent: false };
+  return [{ ...base, sample: 1, id: 0, at: ago(35), type: "restaurant", room: "118", guest: "fr", date: tomorrow, time: "20:30", people: 2 }, { ...base, sample: 2, id: -1, at: ago(80), type: "housekeeping", room: "214", guest: "en", date: "", time: "", people: 0 }];
+}
 function restart() {
   close(); history = []; nextId = 1; $("msgs").replaceChildren(); $("msg").value = "";
-  requests = [];
+  requests = samples();
   show("lang"); draw();
 }
 $("reset").onclick = restart;
