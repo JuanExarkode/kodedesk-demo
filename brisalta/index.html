@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 7: if the browser shows a saved, older page, load the newest one */
+/* version 8: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 7 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 8 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -25,8 +25,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .top{display:flex;align-items:center;gap:20px}
-.mark{font-weight:800;font-size:26px;line-height:1.2;color:var(--gold);letter-spacing:-.01em}
-.exa{height:20px;width:auto;margin-left:auto}
+.mark{font-weight:800;font-size:26px;line-height:1.2;color:var(--gold);letter-spacing:-.01em;margin-left:auto}
+.exa{height:20px;width:auto}
 .views,.tag-line,.notes{display:none}
 .side{display:flex;flex-direction:column;min-height:0}
 @media(min-width:1001px){
@@ -35,7 +35,7 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
   /* upper strip, scene, lower strip */
   body{display:grid;grid-template-rows:minmax(42px,1fr) auto minmax(32px,1fr);background:var(--black)}
   .top,.notes{width:calc(1px*var(--sw)*var(--z,.8));margin:0 auto}
-  .top{display:grid;grid-template-columns:1fr auto 1fr}.exa{justify-self:end}
+  .top{display:grid;grid-template-columns:1fr auto 1fr}.mark{justify-self:end}
   .tag-line{display:block;font-size:14px;color:var(--soft);white-space:nowrap}
   .notes{display:grid;grid-template-columns:calc(1px*var(--pw)*var(--z,.8)) calc(64px*var(--z,.8)) 1fr;align-items:center;font-size:min(13px,calc(17px*var(--z,.8)));color:var(--soft);white-space:nowrap}.notes p:last-child{grid-column:3}
   .stage{overflow:hidden;background:linear-gradient(rgba(11,10,9,.25),rgba(11,10,9,0) 30%),url(img/reception.jpg) 50% 100%/cover}
@@ -166,13 +166,13 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 </head>
 <body data-view="guest">
 <header class="top">
-  <strong class="mark">KODEDESK</strong>
+  <img class="exa" src="img/exarkode-white.png" alt="Exarkode">
   <nav class="views">
     <button type="button" data-go="guest"></button>
     <button type="button" data-go="desk"><span></span><i id="badge" hidden></i></button>
   </nav>
   <p class="tag-line" id="tagline"></p>
-  <img class="exa" src="img/exarkode-white.png" alt="Exarkode">
+  <strong class="mark">KODEDESK</strong>
 </header>
 
 <main class="stage"><div class="scene">
@@ -300,7 +300,7 @@ window.TEXTS = {
 };
 window.DESK = {
   es: {
-    guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas, en español, inglés y francés", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
+    guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
     pending: "Por atender", urgent: "Urgentes", done: "Resueltas", room: "Habitación", example: "Ejemplo", isUrgent: "Urgente",
     confirm: "Confirmar", decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
     langs: { es: "Español", en: "Inglés", fr: "Francés", other: "Otro idioma" },
@@ -308,7 +308,7 @@ window.DESK = {
     samples: [["transfer", "305", "fr", "Traslado al aeropuerto a las 06:00", "Dos personas, tres maletas. Un coche, precio orientativo 35 euros.", "NORMAL"], ["housekeeping", "112", "en", "Una almohada extra, firme", "Para esta noche, antes de las 22:00.", "NORMAL", "confirmed"]]
   },
   en: {
-    guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist in Spanish, English and French", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
+    guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
     pending: "To handle", urgent: "Urgent", done: "Resolved", room: "Room", example: "Example", isUrgent: "Urgent",
     confirm: "Confirm", decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
     langs: { es: "Spanish", en: "English", fr: "French", other: "Other language" },
@@ -316,7 +316,7 @@ window.DESK = {
     samples: [["transfer", "305", "fr", "Airport transfer at 06:00", "Two people, three suitcases. One car, indicative price 35 euros.", "NORMAL"], ["housekeeping", "112", "en", "One extra pillow, firm", "For tonight, before 22:00.", "NORMAL", "confirmed"]]
   },
   fr: {
-    guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24, en espagnol, anglais et français", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
+    guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
     pending: "À traiter", urgent: "Urgentes", done: "Traitées", room: "Chambre", example: "Exemple", isUrgent: "Urgent",
     confirm: "Confirmer", decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
     langs: { es: "Espagnol", en: "Anglais", fr: "Français", other: "Autre langue" },
