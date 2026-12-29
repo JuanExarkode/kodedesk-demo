@@ -56,7 +56,8 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 .langs{display:grid;gap:10px}
 .langs button{min-height:58px;border-radius:16px;background:#fff;color:var(--ink);font-weight:650;font-size:18px;text-align:left;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
 .langs button:hover{background:var(--gold)}
-.scroll{overflow-y:auto;flex:1;scrollbar-width:thin}
+.scroll{overflow-y:auto;flex:1}
+.phone *{scrollbar-width:none}
 .cover{min-height:138px;padding:12px 14px 14px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
 .cover p{font-size:15px;text-shadow:0 1px 6px #000}.cover h2{font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
 .pill{align-self:flex-end;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(11,10,9,.6);color:#fff;font-weight:600;font-size:14px}
