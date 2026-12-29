@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 13: if the browser shows a saved, older page, load the newest one */
+/* version 14: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 13 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 14 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -478,7 +478,7 @@ function open(kind) {
     },
     onVadScore: v => { if (live() && mode === "voice") vad = v.vadScore; },
     onError: e => console.error("KODEDESK", e),
-    onDisconnect: () => { if (!live()) return; const was = mode; run++; stopVoice(); session = opening = mode = null; wait(false); $("call").hidden = true; if (was === "voice") bubble("s", t.ended); }
+    onDisconnect: d => { if (!live()) return; const was = mode, cut = !!waiting || (d && d.reason === "error"); run++; stopVoice(); session = opening = mode = null; wait(false); $("call").hidden = true; if (cut) bubble("s", t.error); else if (was === "voice") bubble("s", t.ended); }   // cut off without an answer, for example when the credits run out
   };
   if (kind === "text") { options.textOnly = true; options.overrides.conversation = { textOnly: true }; }
   opening = window.ElevenLabs.Conversation.startSession(options).then(s => {
@@ -535,6 +535,7 @@ async function write(text) {
     const ready = open("text"); wait(true);
     const s = await ready;       // typed messages get written answers
     s.sendUserMessage(text); history.push("Guest: " + text);
+    const dots = waiting; setTimeout(() => { if (dots && waiting === dots) { close(); bubble("s", t.error); } }, 30000);
   } catch (e) { if (e.message === "replaced") return; console.error("KODEDESK", e); wait(false); bubble("s", t.error); }
 }
 $("bar").onsubmit = e => { e.preventDefault(); const v = $("msg").value; $("msg").value = ""; write(v); };
