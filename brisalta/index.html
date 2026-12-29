@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 12: if the browser shows a saved, older page, load the newest one */
+/* version 13: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 12 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 13 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -183,6 +183,8 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 .reply textarea{font:inherit;font-size:16px;line-height:1.35;resize:none;padding:10px 16px;border-radius:16px;border:1px solid #6d5a49;background:#241c16;color:var(--text)}.reply textarea::placeholder{color:var(--soft);opacity:1}
 .reply button{min-height:44px;border-radius:22px;font-weight:650}.reply .yes{padding:0 22px;background:var(--gold);color:var(--black)}.reply .ic{min-width:44px;background:#33291f;color:var(--text)}.reply .ic[data-on]{background:var(--red);color:var(--black);animation:ring 1.4s ease-out infinite}
 .reply small{grid-column:1/-1;font-size:14px;color:var(--soft)}.reply small:empty{display:none}.do button:disabled,.reply :disabled{opacity:.6}
+.reply .talk{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.reply .talk button{min-width:44px;min-height:32px;border-radius:16px;font-size:13px;color:var(--soft);background:none}.reply .talk button[aria-pressed=true]{background:#33291f;color:var(--text)}
+.reply small.bad{color:#ffb4a4}.reply .raw{grid-column:1/-1;justify-self:start;padding:0 18px;background:#33291f;color:var(--text)}
 .req .told{color:var(--green);font-weight:600}
 .m.r.reply{display:flex;margin:0;background:#dfeefa}.m.r.reply em{font-size:15.5px;color:var(--ink);white-space:pre-wrap}
 .state{font-weight:650;color:var(--green);align-self:center}.state.no{color:var(--soft)}
@@ -347,21 +349,21 @@ window.DESK = {
   es: {
     guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
     pending: "Por atender", urgent: "Urgentes", done: "Resueltas", room: "Habitación", change: "Cambio", received: "Recibida", person: "persona", people: "personas", about: "aprox.", hotelTime: "Hora del hotel:", empty: "Todavía no hay solicitudes. Aparecen aquí en cuanto un huésped envía una.", s_replaced: "Sustituida", isUrgent: "Urgente",
-    confirm: "Confirmar", here: "Pulse aquí", answer: "Responder", cancel: "Cancelar", notTranslated: "No se pudo traducir. El huésped la ha recibido tal como está escrita.", answered: "Respuesta enviada", guestRead: "El huésped lee", write: "Escriba o dicte la respuesta para el huésped", dictate: "Dictar", dictating: "Hable ahora. Revise el texto antes de enviarlo.", noMic: "No se puede dictar aquí. Permita el micrófono o escriba la respuesta.", sendA: "Enviar", sendingA: "Enviando", s_answered: "Respondida", example: "Ejemplo", samples: ["Mesa para cenar en Restaurante Marea", "Dos almohadas y una manta"], decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
+    confirm: "Confirmar", here: "Pulse aquí", answer: "Responder", cancel: "Cancelar", speakIn: "Dicto en", failed: "No se pudo traducir y el huésped no ha recibido nada. Vuelva a pulsar Enviar, o escriba la respuesta en el idioma del huésped (%) y envíela sin traducir.", sendRaw: "Enviar sin traducir", notTranslated: "Enviada sin traducir.", answered: "Respuesta enviada", guestRead: "El huésped lee", write: "Escriba o dicte la respuesta para el huésped", dictate: "Dictar", dictating: "Hable ahora. Revise el texto antes de enviarlo.", noMic: "No se puede dictar aquí. Permita el micrófono o escriba la respuesta.", sendA: "Enviar", sendingA: "Enviando", s_answered: "Respondida", example: "Ejemplo", samples: ["Mesa para cenar en Restaurante Marea", "Dos almohadas y una manta"], decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
     langs: { es: "Español", en: "Inglés", fr: "Francés", other: "Otro idioma" },
     types: { question: "Pregunta", restaurant: "Restaurante", spa: "Spa", transfer: "Traslado", room_service: "Comida a la habitación", housekeeping: "Limpieza y habitación", maintenance: "Avería", checkout: "Entrada o salida", complaint: "Queja", emergency: "Emergencia", person: "Quiere hablar con una persona", other: "Otra solicitud" }
   },
   en: {
     guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
     pending: "To handle", urgent: "Urgent", done: "Resolved", room: "Room", change: "Change", received: "Received", person: "person", people: "people", about: "about", hotelTime: "Hotel time:", empty: "No requests yet. They appear here as soon as a guest sends one.", s_replaced: "Replaced", isUrgent: "Urgent",
-    confirm: "Confirm", here: "Click here", answer: "Answer", cancel: "Cancel", notTranslated: "It could not be translated. The guest received it as written.", answered: "Answer sent", guestRead: "The guest reads", write: "Type or dictate the answer for the guest", dictate: "Dictate", dictating: "Speak now. Check the text before you send it.", noMic: "Dictation is not available here. Allow the microphone or type the answer.", sendA: "Send", sendingA: "Sending", s_answered: "Answered", example: "Example", samples: ["Dinner table at Restaurante Marea", "Two pillows and a blanket"], decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
+    confirm: "Confirm", here: "Click here", answer: "Answer", cancel: "Cancel", speakIn: "I dictate in", failed: "It could not be translated, and the guest has received nothing. Press Send again, or write the answer in the guest’s language (%) and send it untranslated.", sendRaw: "Send untranslated", notTranslated: "Sent untranslated.", answered: "Answer sent", guestRead: "The guest reads", write: "Type or dictate the answer for the guest", dictate: "Dictate", dictating: "Speak now. Check the text before you send it.", noMic: "Dictation is not available here. Allow the microphone or type the answer.", sendA: "Send", sendingA: "Sending", s_answered: "Answered", example: "Example", samples: ["Dinner table at Restaurante Marea", "Two pillows and a blanket"], decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
     langs: { es: "Spanish", en: "English", fr: "French", other: "Other language" },
     types: { question: "Question", restaurant: "Restaurant", spa: "Spa", transfer: "Transfer", room_service: "Room service", housekeeping: "Housekeeping", maintenance: "Repair", checkout: "Check-in or check-out", complaint: "Complaint", emergency: "Emergency", person: "Wants to speak to a person", other: "Other request" }
   },
   fr: {
     guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
     pending: "À traiter", urgent: "Urgentes", done: "Traitées", room: "Chambre", change: "Modification", received: "Reçue", person: "personne", people: "personnes", about: "environ", hotelTime: "Heure de l’hôtel :", empty: "Pas encore de demande. Elles apparaissent ici dès qu’un client en envoie une.", s_replaced: "Remplacée", isUrgent: "Urgent",
-    confirm: "Confirmer", here: "Cliquez ici", answer: "Répondre", cancel: "Annuler", notTranslated: "Traduction impossible. Le client l’a reçue telle quelle.", answered: "Réponse envoyée", guestRead: "Le client lit", write: "Écrivez ou dictez la réponse au client", dictate: "Dicter", dictating: "Parlez maintenant. Vérifiez le texte avant l’envoi.", noMic: "La dictée n’est pas disponible ici. Autorisez le micro ou écrivez la réponse.", sendA: "Envoyer", sendingA: "Envoi", s_answered: "Répondue", example: "Exemple", samples: ["Table pour dîner au Restaurante Marea", "Deux oreillers et une couverture"], decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
+    confirm: "Confirmer", here: "Cliquez ici", answer: "Répondre", cancel: "Annuler", speakIn: "Je dicte en", failed: "Traduction impossible : le client n’a rien reçu. Appuyez de nouveau sur Envoyer, ou écrivez la réponse dans la langue du client (%) et envoyez-la sans traduction.", sendRaw: "Envoyer sans traduire", notTranslated: "Envoyée sans traduction.", answered: "Réponse envoyée", guestRead: "Le client lit", write: "Écrivez ou dictez la réponse au client", dictate: "Dicter", dictating: "Parlez maintenant. Vérifiez le texte avant l’envoi.", noMic: "La dictée n’est pas disponible ici. Autorisez le micro ou écrivez la réponse.", sendA: "Envoyer", sendingA: "Envoi", s_answered: "Répondue", example: "Exemple", samples: ["Table pour dîner au Restaurante Marea", "Deux oreillers et une couverture"], decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
     langs: { es: "Espagnol", en: "Anglais", fr: "Français", other: "Autre langue" },
     types: { question: "Question", restaurant: "Restaurant", spa: "Spa", transfer: "Transfert", room_service: "Repas en chambre", housekeeping: "Ménage et chambre", maintenance: "Panne", checkout: "Arrivée ou départ", complaint: "Réclamation", emergency: "Urgence", person: "Souhaite parler à une personne", other: "Autre demande" }
   }
@@ -598,28 +600,33 @@ function decide(r, state) {
 /* Reception's own answer: typed or dictated, sent to the guest's phone in the guest's language. */
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 let dictation = null;
+/* The language reception speaks when dictating. It is separate from the language of the screen: the browser writes nonsense if it listens in the wrong one. */
+let speak = [(() => { try { return localStorage.getItem("kd-speak"); } catch (e) { return ""; } })(), (navigator.language || "").slice(0, 2)].find(c => D[c]);
 function stopDictation() { if (dictation) { const x = dictation; dictation = null; x.button.removeAttribute("data-on"); x.rec.onresult = x.rec.onend = x.rec.onerror = null; try { x.rec.stop(); } catch (e) { /* already stopped */ } } }
 function dictate(r) {
   const { area, mic, tip } = r.form.parts, again = dictation && dictation.button === mic;
   stopDictation(); if (again) return area.focus();
   if (mode === "voice" || !$("call").hidden) { if (mode === "voice" && session) hangUp(); else close(); }   // the guest's call must not hear reception
   const rec = new Speech(), before = area.value.trim() ? area.value.trim() + " " : "";
-  rec.lang = LOCALE[desk]; rec.interimResults = rec.continuous = true; tip.textContent = D[desk].dictating; mic.toggleAttribute("data-on", true);
+  rec.lang = LOCALE[speak || desk]; rec.interimResults = rec.continuous = true; tip.textContent = D[desk].dictating; mic.toggleAttribute("data-on", true);
   rec.onresult = e => { area.value = (before + [...e.results].map(x => x[0].transcript.trim()).join(" ")).slice(0, 500); };
   rec.onend = () => { if (dictation && dictation.rec === rec) { stopDictation(); tip.textContent = ""; } };
   rec.onerror = e => { if (e.error === "aborted") return; stopDictation(); tip.textContent = e.error === "no-speech" ? "" : D[desk].noMic; };
   dictation = { rec, button: mic }; rec.start();
 }
 function answerForm(r) {
-  const form = el("form", "reply"), area = el("textarea"), tip = el("small"), send = el("button", "yes"), mic = el("button", "ic");
+  const form = el("form", "reply"), area = el("textarea"), tip = el("small"), send = el("button", "yes"), mic = el("button", "ic"), talk = el("div", "talk"), raw = el("button", "raw");
   area.rows = 2; area.maxLength = 500; mic.type = "button"; mic.append(icon("mic")); tip.setAttribute("role", "status");
-  form.parts = { area, tip, send, mic };
-  form.append(area, ...(Speech ? [mic] : []), send, tip);
+  raw.type = "button"; raw.hidden = true; raw.onclick = () => { const text = area.value.trim(); if (text && !r.busy) answer(r, text, true); };
+  form.parts = { area, tip, send, mic, talk, raw };
+  form.append(area, ...(Speech ? [mic] : []), send, ...(Speech ? [talk] : []), tip, raw);
   mic.onclick = () => dictate(r);
   area.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } };
   form.onsubmit = e => { e.preventDefault(); const text = area.value.trim(); if (text && !r.busy) answer(r, text); };
   return form;
 }
+/* Every answer goes through the translator, whatever the language of the screen: reception may write in any language.
+   It replies "[language of the original] translation". */
 async function translate(text, code) {
   let s = null, timer;
   try {
@@ -631,12 +638,20 @@ async function translate(text, code) {
     });
   } finally { clearTimeout(timer); if (s) Promise.resolve(s.endSession()).catch(() => {}); }
 }
-async function answer(r, text) {
-  stopDictation(); r.busy = true; draw();
-  const code = D[r.guest] ? r.guest : lang, from = desk; let shown = text, failed = false;
-  if (code !== from) try { shown = await translate(text, code); } catch (e) { failed = true; console.error("KODEDESK", e); }
+async function toGuest(text, code) {
+  const reply = await translate(text, code), tag = reply.match(/^\[(\w+)\]\s*/), out = tag ? reply.slice(tag[0].length).trim() : reply;
+  if (!out) throw new Error("empty translation");
+  if ((tag ? tag[1] : desk) !== code && out === text && text.split(/\s+/).length > 2) throw new Error("came back untranslated");
+  return out;
+}
+async function answer(r, text, asWritten) {
+  stopDictation(); r.busy = true; r.failed = false; if (r.form) r.form.parts.tip.textContent = ""; draw();
+  const code = D[r.guest] ? r.guest : lang; let shown = text, failed = false;
+  if (!asWritten) try { shown = await toGuest(text, code); } catch (e) { failed = true; console.error("KODEDESK", e); }
   r.busy = false; if (!requests.includes(r)) return;         // the demo was restarted meanwhile
-  r.form = null; r.answer = text; r.told = shown === text ? "" : shown; r.raw = failed;
+  r.failed = failed;
+  if (failed) { draw(); return r.form && r.form.parts.area.focus({ preventScroll: true }); }     // nothing reaches the guest: reception decides
+  r.form = null; r.answer = text; r.told = shown === text ? "" : shown; r.raw = !!asWritten;
   if (r.type === "question") r.state = "answered";
   if (r.card) r.card.querySelector("span").textContent = r.type === "question" ? t.sent : t.waiting;
   show("chat"); card("reply", "bell", t.answered, shown); draw();
@@ -673,6 +688,9 @@ function draw() {
       row.append(box);
       if (r.form) {
         const f = r.form.parts; f.area.placeholder = d.write; f.area.setAttribute("aria-label", d.write); f.mic.setAttribute("aria-label", d.dictate); f.mic.title = d.dictate; f.send.textContent = r.busy ? d.sendingA : d.sendA;
+        const to = d.langs[D[r.guest] ? r.guest : lang];
+        f.talk.replaceChildren(el("span", "", d.speakIn), ...Object.keys(D).map(c => { const b = el("button", "", c.toUpperCase()); b.type = "button"; b.setAttribute("aria-label", d.langs[c]); b.setAttribute("aria-pressed", c === (speak || desk)); b.onclick = () => { speak = c; try { localStorage.setItem("kd-speak", c); } catch (e) { /* private window */ } const on = dictation && dictation.button === f.mic; draw(); if (on) { stopDictation(); dictate(r); } }; return b; }));
+        if (r.failed) f.tip.textContent = d.failed.replace("%", to); f.tip.classList.toggle("bad", !!r.failed); f.raw.hidden = !r.failed; f.raw.textContent = d.sendRaw;
         f.area.disabled = f.mic.disabled = f.send.disabled = !!r.busy; box.querySelectorAll("button").forEach(b => { b.disabled = !!r.busy; });
         row.append(r.form);
       }
