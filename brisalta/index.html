@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 15: if the browser shows a saved, older page, load the newest one */
+/* version 16: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 15 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 16 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -577,6 +577,9 @@ function read(text, l, expects, today) {
   time(/\b(\d{1,2}) ?(?:h|heures?|horas|hrs?|o clock)\b/g, k => ({ h: +k[1], m: 0 }));
   const notPeople = "(?!:|\\s*(?:people|persons?|personas?|personnes?|pax|guests?|adults?|adultos?|adultes?|ninos?|children|kids|enfants?|euros?|min\\w*|noches?|nights?)\\b)";
   time(new RegExp(`\\b(?:at|a las|las|a|vers|around|about|make it|actually|mejor|plutot|sobre las|by|until|hasta las|jusqu a)\\s+(\\d{1,2})\\b${notPeople}`, "g"), k => ({ h: +k[1], m: 0 }));
+  // "I want it for 7, 2 people": the people are given apart, so 7 is the time
+  if (!times.length) time(new RegExp(`\\b(?:it|lo|la|le) (?:quiero |veux |voudrais )?(?:for|para|pour) (\\d{1,2})\\b${notPeople}`, "g"), k => ({ h: +k[1], m: 0 }));
+  if (!times.length && /\b\d{1,2} (people|persons?|personas?|personnes?|pax|guests?|adults?|adultos?|adultes?)\b/.test(x)) time(new RegExp(`\\b(?:for|para|pour) (\\d{1,2})\\b${notPeople}`, "g"), k => ({ h: +k[1], m: 0 }));
   if (!times.length && expects.includes("time")) time(new RegExp(`\\b(?:for |para |pour )?(\\d{1,2})\\b${notPeople}`, "g"), k => ({ h: +k[1], m: 0 }));
   if (times.length) { out.time = times.sort((a, b) => a[0] - b[0]).pop()[1]; if (!out.time.part) out.time.part = part; } else if (part) out.part = part;
   // people

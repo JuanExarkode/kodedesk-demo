@@ -1,1 +1,1 @@
-{ const u = new URL(location.href); if (u.searchParams.get("v") !== "15") { u.searchParams.set("v", "15"); location.replace(u); } }
+{ const u = new URL(location.href); if (u.searchParams.get("v") !== "16") { u.searchParams.set("v", "16"); location.replace(u); } }
