@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 14: if the browser shows a saved, older page, load the newest one */
+/* version 15: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 14 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 15 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -186,6 +186,7 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 .reply .talk{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.reply .talk button{min-width:44px;min-height:32px;border-radius:16px;font-size:13px;color:var(--soft);background:none}.reply .talk button[aria-pressed=true]{background:#33291f;color:var(--text)}
 .reply small.bad{color:#ffb4a4}.reply .raw{grid-column:1/-1;justify-self:start;padding:0 18px;background:#33291f;color:var(--text)}
 .req .told{color:var(--green);font-weight:600}
+.reply .fast{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.reply .fast[hidden]{display:none}.reply .fast span{flex-basis:100%}.reply .fast button{padding:0 16px;font-size:14px;background:#33291f;color:var(--text)}
 .m.r.reply{display:flex;margin:0;background:#dfeefa}.m.r.reply em{font-size:15.5px;color:var(--ink);white-space:pre-wrap}
 .state{font-weight:650;color:var(--green);align-self:center}.state.no{color:var(--soft)}
 .req.closed{background:none;box-shadow:inset 0 0 0 1px var(--line)}
@@ -324,7 +325,8 @@ window.TEXTS = {
     hello: "Hola, soy el recepcionista virtual. ¿En qué puedo ayudarle?",
     connecting: "Conectando", listening: "Le escucho", undo: "Cancelar", stop: "Parar y enviar", micOn: "Le escucho. Pulse el micrófono para enviar", again: "Borrado. Hable de nuevo", speaking: "Hablando", hang: "Terminar", done: "Enviar", sending: "Un momento", window: "Le escucho. Se cierra si no habla", ended: "Conversación de voz terminada. Pulse el micrófono para volver a hablar.",
     sent: "Enviado a recepción", waiting: "Enviado a recepción. Falta su confirmación", asked: "Pregunta enviada a recepción. Le responderán aquí", answered: "Respuesta de recepción", confirmed: "Recepción ha confirmado su solicitud", declined: "Recepción no puede ofrecerlo tal como lo ha pedido. Puede proponer otra opción aquí o marcar el 0.", attended: "Recepción ha visto su aviso y se ocupa de ello",
-    error: "El recepcionista virtual no está disponible ahora. Marque el 0 para hablar con recepción.", mic: "No hay acceso al micrófono. Permítalo en el navegador o escriba su mensaje."
+    subBackup: "Respuestas automáticas. Recepción confirma cada solicitud.", noVoice: "Lo sentimos, la voz no funciona en este momento. Escriba su mensaje y le responderé por aquí.",
+    mic: "No hay acceso al micrófono. Permítalo en el navegador o escriba su mensaje."
   },
   en: {
     lang: "English", welcome: "Welcome", offer: "Offers of the week", offerSub: "Dinner and spa at a better price", close: "Close", talkTo: "Virtual receptionist, 24 hours", book: "Book",
@@ -333,7 +335,8 @@ window.TEXTS = {
     hello: "Hello, I am the virtual receptionist. How can I help you?",
     connecting: "Connecting", listening: "Listening", undo: "Cancel", stop: "Stop and send", micOn: "Listening. Press the microphone to send", again: "Deleted. Speak again", speaking: "Speaking", hang: "End", done: "Send", sending: "One moment", window: "Listening. Closes if you stay silent", ended: "Voice conversation ended. Tap the microphone to talk again.",
     sent: "Sent to reception", waiting: "Sent to reception. Waiting for them to confirm", asked: "Question sent to reception. They will answer here", answered: "Answer from reception", confirmed: "Reception has confirmed your request", declined: "Reception cannot offer this as requested. You can suggest another option here or dial 0.", attended: "Reception has seen your message and is dealing with it",
-    error: "The virtual receptionist is not available right now. Please dial 0 for reception.", mic: "There is no access to the microphone. Allow it in the browser or type your message."
+    subBackup: "Automatic answers. Reception confirms every request.", noVoice: "Sorry, voice is not working at the moment. Please type your message and I will answer here.",
+    mic: "There is no access to the microphone. Allow it in the browser or type your message."
   },
   fr: {
     lang: "Français", welcome: "Bienvenue", offer: "Offres de la semaine", offerSub: "Dîner et spa à meilleur prix", close: "Fermer", talkTo: "Réceptionniste virtuel, 24 h sur 24", book: "Réserver",
@@ -342,7 +345,8 @@ window.TEXTS = {
     hello: "Bonjour, je suis le réceptionniste virtuel. Comment puis-je vous aider ?",
     connecting: "Connexion", listening: "Je vous écoute", undo: "Annuler", stop: "Arrêter et envoyer", micOn: "Je vous écoute. Touchez le micro pour envoyer", again: "Effacé. Parlez à nouveau", speaking: "Je parle", hang: "Terminer", done: "Envoyer", sending: "Un instant", window: "Je vous écoute. Se ferme sans réponse", ended: "Conversation vocale terminée. Touchez le micro pour parler à nouveau.",
     sent: "Transmis à la réception", waiting: "Transmis à la réception. En attente de confirmation", asked: "Question transmise à la réception. Elle vous répondra ici", answered: "Réponse de la réception", confirmed: "La réception a confirmé votre demande", declined: "La réception ne peut pas le proposer tel quel. Vous pouvez suggérer une autre option ici ou composer le 0.", attended: "La réception a vu votre message et s’en occupe",
-    error: "Le réceptionniste virtuel n’est pas disponible pour le moment. Composez le 0 pour joindre la réception.", mic: "Le micro n’est pas accessible. Autorisez-le dans le navigateur ou écrivez votre message."
+    subBackup: "Réponses automatiques. La réception confirme chaque demande.", noVoice: "Désolé, la voix ne fonctionne pas pour le moment. Écrivez votre message et je vous répondrai ici.",
+    mic: "Le micro n’est pas accessible. Autorisez-le dans le navigateur ou écrivez votre message."
   }
 };
 window.DESK = {
@@ -350,6 +354,7 @@ window.DESK = {
     guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
     pending: "Por atender", urgent: "Urgentes", done: "Resueltas", room: "Habitación", change: "Cambio", received: "Recibida", person: "persona", people: "personas", about: "aprox.", hotelTime: "Hora del hotel:", empty: "Todavía no hay solicitudes. Aparecen aquí en cuanto un huésped envía una.", s_replaced: "Sustituida", isUrgent: "Urgente",
     confirm: "Confirmar", here: "Pulse aquí", answer: "Responder", cancel: "Cancelar", speakIn: "Dicto en", failed: "No se pudo traducir y el huésped no ha recibido nada. Vuelva a pulsar Enviar, o escriba la respuesta en el idioma del huésped (%) y envíela sin traducir.", sendRaw: "Enviar sin traducir", notTranslated: "Enviada sin traducir.", answered: "Respuesta enviada", guestRead: "El huésped lee", write: "Escriba o dicte la respuesta para el huésped", dictate: "Dictar", dictating: "Hable ahora. Revise el texto antes de enviarlo.", noMic: "No se puede dictar aquí. Permita el micrófono o escriba la respuesta.", sendA: "Enviar", sendingA: "Enviando", s_answered: "Respondida", example: "Ejemplo", samples: ["Mesa para cenar en Restaurante Marea", "Dos almohadas y una manta"], decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
+    ready: "Respuestas ya traducidas, listas para enviar:", phrases: ["Sí, podemos hacerlo.", "Lo sentimos, no es posible.", "Le llamaremos a su habitación en unos minutos.", "Está en camino."],
     langs: { es: "Español", en: "Inglés", fr: "Francés", other: "Otro idioma" },
     types: { question: "Pregunta", restaurant: "Restaurante", spa: "Spa", transfer: "Traslado", room_service: "Comida a la habitación", housekeeping: "Limpieza y habitación", maintenance: "Avería", checkout: "Entrada o salida", complaint: "Queja", emergency: "Emergencia", person: "Quiere hablar con una persona", other: "Otra solicitud" }
   },
@@ -357,6 +362,7 @@ window.DESK = {
     guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
     pending: "To handle", urgent: "Urgent", done: "Resolved", room: "Room", change: "Change", received: "Received", person: "person", people: "people", about: "about", hotelTime: "Hotel time:", empty: "No requests yet. They appear here as soon as a guest sends one.", s_replaced: "Replaced", isUrgent: "Urgent",
     confirm: "Confirm", here: "Click here", answer: "Answer", cancel: "Cancel", speakIn: "I dictate in", failed: "It could not be translated, and the guest has received nothing. Press Send again, or write the answer in the guest’s language (%) and send it untranslated.", sendRaw: "Send untranslated", notTranslated: "Sent untranslated.", answered: "Answer sent", guestRead: "The guest reads", write: "Type or dictate the answer for the guest", dictate: "Dictate", dictating: "Speak now. Check the text before you send it.", noMic: "Dictation is not available here. Allow the microphone or type the answer.", sendA: "Send", sendingA: "Sending", s_answered: "Answered", example: "Example", samples: ["Dinner table at Restaurante Marea", "Two pillows and a blanket"], decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
+    ready: "Answers already translated, ready to send:", phrases: ["Yes, we can do that.", "Sorry, that is not possible.", "We will call your room in a few minutes.", "It is on its way."],
     langs: { es: "Spanish", en: "English", fr: "French", other: "Other language" },
     types: { question: "Question", restaurant: "Restaurant", spa: "Spa", transfer: "Transfer", room_service: "Room service", housekeeping: "Housekeeping", maintenance: "Repair", checkout: "Check-in or check-out", complaint: "Complaint", emergency: "Emergency", person: "Wants to speak to a person", other: "Other request" }
   },
@@ -364,12 +370,420 @@ window.DESK = {
     guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
     pending: "À traiter", urgent: "Urgentes", done: "Traitées", room: "Chambre", change: "Modification", received: "Reçue", person: "personne", people: "personnes", about: "environ", hotelTime: "Heure de l’hôtel :", empty: "Pas encore de demande. Elles apparaissent ici dès qu’un client en envoie une.", s_replaced: "Remplacée", isUrgent: "Urgent",
     confirm: "Confirmer", here: "Cliquez ici", answer: "Répondre", cancel: "Annuler", speakIn: "Je dicte en", failed: "Traduction impossible : le client n’a rien reçu. Appuyez de nouveau sur Envoyer, ou écrivez la réponse dans la langue du client (%) et envoyez-la sans traduction.", sendRaw: "Envoyer sans traduire", notTranslated: "Envoyée sans traduction.", answered: "Réponse envoyée", guestRead: "Le client lit", write: "Écrivez ou dictez la réponse au client", dictate: "Dicter", dictating: "Parlez maintenant. Vérifiez le texte avant l’envoi.", noMic: "La dictée n’est pas disponible ici. Autorisez le micro ou écrivez la réponse.", sendA: "Envoyer", sendingA: "Envoi", s_answered: "Répondue", example: "Exemple", samples: ["Table pour dîner au Restaurante Marea", "Deux oreillers et une couverture"], decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
+    ready: "Réponses déjà traduites, prêtes à envoyer :", phrases: ["Oui, c’est possible.", "Désolés, ce n’est pas possible.", "Nous vous appellerons dans votre chambre dans quelques minutes.", "C’est en route."],
     langs: { es: "Espagnol", en: "Anglais", fr: "Français", other: "Autre langue" },
     types: { question: "Question", restaurant: "Restaurant", spa: "Spa", transfer: "Transfert", room_service: "Repas en chambre", housekeeping: "Ménage et chambre", maintenance: "Panne", checkout: "Arrivée ou départ", complaint: "Réclamation", emergency: "Urgence", person: "Souhaite parler à une personne", other: "Autre demande" }
   }
 };
 </script>
 <script src="lib/elevenlabs-1.45.0.js"></script>
+<script>
+/* Text backup: answers without AI and without credits, when the ElevenLabs service does not work.
+   It recognises words, answers from the hotel information and takes simple requests, which reception confirms as always.
+   Keep the answers equal to the knowledge base. app.js decides when to use it. */
+window.SCRIPT = (() => {
+const L3 = (es, en, fr) => ({ es, en, fr });
+
+/* ---------- answers from the hotel information: [words, answer] ---------- */
+const FAQ = [
+  [/wi ?fi|internet|contrasena|password|mot de passe/, L3("El Wi-Fi es gratis en todo el hotel. La red es Brisalta-Guest y la contraseña está en la tarjeta de su habitación.", "Wi-Fi is free in the whole hotel. The network is Brisalta-Guest and the password is on the card in your room.", "Le Wi-Fi est gratuit dans tout l’hôtel. Le réseau est Brisalta-Guest et le mot de passe est sur la carte dans votre chambre.")],
+  [/ofertas?\b|\boffers?\b|offres?\b|promo|descuento|discount|reduction/, L3("Esta semana hay dos ofertas: cena al atardecer por 32 euros por persona, de domingo a jueves de 19:30 a 20:30, y un 15 % menos en masajes de 50 minutos, de lunes a jueves de 10:00 a 13:00.", "There are two offers this week: a sunset dinner for 32 euros per person, Sunday to Thursday from 19:30 to 20:30, and 15% off 50-minute massages, Monday to Thursday from 10:00 to 13:00.", "Il y a deux offres cette semaine : un dîner au coucher du soleil à 32 euros par personne, du dimanche au jeudi de 19:30 à 20:30, et 15 % de réduction sur les massages de 50 minutes, du lundi au jeudi de 10:00 à 13:00.")],
+  [/(caja|box|panier).*(desayuno|breakfast|petit dejeuner)|(desayuno|breakfast|petit dejeuner).*(caja|box|panier|temprano|early|avant)|early breakfast/, L3("Si sale antes de las 07:30, le preparamos gratis un desayuno para llevar. Hay que pedirlo antes de las 21:00 de la noche anterior.", "If you leave before 07:30, we can prepare a free breakfast box. Please order it before 21:00 the night before.", "Si vous partez avant 07:30, nous préparons gratuitement un petit-déjeuner à emporter. Il faut le commander avant 21:00 la veille.")],
+  [/desayun|breakfast|petit dejeuner/, L3("El desayuno bufé es de 07:30 a 10:30, los fines de semana hasta las 11:00, en Restaurante Marea, planta baja. Está incluido en la mayoría de las tarifas; si no, cuesta 18 euros por persona.", "The breakfast buffet is from 07:30 to 10:30, until 11:00 at weekends, in Restaurante Marea on the ground floor. It is included in most rates; otherwise it is 18 euros per person.", "Le petit-déjeuner buffet est servi de 07:30 à 10:30, jusqu’à 11:00 le week-end, au Restaurante Marea, au rez-de-chaussée. Il est inclus dans la plupart des tarifs ; sinon, il coûte 18 euros par personne.")],
+  [/\bbar\b|terraza|terrace|terrasse|copas|cocktail|coctel/, L3("El Terraza Bar está en la azotea, planta 4, y abre de 12:00 a 00:00. Sirve platos ligeros hasta las 22:00.", "Terraza Bar is on the rooftop, 4th floor, open from 12:00 to 00:00. It serves light dishes until 22:00.", "Le Terraza Bar est sur le toit, au 4e étage, ouvert de 12:00 à 00:00. Il sert des plats légers jusqu’à 22:00.")],
+  [/equipaje|maletas?|luggage|baggage|suitcase|bagages?|valises?|consigna|consigne/, L3("Guardamos su equipaje gratis antes de la entrada y después de la salida.", "We store your luggage for free before check-in and after check-out.", "Nous gardons vos bagages gratuitement avant l’arrivée et après le départ.")],
+  [/check ?(in|out)|\bentrada\b|\bsalida\b|arrivee|\bdepart\b|late check|dejar la habitacion|leave the room/, L3("La entrada es desde las 15:00 y la salida hasta las 12:00. La salida tardía, hasta las 14:00, cuesta unos 25 euros y la confirma recepción.", "Check-in is from 15:00 and check-out until 12:00. Late check-out, until 14:00, is about 25 euros and reception confirms it.", "L’arrivée se fait à partir de 15:00 et le départ jusqu’à 12:00. Le départ tardif, jusqu’à 14:00, coûte environ 25 euros et la réception le confirme.")],
+  [/sauna|steam|vapor|hammam|bano turco/, L3("La sauna y el baño de vapor son gratis para los huéspedes, de 10:00 a 20:00, sin reserva. Edad mínima: 16 años.", "The sauna and steam room are free for guests, from 10:00 to 20:00, no booking needed. Minimum age: 16.", "Le sauna et le hammam sont gratuits pour les clients, de 10:00 à 20:00, sans réservation. Âge minimum : 16 ans.")],
+  [/\bspa\b|masaj|massage|facial|exfolia|scrub|gommage|tratamiento|treatment|\bsoins?\b/, L3("Spa Sal está en la planta -1 y abre de 10:00 a 20:00, con reserva. Masaje relajante: 25 minutos, 38 euros, o 50 minutos, 65. Masaje intenso: 50 minutos, 72. En pareja: 50 minutos, 125 para dos. Exfoliación corporal, 48. Facial hidratante, 52.", "Spa Sal is on floor -1, open from 10:00 to 20:00, by booking. Relaxing massage: 25 minutes, 38 euros, or 50 minutes, 65. Deep tissue: 50 minutes, 72. Couples massage: 50 minutes, 125 for two. Body scrub, 48. Hydrating facial, 52.", "Le Spa Sal est au niveau -1, ouvert de 10:00 à 20:00, sur réservation. Massage relaxant : 25 minutes, 38 euros, ou 50 minutes, 65. Massage profond : 50 minutes, 72. En couple : 50 minutes, 125 pour deux. Gommage du corps, 48. Soin du visage hydratant, 52.")],
+  [/piscina|\bpool\b|piscine|\bswim|nadar|nager/, L3("La piscina está en la azotea, planta 4, y abre de 09:00 a 20:00. Hay toallas allí. Los menores de 12 años deben ir con un adulto y no hay socorrista.", "The pool is on the rooftop, 4th floor, open from 09:00 to 20:00. Towels are there. Children under 12 must be with an adult, and there is no lifeguard.", "La piscine est sur le toit, au 4e étage, ouverte de 09:00 à 20:00. Les serviettes sont sur place. Les moins de 12 ans doivent être accompagnés d’un adulte et il n’y a pas de maître-nageur.")],
+  [/gimnasio|\bgym\b|fitness|salle de sport|musculation/, L3("El gimnasio está en la planta -1 y abre de 06:00 a 23:00 con la llave de la habitación.", "The gym is on floor -1, open from 06:00 to 23:00 with your room key.", "La salle de sport est au niveau -1, ouverte de 06:00 à 23:00 avec la clé de votre chambre.")],
+  [/\btaxi/, L3("Recepción le pide un taxi y suele llegar en 10 minutos. El precio no se sabe por adelantado.", "Reception can call a taxi, which usually arrives in 10 minutes. The fare is not known in advance.", "La réception peut appeler un taxi, qui arrive en général en 10 minutes. Le prix n’est pas connu à l’avance.")],
+  [/aeropuerto|airport|aeroport|traslado|transfer|navette|shuttle/, L3("Hay traslado al aeropuerto todos los días, reservando con 6 horas de antelación. Un coche hasta 3 personas cuesta unos 35 euros y una furgoneta hasta 7, unos 55. Tarda unos 30 minutos.", "There is an airport transfer every day, booked at least 6 hours ahead. A car for up to 3 people is about 35 euros and a van for up to 7 about 55. It takes about 30 minutes.", "Il y a un transfert pour l’aéroport tous les jours, à réserver 6 heures avant. Une voiture jusqu’à 3 personnes coûte environ 35 euros et un van jusqu’à 7, environ 55. Le trajet dure environ 30 minutes.")],
+  [/bicicleta|\bbicis?\b|\bbikes?\b|bicycle|\bvelos?\b/, L3("Alquilamos bicicletas por 12 euros al día, con casco incluido.", "We rent bicycles for 12 euros per day, helmet included.", "Nous louons des vélos à 12 euros par jour, casque inclus.")],
+  [/aparca|parking|garaje|\bpark (my|the|a) car|stationn|coche electrico|electric car|voiture electrique/, L3("El aparcamiento cuesta 15 euros por noche y las plazas son limitadas. Hay dos cargadores para coches eléctricos.", "Parking is 15 euros per night, with limited spaces. There are two electric car chargers.", "Le parking coûte 15 euros par nuit et les places sont limitées. Il y a deux bornes pour voitures électriques.")],
+  [/mascota|perros?\b|\bpets?\b|\bdogs?\b|\bcats?\b|gatos?\b|animal|chiens?\b|\bchats?\b/, L3("Admitimos perros de hasta 10 kg por 15 euros la noche; avísenos antes de llegar. No pueden entrar en el restaurante ni en la piscina.", "Dogs up to 10 kg are welcome for 15 euros per night; please tell us before arrival. They are not allowed in the restaurant or the pool.", "Les chiens jusqu’à 10 kg sont acceptés pour 15 euros par nuit ; prévenez-nous avant l’arrivée. Ils ne sont pas admis au restaurant ni à la piscine.")],
+  [/fumar|smok(e|ing)|\bfumer\b|fumeur/, L3("Solo se puede fumar en la terraza de la azotea.", "Smoking is only allowed on the rooftop terrace.", "Il est permis de fumer uniquement sur la terrasse du toit.")],
+  [/silencio|quiet hours|heures de silence|\bcalme\b/, L3("Las horas de silencio son de 23:00 a 08:00.", "Quiet hours are from 23:00 to 08:00.", "Les heures de silence sont de 23:00 à 08:00.")],
+  [/lavanderia|laundry|blanchisserie|pressing|lavar (la )?ropa|planchado|dry clean/, L3("La ropa entregada antes de las 10:00 vuelve el mismo día antes de las 20:00, menos los domingos. Camisa, 4 euros; pantalón, 6; vestido, 9; traje, 15. Solo planchar cuesta la mitad.", "Laundry handed in before 10:00 is back the same day by 20:00, except Sundays. Shirt, 4 euros; trousers, 6; dress, 9; suit, 15. Ironing only is half price.", "Le linge remis avant 10:00 est rendu le jour même avant 20:00, sauf le dimanche. Chemise, 4 euros ; pantalon, 6 ; robe, 9 ; costume, 15. Repassage seul : moitié prix.")],
+  [/medico|doctor|medecin|docteur/, L3("Recepción puede llamar a un médico a cualquier hora. Marque el 0 desde la habitación. En una emergencia, llame al 112.", "Reception can call a doctor at any time. Dial 0 from your room. In an emergency, call 112.", "La réception peut appeler un médecin à toute heure. Composez le 0 depuis votre chambre. En cas d’urgence, appelez le 112.")],
+  [/ninera|canguro|babysit|baby sit|garde d enfants?/, L3("Hay servicio de canguro por 14 euros la hora, avisando con 24 horas.", "Babysitting is 14 euros per hour, with 24 hours’ notice.", "La garde d’enfants coûte 14 euros de l’heure, à demander 24 heures avant.")],
+  [/sala de reunion|meeting room|salle de reunion/, L3("La sala de reuniones es para hasta 16 personas: 120 euros medio día o 200 el día completo.", "The meeting room is for up to 16 people: 120 euros for half a day or 200 for a full day.", "La salle de réunion accueille jusqu’à 16 personnes : 120 euros la demi-journée ou 200 la journée.")],
+  [/imprimir|impresora|\bprint|imprim|paraguas|umbrella|parapluie/, L3("En recepción puede imprimir hasta 10 páginas gratis y pedir prestado un paraguas.", "At reception you can print up to 10 pages for free and borrow an umbrella.", "À la réception, vous pouvez imprimer jusqu’à 10 pages gratuitement et emprunter un parapluie.")],
+  [/caja fuerte|\bsafe\b|coffre fort|minibar|secador|hair ?dryer|seche cheveux|aire acondicionado|air condition|climatisation|kettle|hervidor|bouilloire/, L3("Todas las habitaciones tienen aire acondicionado, caja fuerte, minibar, hervidor con café y té, secador, smart TV y dos botellas de agua gratis al día.", "Every room has air conditioning, a safe, a minibar, a kettle with coffee and tea, a hairdryer, a smart TV and two free bottles of water a day.", "Chaque chambre a la climatisation, un coffre-fort, un minibar, une bouilloire avec café et thé, un sèche-cheveux, une smart TV et deux bouteilles d’eau gratuites par jour.")],
+  [/cama supletoria|extra bed|lit supplementaire/, L3("Una cama supletoria cuesta 30 euros por noche y depende de la disponibilidad.", "An extra bed is 30 euros per night, subject to availability.", "Un lit supplémentaire coûte 30 euros par nuit, selon disponibilité.")],
+  [/limpieza|limpian|cleaning|housekeeping|menage/, L3("La limpieza diaria es de 09:00 a 14:00. Si prefiere otra hora, dígamelo.", "Daily cleaning is from 09:00 to 14:00. If you prefer another time, please tell me.", "Le ménage est fait tous les jours de 09:00 à 14:00. Si vous préférez une autre heure, dites-le-moi.")],
+  [/recomiend|recomenda|recommend|visitar|\bvisit|que ver|que hacer|things to do|cerca|\bnear|playa|beach|plage|puerto viejo|harbou?r|\bport\b|mercado|market|marche de|faro\b|lighthouse|phare|a voir|\bpres de/, L3("Cerca del hotel tiene la Playa del Faro, a 3 minutos a pie, el puerto viejo con restaurantes de marisco, a 10, y el mercado de Puerto Claro, a 12. El camino del faro son 4 km fáciles, mejor al atardecer.", "Near the hotel you have Playa del Faro beach, 3 minutes on foot, the old harbour with seafood restaurants, 10 minutes, and Puerto Claro market, 12 minutes. The lighthouse path is an easy 4 km walk, best at sunset.", "Près de l’hôtel, vous avez la plage Playa del Faro, à 3 minutes à pied, le vieux port et ses restaurants de fruits de mer, à 10 minutes, et le marché de Puerto Claro, à 12. Le sentier du phare fait 4 km faciles, idéal au coucher du soleil.")],
+  [/vegan|vegetarian|vegetal|vegetarien/, L3("Vegano: hamburguesa vegetal, 15 euros; penne con tomate, 12; hummus, 9; gazpacho, 7. Vegetariano: pizza margarita, 13, y ensalada de queso de cabra, 12.", "Vegan: vegetable burger, 15 euros; penne with tomato, 12; hummus, 9; gazpacho, 7. Vegetarian: Margherita pizza, 13, and goat cheese salad, 12.", "Végan : burger de légumes, 15 euros ; penne à la tomate, 12 ; houmous, 9 ; gazpacho, 7. Végétarien : pizza margherita, 13, et salade de chèvre, 12.")],
+  [/room service|servicio de habitaciones|comida a la habitacion|repas en chambre|\bmenu\b|\bcarta\b|\bcarte\b|platos|dishes|\bplats\b/, L3("La comida a la habitación se sirve de 07:30 a 23:00 y suele tardar de 30 a 40 minutos. Hamburguesa Brisalta, 17 euros; sándwich club, 14; pizza margarita, 13; lubina, 23; arroz de marisco, 21; tarta de queso, 7. ¿Qué le apetece?", "Room service is from 07:30 to 23:00 and usually takes 30 to 40 minutes. Brisalta burger, 17 euros; club sandwich, 14; Margherita pizza, 13; sea bass, 23; seafood rice, 21; cheesecake, 7. What would you like?", "Le repas en chambre est servi de 07:30 à 23:00 et prend en général 30 à 40 minutes. Burger Brisalta, 17 euros ; club sandwich, 14 ; pizza margherita, 13 ; bar grillé, 23 ; riz aux fruits de mer, 21 ; cheesecake, 7. Que désirez-vous ?")],
+  [/restaurant|\bcenar?\b|\bcenas\b|dinner|\bdiner\b|almuerzo|almorzar|comer\b|\blunch\b|dejeuner|\beat\b|manger/, L3("Restaurante Marea, en la planta baja, sirve comidas de 13:00 a 15:30 y cenas de 19:30 a 22:30. Es cocina mediterránea. Si quiere una mesa, dígame día, hora y personas.", "Restaurante Marea, on the ground floor, serves lunch from 13:00 to 15:30 and dinner from 19:30 to 22:30. The food is Mediterranean. If you would like a table, tell me the day, time and number of people.", "Le Restaurante Marea, au rez-de-chaussée, sert le déjeuner de 13:00 à 15:30 et le dîner de 19:30 à 22:30. La cuisine est méditerranéenne. Si vous voulez une table, dites-moi le jour, l’heure et le nombre de personnes.")],
+  [/direccion|address|adresse|donde esta(n)? el hotel|where is the hotel|ou est l hotel/, L3("El hotel está en Paseo del Faro 12, Puerto Claro.", "The hotel is at Paseo del Faro 12, Puerto Claro.", "L’hôtel se trouve au Paseo del Faro 12, Puerto Claro.")],
+  [/recepcion|reception|telefono|\bphone\b|telephone/, L3("Recepción está en la planta baja y abre las 24 horas. Desde el teléfono de la habitación, marque el 0.", "Reception is on the ground floor, open 24 hours. From your room phone, dial 0.", "La réception est au rez-de-chaussée, ouverte 24 h sur 24. Depuis le téléphone de la chambre, composez le 0.")]
+];
+
+/* ---------- things that can be ordered: [words, names, price] ---------- */
+const MENU = [
+  [/(vegetable|veggie|vegan) burgers?|hamburguesas? (vegetal(es)?|veganas?)|burgers? (de legumes|vegetal|vegan)/, L3("hamburguesa vegetal", "vegetable burger", "burger de légumes"), 15],
+  [/((brisalta|beef) )?burgers?( brisalta)?|hamburguesas?( brisalta)?|hamburgers?/, L3("hamburguesa Brisalta", "Brisalta burger", "burger Brisalta"), 17],
+  [/club sandwich(es)?|sandwich(es)?( club)?/, L3("sándwich club", "club sandwich", "club sandwich"), 14],
+  [/sea bass|lubinas?|bar grille/, L3("lubina a la plancha", "grilled sea bass", "bar grillé"), 23],
+  [/seafood rice|arroz(es)?( de marisco)?|riz( aux fruits de mer)?|paella/, L3("arroz de marisco", "seafood rice", "riz aux fruits de mer"), 21],
+  [/pizzas?( margh?arita| margherita)?/, L3("pizza margarita", "Margherita pizza", "pizza margherita"), 13],
+  [/penne|(kids|children s) pasta|pasta infantil/, L3("penne con tomate y albahaca", "penne with tomato and basil", "penne à la tomate et au basilic"), 12],
+  [/pasta|pates/, L3("pasta con tomate", "pasta with tomato", "pâtes à la tomate"), 8],
+  [/chicken fingers|fingers de pollo|nuggets/, L3("fingers de pollo con patatas", "chicken fingers with fries", "bâtonnets de poulet avec frites"), 9],
+  [/gazpachos?/, L3("gazpacho", "gazpacho", "gazpacho"), 7],
+  [/(goat cheese )?salads?|ensaladas?( de queso de cabra)?|salades?( de chevre)?/, L3("ensalada de queso de cabra", "goat cheese salad", "salade de chèvre"), 12],
+  [/croquettes?|croquetas?/, L3("croquetas de jamón ibérico", "Iberian ham croquettes", "croquettes de jambon ibérique"), 10],
+  [/hummus|houmous/, L3("hummus", "hummus", "houmous"), 9],
+  [/continental( breakfast)?|desayuno continental|petit dejeuner continental/, L3("desayuno continental", "continental breakfast", "petit-déjeuner continental"), 14],
+  [/eggs?|huevos?|oeufs?/, L3("huevos con tostada", "eggs with toast", "œufs avec toast"), 11],
+  [/tostadas?|toasts?/, L3("tostada con tomate", "tostada with tomato", "tostada à la tomate"), 6],
+  [/cheesecakes?|tartas? de queso/, L3("tarta de queso", "cheesecake", "cheesecake"), 7],
+  [/brownies?/, L3("brownie con helado", "brownie with ice cream", "brownie avec glace"), 7],
+  [/seasonal fruit|frutas?|\bfruits?\b(?! de mer)/, L3("fruta de temporada", "seasonal fruit", "fruits de saison"), 6],
+  [/orange juices?|zumos?( de naranja)?|jus d ?orange/, L3("zumo de naranja", "orange juice", "jus d’orange"), 5],
+  [/alcohol free beers?|cervezas? sin( alcohol)?|bieres? sans alcool/, L3("cerveza sin alcohol", "alcohol-free beer", "bière sans alcool"), 4],
+  [/beers?|cervezas?|bieres?/, L3("cerveza", "beer", "bière"), 4],
+  [/bottles? of (red |white |rose |house )?wine|botellas? de vino( tinto| blanco| rosado)?|bouteilles? de vin( rouge| blanc| rose)?/, L3("botella de vino de la casa", "bottle of house wine", "bouteille de vin de la maison"), 24],
+  [/(glass(es)? of )?(red |white |house )?wines?|(copas? de )?vinos?( tinto| blanco| rosado)?|(verres? de )?vins?( rouge| blanc| rose)?/, L3("copa de vino de la casa", "glass of house wine", "verre de vin de la maison"), 6],
+  [/cokes?|coca ?colas?|soft drinks?|refrescos?|sodas?|fanta|sprite/, L3("refresco", "soft drink", "boisson gazeuse"), 3.5],
+  [/coffees?|cafes?|teas?|un te|(?:un|du) the|thes/, L3("café o té", "coffee or tea", "café ou thé"), 3],
+  [/(bottles? of |sparkling |still )?waters?|(botellas? de )?aguas?|(bouteilles? d )?eaux?/, L3("agua 50 cl", "water 50 cl", "eau 50 cl"), 3]
+];
+const ROOM = [
+  [/extra beds?|camas? supletorias?|lits? supplementaires?/, L3("cama supletoria", "extra bed", "lit supplémentaire"), 30],
+  [/towels?|toallas?|serviettes?/, L3("toallas", "towels", "serviettes")], [/pillows?|almohadas?|oreillers?/, L3("almohadas", "pillows", "oreillers")],
+  [/blankets?|mantas?|couvertures?/, L3("mantas", "blankets", "couvertures")], [/toiletr\w+|articulos de bano|articles de toilette|shampoo|champu|shampoing|\bsoap\b|jabon|savon/, L3("artículos de baño", "toiletries", "articles de toilette")],
+  [/tooth ?brush\w*|cepillos? de dientes|brosses? a dents/, L3("kit dental", "toothbrush kit", "kit dentaire")], [/\biron\b|\bplancha\b|fer a repasser/, L3("plancha", "iron", "fer à repasser")],
+  [/chargers?|cargador(es)?|chargeurs?/, L3("cargador de móvil", "phone charger", "chargeur de téléphone")], [/adapt\w+/, L3("adaptador de enchufe", "plug adapter", "adaptateur de prise")],
+  [/(baby )?cots?\b|cribs?|cunas?|lits? bebe|lits? pour bebe/, L3("cuna", "baby cot", "lit bébé")], [/high chairs?|tronas?|chaises? hautes?/, L3("trona", "high chair", "chaise haute")],
+  [/clean( my| the| up)?( room)?|cleaning|limpi\w+|menage|nettoy\w+/, L3("limpieza de la habitación", "room cleaning", "ménage de la chambre")],
+  [/wake ?up( call)?|desperta\w+|reveil\w*/, L3("llamada para despertar", "wake-up call", "appel de réveil")]
+];
+const SPA = {
+  couple: { re: /couples?\b|en pareja|para parejas|en couple/, name: L3("Masaje en pareja, 50 min", "Couples massage, 50 min", "Massage en couple, 50 min"), total: 125, long: true },
+  deep: { re: /deep|tissue|intenso|profundo|descontracturante|profond/, name: L3("Masaje intenso, 50 min", "Deep tissue massage, 50 min", "Massage profond, 50 min"), price: 72, long: true },
+  scrub: { re: /scrub|exfolia\w+|gommage/, name: L3("Exfoliación corporal, 40 min", "Sea salt body scrub, 40 min", "Gommage du corps, 40 min"), price: 48 },
+  facial: { re: /facial|visage|limpieza de cara/, name: L3("Facial hidratante, 45 min", "Hydrating facial, 45 min", "Soin du visage hydratant, 45 min"), price: 52 },
+  relax25: { name: L3("Masaje relajante, 25 min", "Relaxing massage, 25 min", "Massage relaxant, 25 min"), price: 38 },
+  relax50: { name: L3("Masaje relajante, 50 min", "Relaxing massage, 50 min", "Massage relaxant, 50 min"), price: 65, long: true }
+};
+
+/* ---------- what it says ---------- */
+const SAY = {
+  es: {
+    ask: { treatment: "qué tratamiento desea: masaje relajante, intenso o en pareja, exfoliación o facial", length: "si lo prefiere de 25 o de 50 minutos", items: "qué desea pedir", things: "qué necesita", problem: "qué ocurre", day: "para qué día", time: "a qué hora", people: "para cuántas personas", room: "el número de su habitación", change: "qué desea cambiar" },
+    need: x => `Dígame, por favor, ${x}.`, and: " y ", retry: "Disculpe, no le he entendido bien.",
+    sent: (x, r) => `He enviado su solicitud a recepción: ${x}. ${r ? "Es para la habitación " + r + ". " : ""}Se lo confirmarán aquí, en el chat.`,
+    question: "He pasado su pregunta a recepción. Le responderán aquí, en el chat.", kitchen: " La cocina confirmará lo de la alergia.",
+    unknown: "No tengo esa información. ¿Quiere que pase su pregunta a recepción?", unknownRoom: "No tengo esa información. Si quiere que pase su pregunta a recepción, dígame el número de su habitación.",
+    dropped: "De acuerdo, lo dejamos así. ¿En qué más puedo ayudarle?", hello: "Hola. ¿En qué puedo ayudarle? Puedo darle información del hotel o enviar una solicitud a recepción.", thanks: "De nada.", ok: "De acuerdo.",
+    bot: "Soy el recepcionista virtual del hotel. Ahora mismo respondo con textos preparados, y el equipo de recepción confirma cada solicitud.",
+    states: { new: "Todavía no. Recepción tiene su solicitud y se la confirmará aquí.", confirmed: "Sí, recepción la ha confirmado.", declined: "Recepción no puede ofrecerla tal como la pidió. Puede proponerme otra opción.", attended: "Recepción ya se está ocupando.", answered: "Recepción ya le ha respondido aquí, en el chat.", replaced: "Recepción tiene su última solicitud." },
+    price: x => `El precio orientativo es de ${x}. Recepción confirma el precio final.`, noPrice: "No tengo un precio para esa solicitud. Recepción se lo confirmará.",
+    part: "¿De la mañana o de la tarde?", past: "Esa hora ya ha pasado.", soon: "El traslado se reserva con al menos 6 horas de antelación.",
+    hours: { restaurant: "El restaurante sirve desayunos de 07:30 a 10:30, comidas de 13:00 a 15:30 y cenas de 19:30 a 22:30.", sunset: "La cena al atardecer es de domingo a jueves, de 19:30 a 20:30.", spa: "El spa abre de 10:00 a 20:00 y el último tratamiento empieza a las 19:00.", room_service: "La comida a la habitación se sirve de 07:30 a 23:00.", late: "La salida tardía es hasta las 14:00 como máximo.", early: "La habitación está lista desde las 15:00, así que no necesita una entrada anticipada." },
+    many: "Para más de 7 personas, recepción le dirá qué vehículos hacen falta.",
+    emergency: "Llame al 112 ahora y siga las instrucciones del personal y de los servicios de emergencia. Recepción ya está avisada.", emRoom: " Dígame el número de su habitación.",
+    person: "He avisado a recepción. También puede marcar el 0 desde el teléfono de la habitación.", sorry: "Siento mucho las molestias.", updated: (x, r) => `He actualizado su solicitud en recepción: ${x}. ${r ? "Es para la habitación " + r + ". " : ""}Se lo confirmarán aquí, en el chat.`, cancelled: "He pedido a recepción que cancele su solicitud. Se lo confirmarán aquí."
+  },
+  en: {
+    ask: { treatment: "which treatment you would like: relaxing, deep tissue or couples massage, body scrub or facial", length: "if you prefer 25 or 50 minutes", items: "what you would like to order", things: "what you need", problem: "what is wrong", day: "for which day", time: "at what time", people: "for how many people", room: "your room number", change: "what you would like to change" },
+    need: x => `Please tell me ${x}.`, and: " and ", retry: "Sorry, I did not quite understand.",
+    sent: (x, r) => `I have sent your request to reception: ${x}. ${r ? "It is for room " + r + ". " : ""}They will confirm it here in the chat.`,
+    question: "I have passed your question to reception. They will answer here in the chat.", kitchen: " The kitchen will confirm about the allergy.",
+    unknown: "I do not have that information. Would you like me to pass your question to reception?", unknownRoom: "I do not have that information. If you would like me to pass your question to reception, please tell me your room number.",
+    dropped: "All right, we will leave it. How else can I help you?", hello: "Hello. How can I help you? I can give you hotel information or send a request to reception.", thanks: "You are welcome.", ok: "All right.",
+    bot: "I am the hotel’s virtual receptionist. Right now I answer with prepared texts, and the reception team confirms every request.",
+    states: { new: "Not yet. Reception has your request and will confirm it here.", confirmed: "Yes, reception has confirmed it.", declined: "Reception cannot offer it as requested. You can suggest another option.", attended: "Reception is already dealing with it.", answered: "Reception has already answered here in the chat.", replaced: "Reception has your latest request." },
+    price: x => `The indicative price is ${x}. Reception confirms the final price.`, noPrice: "I do not have a price for that request. Reception will confirm it.",
+    part: "In the morning or in the evening?", past: "That time has already passed.", soon: "The transfer must be booked at least 6 hours ahead.",
+    hours: { restaurant: "The restaurant serves breakfast from 07:30 to 10:30, lunch from 13:00 to 15:30 and dinner from 19:30 to 22:30.", sunset: "The sunset dinner is Sunday to Thursday, from 19:30 to 20:30.", spa: "The spa is open from 10:00 to 20:00, and the last treatment starts at 19:00.", room_service: "Room service is from 07:30 to 23:00.", late: "Late check-out is until 14:00 at the latest.", early: "Rooms are ready from 15:00, so you do not need an early check-in." },
+    many: "For more than 7 people, reception will tell you which vehicles are needed.",
+    emergency: "Call 112 now and follow the instructions of the staff and the emergency services. Reception has been alerted.", emRoom: " Please tell me your room number.",
+    person: "I have told reception. You can also dial 0 from your room phone.", sorry: "I am very sorry for the trouble.", updated: (x, r) => `I have updated your request with reception: ${x}. ${r ? "It is for room " + r + ". " : ""}They will confirm it here in the chat.`, cancelled: "I have asked reception to cancel your request. They will confirm it here."
+  },
+  fr: {
+    ask: { treatment: "quel soin vous souhaitez : massage relaxant, profond ou en couple, gommage ou soin du visage", length: "si vous préférez 25 ou 50 minutes", items: "ce que vous souhaitez commander", things: "ce dont vous avez besoin", problem: "ce qui se passe", day: "pour quel jour", time: "à quelle heure", people: "pour combien de personnes", room: "votre numéro de chambre", change: "ce que vous souhaitez modifier" },
+    need: x => `Dites-moi, s’il vous plaît, ${x}.`, and: " et ", retry: "Excusez-moi, je n’ai pas bien compris.",
+    sent: (x, r) => `J’ai transmis votre demande à la réception : ${x}. ${r ? "C’est pour la chambre " + r + ". " : ""}Elle vous la confirmera ici, dans le chat.`,
+    question: "J’ai transmis votre question à la réception. Elle vous répondra ici, dans le chat.", kitchen: " La cuisine confirmera pour l’allergie.",
+    unknown: "Je n’ai pas cette information. Voulez-vous que je transmette votre question à la réception ?", unknownRoom: "Je n’ai pas cette information. Si vous voulez que je transmette votre question à la réception, dites-moi votre numéro de chambre.",
+    dropped: "D’accord, nous en restons là. Comment puis-je encore vous aider ?", hello: "Bonjour. Comment puis-je vous aider ? Je peux vous renseigner sur l’hôtel ou transmettre une demande à la réception.", thanks: "Je vous en prie.", ok: "D’accord.",
+    bot: "Je suis le réceptionniste virtuel de l’hôtel. En ce moment, je réponds avec des textes préparés, et l’équipe de la réception confirme chaque demande.",
+    states: { new: "Pas encore. La réception a votre demande et vous la confirmera ici.", confirmed: "Oui, la réception l’a confirmée.", declined: "La réception ne peut pas la proposer telle quelle. Vous pouvez me suggérer une autre option.", attended: "La réception s’en occupe déjà.", answered: "La réception vous a déjà répondu ici, dans le chat.", replaced: "La réception a votre dernière demande." },
+    price: x => `Le prix indicatif est de ${x}. La réception confirme le prix final.`, noPrice: "Je n’ai pas de prix pour cette demande. La réception vous le confirmera.",
+    part: "Le matin ou le soir ?", past: "Cette heure est déjà passée.", soon: "Le transfert se réserve au moins 6 heures à l’avance.",
+    hours: { restaurant: "Le restaurant sert le petit-déjeuner de 07:30 à 10:30, le déjeuner de 13:00 à 15:30 et le dîner de 19:30 à 22:30.", sunset: "Le dîner au coucher du soleil est proposé du dimanche au jeudi, de 19:30 à 20:30.", spa: "Le spa est ouvert de 10:00 à 20:00 et le dernier soin commence à 19:00.", room_service: "Le repas en chambre est servi de 07:30 à 23:00.", late: "Le départ tardif est possible jusqu’à 14:00 au plus tard.", early: "Les chambres sont prêtes à partir de 15:00, vous n’avez donc pas besoin d’une arrivée anticipée." },
+    many: "Pour plus de 7 personnes, la réception vous dira quels véhicules sont nécessaires.",
+    emergency: "Appelez le 112 maintenant et suivez les instructions du personnel et des services d’urgence. La réception est prévenue.", emRoom: " Dites-moi votre numéro de chambre.",
+    person: "J’ai prévenu la réception. Vous pouvez aussi composer le 0 depuis le téléphone de votre chambre.", sorry: "Je suis vraiment désolé pour ce désagrément.", updated: (x, r) => `J’ai mis à jour votre demande auprès de la réception : ${x}. ${r ? "C’est pour la chambre " + r + ". " : ""}Elle vous la confirmera ici, dans le chat.`, cancelled: "J’ai demandé à la réception d’annuler votre demande. Elle vous le confirmera ici."
+  }
+};
+const NAMES = {
+  breakfast: L3("Mesa para desayunar", "Table for breakfast", "Table pour le petit-déjeuner"), lunch: L3("Mesa para comer", "Table for lunch", "Table pour déjeuner"), dinner: L3("Mesa para cenar", "Table for dinner", "Table pour dîner"), sunset: L3("Cena al atardecer", "Sunset dinner", "Dîner au coucher du soleil"),
+  car: L3("Traslado al aeropuerto, coche", "Airport transfer, car", "Transfert à l’aéroport, voiture"), van: L3("Traslado al aeropuerto, furgoneta", "Airport transfer, van", "Transfert à l’aéroport, van"), group: L3("Traslado al aeropuerto, grupo", "Airport transfer, group", "Transfert à l’aéroport, groupe"), taxi: L3("Taxi", "Taxi", "Taxi"),
+  out: L3("Salida", "Check-out", "Départ"), late: L3("Salida tardía", "Late check-out", "Départ tardif"), early: L3("Entrada anticipada", "Early check-in", "Arrivée anticipée"),
+  food: L3("Pedido de comida", "Food order", "Commande de repas"), thing: L3("Petición para la habitación", "Request for the room", "Demande pour la chambre"), fault: L3("Avería en la habitación", "Something is not working in the room", "Panne dans la chambre"), leak: L3("Fuga de agua", "Water leak", "Fuite d’eau"),
+  complaint: L3("Queja del huésped", "Guest complaint", "Réclamation du client"), person: L3("Quiere hablar con una persona", "Wants to speak to a person", "Souhaite parler à une personne"), emergency: L3("Posible emergencia", "Possible emergency", "Urgence possible"), cancel: L3("Cancelar", "Cancel", "Annuler"),
+  says: L3("El huésped escribe", "The guest writes", "Le client écrit"), allergy: L3("Alergia", "Allergy", "Allergie"), offer: L3("Oferta del 15 % en masajes", "15% massage offer", "Offre de 15 % sur les massages"),
+  fee: L3("Si el desayuno no está incluido, 18 euros por persona", "If breakfast is not included, 18 euros per person", "Si le petit-déjeuner n’est pas inclus, 18 euros par personne"),
+  alert: L3("Aviso de seguridad", "Safety alert", "Alerte de sécurité"), upset: L3("El huésped está descontento", "The guest is unhappy", "Le client est mécontent"), human: L3("Pide una persona", "Asks for a person", "Demande une personne"), water: L3("Puede causar daños", "It may cause damage", "Cela peut causer des dégâts")
+};
+
+/* ---------- reading what the guest writes ---------- */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/([ap])\.\s?m\b\.?/g, "$1m").replace(/[’'`\-]/g, " ").replace(/(\d)[.](\d\d)\b/g, "$1:$2").replace(/[^a-z0-9:/ ]/g, " ").replace(/\s+/g, " ").trim();
+const STOP = {
+  es: /\b(hola|quiero|quisiera|querria|necesito|el|los|las|una|unas|unos|manana|habitacion|cual|cuando|donde|hay|tienen|tiene|puedo|puede|es|esta|para|por|con|gracias|buenas|buenos|dias|somos|reservar|mesa|hora|cuanto|cuesta|si|hoy|personas|y|del|al|que|pedir|noche|tarde)\b/g,
+  en: /\b(the|i|want|would|like|need|please|tomorrow|today|tonight|room|what|when|where|is|are|do|does|you|can|could|my|for|thanks|thank|hello|hi|we|book|have|at|to|and|people|of|how|much|yes|it|there|time|in|with|morning|evening|order)\b/g,
+  fr: /\b(je|voudrais|bonjour|bonsoir|une|les|pour|demain|aujourd|hui|chambre|quel|quelle|quand|est|avez|puis|ma|mon|merci|nous|vous|reserver|des|du|besoin|ai|personnes|heures?|et|oui|le|un|combien|ou|sommes|soir|matin|dans|avec|commander)\b/g
+};
+function language(x, current) {
+  const s = Object.entries(STOP).map(([c, re]) => [c, (x.match(re) || []).length]).sort((a, b) => b[1] - a[1]);
+  return s[0][0] !== current && s[0][1] > s[1][1] && (s[0][1] > 1 || !(x.match(STOP[current]) || []).length) ? s[0][0] : current;
+}
+const NUM = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, deux: 2, trois: 3, quatre: 4, cinq: 5, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12 };
+const digits = (x, l) => x.replace(/[a-z]+/g, w => w === "once" && l !== "es" ? w : NUM[w] || w).replace(/\ba la una\b/g, "a las 1").replace(/\b(one|une) (o clock|heure)\b/g, "1 h");
+const MONTHS = "january|enero|janvier february|febrero|fevrier march|marzo|mars april|abril|avril may|mayo|mai june|junio|juin july|julio|juillet august|agosto|aout september|septiembre|septembre october|octubre|octobre november|noviembre|novembre december|diciembre|decembre".split(" ");
+const DAYS = "sunday|domingo|dimanche monday|lunes|lundi tuesday|martes|mardi wednesday|miercoles|mercredi thursday|jueves|jeudi friday|viernes|vendredi saturday|sabado|samedi".split(" ");
+const iso = d => d.toISOString().slice(0, 10), plus = (date, n) => { const d = new Date(date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return iso(d); }, dow = date => new Date(date + "T12:00:00Z").getUTCDay();
+const min = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; }, pad = n => String(n).padStart(2, "0");
+const lastOf = (x, re) => [...x.matchAll(re)].pop();
+
+/* Finds room, day, time and people. Each part is taken out of the text once read, so no number is read twice. */
+function read(text, l, expects, today) {
+  let x = " " + digits(norm(text), l) + " "; const out = {}, cut = m => { x = x.slice(0, m.index) + " ".repeat(m[0].length) + x.slice(m.index + m[0].length); };
+  let m = lastOf(x, /\b(?:habitacion|room|chambre|hab)\s+(?:(?:numero|number|no|n|is|es|est|la|the|el)\s+)*(\d{1,4})\b(?!:)/g) || lastOf(x, /(?<![:/\d])\b([1-9]\d{2})\b(?![:/]|\s*(?:euros?|eur|kg|g|ml)\b)/g);
+  if (m) { out.room = m[1]; cut(m); }
+  // day
+  const day = (re, n) => { let k; while ((k = lastOf(x, re))) { found.push([k.index, plus(today, n)]); cut(k); } }, found = [];
+  day(/\b(pasado manana|(the )?day after tomorrow|apres demain)\b/g, 2);
+  let part = /\b((de|por) la manana|morning|matin|du mat)\b/.test(x) ? "am" : /\b((de|por) la (tarde|noche)|evening|afternoon|at night|tonight|esta noche|esta tarde|ce soir|du soir|le soir|apres midi|cena|cenar|dinner|diner)\b/.test(x) ? "pm" : "";
+  x = x.replace(/\b(de|por|a) la manana\b/g, s => " ".repeat(s.length));
+  day(/\b(manana|tomorrow|demain)\b/g, 1); day(/\b(hoy|today|tonight|esta noche|esta tarde|this (evening|afternoon|morning)|aujourd hui|ce soir|cet apres midi)\b/g, 0);
+  if ((m = lastOf(x, /\b(ahora( mismo)?|now|right now|as soon as possible|asap|cuanto antes|lo antes posible|maintenant|tout de suite|des que possible)\b/g))) { found.push([m.index, today]); out.now = true; cut(m); }
+  MONTHS.forEach((names, i) => { for (const re of [new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th|er)?\\s+(?:de\\s+|of\\s+)?(?:${names})\\b`, "g"), new RegExp(`\\b(?:${names})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?!:)`, "g")]) { const k = lastOf(x, re); if (k) { let d = `${today.slice(0, 4)}-${pad(i + 1)}-${pad(+k[1])}`; if (d < today) d = `${+today.slice(0, 4) + 1}${d.slice(4)}`; if (+k[1] && +k[1] < 32) found.push([k.index, d]); cut(k); } } });
+  if ((m = lastOf(x, /\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/g)) && +m[2] <= 12 && +m[1] <= 31 && +m[1] && +m[2]) { let d = `${today.slice(0, 4)}-${pad(+m[2])}-${pad(+m[1])}`; if (d < today) d = `${+today.slice(0, 4) + 1}${d.slice(4)}`; found.push([m.index, d]); cut(m); }
+  DAYS.forEach((names, i) => { const k = lastOf(x, new RegExp(`\\b(${names})\\b`, "g")); if (k) { found.push([k.index, plus(today, (i - dow(today) + 7) % 7)]); cut(k); } });
+  if (found.length) out.day = found.sort((a, b) => a[0] - b[0]).pop()[1];
+  // time
+  const times = []; const time = (re, get) => { let k; while ((k = lastOf(x, re))) { const v = get(k); if (v && v.h < 25 && v.m < 60) times.push([k.index, v]); cut(k); } };
+  time(/\b(?:half past (\d{1,2})|(\d{1,2}) (?:y media|h(?:eures?)? et demie))\b/g, k => ({ h: +(k[1] || k[2]), m: 30 }));
+  time(/\b(?:quarter past (\d{1,2})|(\d{1,2}) (?:y cuarto|h(?:eures?)? et quart))\b/g, k => ({ h: +(k[1] || k[2]), m: 15 }));
+  time(/\b(?:quarter to (\d{1,2})|(\d{1,2}) (?:menos cuarto|h(?:eures?)? moins le quart))\b/g, k => ({ h: +(k[1] || k[2]) - 1, m: 45 }));
+  time(/\b(noon|midday|mediodia|midi)\b/g, () => ({ h: 12, m: 0, exact: true }));
+  time(/\b(\d{1,2})(?::| ?h ?)(\d{2})(?: ?(am|pm))?\b/g, k => ({ h: +k[1], m: +k[2], part: k[3], exact: k[1][0] === "0" || (k[1].length === 2 && l !== "en"), written: true }));
+  time(/\b(\d{1,2}) ?(am|pm)\b/g, k => ({ h: +k[1], m: 0, part: k[2] }));
+  time(/\b(\d{1,2}) ?(?:h|heures?|horas|hrs?|o clock)\b/g, k => ({ h: +k[1], m: 0 }));
+  const notPeople = "(?!:|\\s*(?:people|persons?|personas?|personnes?|pax|guests?|adults?|adultos?|adultes?|ninos?|children|kids|enfants?|euros?|min\\w*|noches?|nights?)\\b)";
+  time(new RegExp(`\\b(?:at|a las|las|a|vers|around|about|make it|actually|mejor|plutot|sobre las|by|until|hasta las|jusqu a)\\s+(\\d{1,2})\\b${notPeople}`, "g"), k => ({ h: +k[1], m: 0 }));
+  if (!times.length && expects.includes("time")) time(new RegExp(`\\b(?:for |para |pour )?(\\d{1,2})\\b${notPeople}`, "g"), k => ({ h: +k[1], m: 0 }));
+  if (times.length) { out.time = times.sort((a, b) => a[0] - b[0]).pop()[1]; if (!out.time.part) out.time.part = part; } else if (part) out.part = part;
+  // people
+  const kids = [...x.matchAll(/\b(\d{1,2}) (?:adults?|adultos?|adultes?|children|kids|child|ninos?|enfants?)\b/g)];
+  if (kids.length) out.people = kids.reduce((n, k) => n + +k[1], 0);
+  else if ((m = lastOf(x, /\b(\d{1,2}) (?:people|persons?|guests?|personas?|personnes?|pax|huespedes|comensales|of us)\b/g) || lastOf(x, /\b(?:somos|we are|we re|there are|there s|nous sommes|on est|serons|seremos|will be|para|for|pour|a table for)\s+(\d{1,2})\b(?!:|\s*(?:min\w*|noches?|nights?|euros?))/g))) out.people = +m[1];
+  else if (/\b(para mi( solo| sola)?|just me|for me|only me|solo yo|1 person|one person|una persona|pour moi|une personne)\b/.test(x)) out.people = 1;
+  else if (/\b(couple|pareja|the 2 of us|nosotros 2)\b/.test(x)) out.people = 2;
+  else if (expects.includes("people") && (m = lastOf(x, /\b(\d{1,2}|one|uno|una|un|une)\b/g))) out.people = +m[1] || 1;
+  if (!out.people) delete out.people;
+  if (!out.room && expects.includes("room") && !expects.includes("people") && (m = lastOf(x, /\b(\d{1,4})\b/g))) out.room = m[1];
+  return out;
+}
+function pick(table, text, l) {
+  let x = " " + digits(norm(text), l) + " "; const got = [];
+  table.forEach((item, i) => {
+    const re = new RegExp(`\\b(?:(\\d{1,2})\\s+(?:x\\s+)?(?:extra\\s+|more\\s+|cold\\s+)?)?(?:${item[0].source.replace(/\((?!\?)/g, "(?:")})(?![a-z])`);
+    let m, n = 0; while ((m = x.match(re))) { n += +m[1] || 1; if (!m[0].trim()) break; x = x.slice(0, m.index) + " # " + x.slice(m.index + m[0].length); }
+    if (n) got.push([i, n]);
+  });
+  return got;
+}
+
+const ACT = /\b(book|reserve|booking|reservation|order|want|would like|need|can i have|could i have|can we have|may i have|get me|get us|bring|send|request|ask for|reserv\w+|quiero|quisiera|queremos|necesit\w+|pedir|pida|pido|querria|me gustaria|traer|traigan|trae|solicitar|voudrais|voudrions|veux|besoin|command\w+|apport\w+|aimerais|souhait\w+|demander)\b/;
+const INFO = /\b(how much|price|prices|cost|costs|precio|precios|cuanto|cuesta|cuestan|prix|combien|tarif|what time|when|a que hora|cuando|quand|a quelle heure|opening|horario|horarios|horaires?|abre|abren|cierra|open|close|closes|ouvre|ferme|where|donde|do you have|tienen|avez vous|is there|are there|quiero saber|want to know|savoir|included|incluid\w+|inclus|recommend|recomiend\w+|recommandez|que me|what is|what are|cual|cuales|quels?|quelles?|which)\b/;
+const EMERGENCY = /\b(fire|fuego|incendio|incendie|ambulanc\w+|heart attack|infarto|unconscious|inconsciente|inconscient|desmay\w+|fainted|evanoui\w*|bleeding|sangrando|saigne|emergency|emergencia|urgence|can t breathe|cannot breathe|no puede respirar|no puedo respirar|chest pain|dolor en el pecho|gas leak|fuga de gas|fuite de gaz|au secours|socorro)\b|\b(there is|there s|hay|il y a|huele a|smell|see|veo|lots? of|mucho|sale)\b.{0,12}\b(smoke|humo|fumee)\b/;
+const PERSON = /\b(real person|human|humano|humain|(speak|talk) (to|with) (a |an |the |some)?\s?(person|someone|somebody|human|reception|manager|receptionist)|hablar con (una persona|alguien|recepcion|el encargado|un humano)|parler (a|avec) (quelqu un|une personne|la reception|un humain))\b/;
+const COMPLAINT = /\b(complain\w*|complaint|unacceptable|disgusting|terrible|awful|horrible|very noisy|too noisy|noise|queja|quejar\w*|reclamacion|inaceptable|asqueros\w+|ruido|fatal|pesimo|plainte|plaindre|inadmissible|bruit|scandaleux|degoutant)\b/;
+const FAULT = /\b(broken|not working|doesn t work|does not work|isn t working|don t work|leak\w*|clogged|blocked|no funciona\w*|averia\w*|roto|rota|estropead\w+|fuga|gotea|gotera|atascad\w+|en panne|ne marche pas|ne fonctionne pas|casse\w*|fuite|bouche|no hot water|no hay agua|pas d eau)\b/;
+const LEAK = /\b(leak\w*|flood\w*|fuga|gotea|gotera|inunda\w+|fuite|inond\w+)\b/;
+const NO = /\b(cancel\w*|cancelar|cancele|annul\w+|forget it|never mind|nevermind|olvid\w+|dejalo|dejelo|laisse\w*|no quiero nada|nothing|nada mas)\b/;
+const CHANGE = /\b(change|cambiar|cambie|cambio|cambialo|modif\w+|move it|instead|mejor|actually|en realidad|en vez|plutot|finalement|changer|no sorry|sorry|perdon|add|anad\w+|ajout\w+)\b/;
+const EXTRA = /\b(add|include|put|incluir|incluye|anadir|anade|poner|ajouter|inclure|mettre)\b.*\b(to|in|on|al|a la|en la|en el|au|aux|dans le|dans la)\b(.*)/;
+const YES = /^(yes|yeah|yep|sure|ok|okay|please|yes please|of course|si|vale|claro|por favor|si por favor|de acuerdo|oui|d accord|bien sur|oui merci|s il vous plait|oui s il vous plait|si gracias|go ahead|do it|adelante)$/, NOPE = /^(no|nope|no thanks|no thank you|no gracias|non|non merci|not now)$/;
+
+function create(ctx) {
+  // ctx: lang() page language, desk() reception language, today(), time(), send(fields), last() latest request, facts(request, language)
+  let l = null, flow = null, room = "", unknown = "", done = null;
+  const wins = { restaurant: [["07:30", "10:30"], ["13:00", "15:30"], ["19:30", "22:30"]], sunset: [["19:30", "20:30"]], spa: [["10:00", "19:00"]], room_service: [["07:30", "23:00"]], late: [["07:00", "14:00"]], out: [["07:00", "14:00"]], early: [["07:00", "14:59"]] };
+  const windows = f => wins[f.kind === "restaurant" && f.sunset ? "sunset" : f.kind === "checkout" ? f.stay : f.kind];
+  const fits = (f, hm) => { const w = windows(f); return !w || w.some(([a, b], i) => min(hm) >= min(a) && min(hm) <= min(f.kind === "restaurant" && !f.sunset && i === 0 && f.day && [0, 6].includes(dow(f.day)) ? "11:00" : b)); };
+  const NEEDS = { restaurant: ["day", "time", "people", "room"], spa: ["treatment", "length", "day", "time", "people", "room"], transfer: ["day", "time", "people", "room"], taxi: ["day", "time", "room"], room_service: ["items", "time", "room"], housekeeping: ["things", "room"], maintenance: ["problem", "room"], checkout: ["day", "time", "room"], complaint: ["problem", "room"], question: ["room"], person: [], emergency: [] };
+  const has = (f, k) => k === "length" ? f.treatment !== "relax" : k === "items" || k === "things" ? (f[k] && f[k].length) || f.raw : k === "time" ? f.time || (f.kind === "room_service" && fits(f, ctx.time())) : f[k];
+
+  function clock(f, v, S) {                                    // turns "7" into 19:00 when that is what fits
+    let h = v.h, hm = n => pad(n % 24) + ":" + pad(v.m);
+    if (v.part === "am") return hm(h === 12 ? 0 : h);
+    if (v.part === "pm" && h < 12 && (h > 0)) { const x = hm(h + 12); if (fits(f, x) || !fits(f, hm(h))) return x; return hm(h); }
+    if (h > 12 || h === 0 || h === 12 || v.exact) { if (v.exact && h < 12 && !fits(f, hm(h)) && fits(f, hm(h + 12)) && h > 0) return hm(h + 12); return hm(h); }
+    const both = [hm(h), hm(h + 12)].filter(x => fits(f, x));
+    if (both.length === 1) return both[0];
+    if (both.length === 2) { if (f.kind === "restaurant") return f.meal === "breakfast" ? both[0] : both[1]; if (v.part) return v.part === "am" ? both[0] : both[1]; return null; }
+    return hm(f.kind === "spa" || f.kind === "restaurant" ? h + 12 : h);
+  }
+  function fill(f, text, expects) {
+    const x = norm(text), g = read(text, l, expects, ctx.today()); let any = false, note = "";
+    const set = (k, v) => { if (v !== undefined && v !== "" && f[k] !== v) { f[k] = v; any = true; } };
+    if (g.room) { set("room", g.room); any = true; room = g.room; }
+    if (f.kind === "restaurant") { if (/desayun|breakfast|petit dejeuner/.test(x)) f.meal = "breakfast"; if (/sunset|atardecer|coucher du soleil/.test(x)) f.sunset = true; }
+    if (g.day) { set("day", g.day); any = true; }
+    if (g.now && f.kind !== "restaurant") { f.day = ctx.today(); if (f.kind !== "transfer") { if (fits(f, ctx.time())) f.time = ctx.time(); any = true; } }
+    if (g.time || (g.part && f.half)) {
+      const v = g.time || { ...f.half, part: g.part }, hm = clock(f, v); f.half = null; any = true;
+      if (!hm) { f.half = v; delete f.time; note = SAY[l].part; }
+      else if (!fits(f, hm)) { delete f.time; note = SAY[l].hours[f.sunset ? "sunset" : f.kind === "checkout" ? (f.stay === "early" ? "early" : "late") : f.kind]; }
+      else f.time = hm;
+    }
+    if (g.people && ["restaurant", "spa", "transfer"].includes(f.kind)) { set("people", g.people); any = true; }
+    if (f.kind === "spa") {
+      const k = Object.keys(SPA).find(k => SPA[k].re && SPA[k].re.test(x)), len = x.match(/\b(25|50)\b/);
+      if (k) { set("treatment", k); if (k === "couple") f.people = 2; }
+      else if (/relax\w*|relajante|15 .*(offer|oferta|offre)|(offer|oferta|offre).*15/.test(x) && !/^relax(25|50)$/.test(f.treatment || "")) set("treatment", "relax");
+      if (len && (!f.treatment || /^relax/.test(f.treatment))) set("treatment", "relax" + len[1]);
+      if (/15 .*(offer|oferta|offre)|(offer|oferta|offre).*15/.test(x) && f.treatment === "relax") set("treatment", "relax50");
+    }
+    if (f.kind === "room_service") { const it = pick(MENU, text, l); if (it.length) { const old = CHANGE.test(x) && /\b(add|anad\w+|ajout\w+|also|tambien|aussi)\b/.test(x) ? f.items || [] : []; f.items = [...old, ...it]; f.raw = /\b(with|without|no|con|sin|avec|sans|extra)\b/.test(x) ? text : ""; any = true; } else if (expects.includes("items") && !any && x.length > 2) { f.raw = text; any = true; } }
+    if (f.kind === "housekeeping") { const it = pick(ROOM, text, l); if (it.length) { f.things = it; f.raw = ""; any = true; } else if (expects.includes("things") && !any && x.length > 2) { f.raw = text; any = true; } }
+    if (expects.includes("problem") && !f.problem && x.replace(/\b(habitacion|room|chambre)?\s*\d+\b/, "").trim().length > 2) { f.problem = text; any = true; }
+    if (/alerg|allerg|celiac|coeliaque/.test(x)) f.allergy = text;
+    // times that cannot be
+    if (f.day && f.time && !note) {
+      const gone = f.day < ctx.today() || (f.day === ctx.today() && min(f.time) < min(ctx.time()));
+      if (gone && !(g.now)) { note = SAY[l].past; delete f.time; if (!g.day || g.day <= ctx.today()) { /* the day may still be right */ } }
+      else if (f.kind === "transfer" && (new Date(f.day) - new Date(ctx.today())) / 6e4 + min(f.time) - min(ctx.time()) < 360) { note = SAY[l].soon; delete f.time; delete f.day; }
+      else if (f.sunset && dow(f.day) > 4) { note = SAY[l].hours.sunset; delete f.day; }
+    }
+    if (f.kind === "room_service" && f.time && !f.day) f.day = min(f.time) >= min(ctx.time()) ? ctx.today() : plus(ctx.today(), 1);
+    return { any, note };
+  }
+  const list = (f, table, items, code) => items.map(([i, n]) => (n > 1 ? n + " x " : table === MENU ? "1 " : "") + table[i][1][code]).join(", ");
+  function fields(f) {
+    const d = ctx.desk(), out = { type: f.kind, name: "", price: "", details: [], urgent: "" };
+    if (f.kind === "restaurant") { const meal = f.sunset ? "sunset" : min(f.time) <= 660 ? "breakfast" : min(f.time) <= 930 ? "lunch" : "dinner"; out.name = NAMES[meal]; if (f.sunset) out.price = 32 * f.people; if (meal === "breakfast") out.details.push(NAMES.fee[d]); }
+    if (f.kind === "spa") { const s = SPA[f.treatment]; out.name = s.name; let p = s.total || s.price * f.people; if (s.long && dow(f.day) > 0 && dow(f.day) < 5 && min(f.time) >= 600 && min(f.time) <= 780) { p = Math.round(p * 85) / 100; out.details.push(NAMES.offer[d]); } out.price = p; }
+    if (f.kind === "transfer") { out.name = f.people > 7 ? NAMES.group : f.people > 3 ? NAMES.van : NAMES.car; out.price = f.people > 7 ? "" : f.people > 3 ? 55 : 35; }
+    if (f.kind === "taxi") { out.type = "transfer"; out.name = NAMES.taxi; }
+    if (f.kind === "checkout") { const late = f.stay !== "early" && min(f.time) > 720; out.name = f.stay === "early" ? NAMES.early : late ? NAMES.late : NAMES.out; if (late || f.stay === "early") out.price = 25; }
+    if (f.kind === "room_service") { const it = f.items || []; out.name = it.length ? L3(...["es", "en", "fr"].map(c => list(f, MENU, it, c))) : NAMES.food; if (it.length) out.price = it.reduce((s, [i, n]) => s + MENU[i][2] * n, 0); }
+    if (f.kind === "housekeeping") { const it = f.things || []; out.name = it.length ? L3(...["es", "en", "fr"].map(c => list(f, ROOM, it, c))) : NAMES.thing; const bed = it.find(([i]) => ROOM[i][2]); if (bed) out.price = 30 * bed[1]; }
+    if (f.kind === "maintenance") { const leak = LEAK.test(norm(f.problem)); out.name = leak ? NAMES.leak : NAMES.fault; if (leak) out.urgent = NAMES.water[d]; }
+    if (f.kind === "complaint") { out.name = NAMES.complaint; out.urgent = NAMES.upset[d]; }
+    if (f.kind === "person") { out.name = NAMES.person; out.urgent = NAMES.human[d]; }
+    if (f.kind === "emergency") { out.name = NAMES.emergency; out.urgent = NAMES.alert[d]; }
+    const own = f.raw || f.problem; if (own) out.details.push(`${NAMES.says[d]}: “${own}”`);
+    if (f.allergy && f.allergy !== own) out.details.push(`${NAMES.allergy[d]}: “${f.allergy}”`);
+    if (f.kind === "question") { out.name = L3(f.raw, f.raw, f.raw); out.details = []; }
+    return out;
+  }
+  function send(f, cancel) {
+    const o = fields(f), d = ctx.desk();
+    ctx.send({ priority: o.urgent ? "URGENT" : "NORMAL", request_type: o.type, room: f.room || room || "unknown", guest_language: l, desk_language: d, change: !!f.change, date: f.day || (f.kind === "room_service" ? ctx.today() : ""), time: f.time || "", people: String(f.people || ""), price: String(cancel ? "" : o.price || ""), summary: (cancel ? NAMES.cancel[d] + ": " : "") + o.name[d], details: o.details.join(". "), unanswered: "", urgent_reason: o.urgent });
+    done = f; return o;
+  }
+  function next(f, note) {                                       // asks for what is missing, or sends the request
+    const S = SAY[l], missing = NEEDS[f.kind].filter(k => !has(f, k) && !(k === "length" && !f.treatment));
+    if (!note && f.kind === "room_service" && missing[0] === "time") note = SAY[l].hours.room_service;
+    const pre = note ? note + " " : "";
+    if (missing.length) {
+      flow = f; f.asked = f.half && missing[0] === "time" ? ["time"] : missing.slice(0, ["treatment", "length", "items", "things", "problem"].includes(missing[0]) ? 1 : missing[0] === "day" && missing[1] === "time" ? 2 : missing[0] === "people" && missing[1] === "room" ? 2 : 1);
+      if (f.half && note === S.part) return note;
+      if (f.kind === "question") return S.unknownRoom;
+      return pre + S.need(f.asked.map(k => S.ask[k]).join(S.and));
+    }
+    flow = null; const was = f.change, o = send(f);
+    if (f.kind === "question") return S.question;
+    const r = ctx.last(), words = [o.name[l], ...(r ? ctx.facts(r, l) : [])].join(", ");
+    return pre + (f.kind === "complaint" ? S.sorry + " " : "") + (was ? S.updated : S.sent)(words, r && r.room !== "unknown" ? r.room : "") + (f.allergy ? S.kitchen : "") + (f.kind === "transfer" && f.people > 7 ? " " + S.many : "");
+  }
+  const extra = x => { const m = x.match(EXTRA); return !!m && pick(MENU, m[3], l).length > 0; };   // "add lettuce to the burger": only the kitchen knows
+  function kindOf(x, text) {                                      // which request the guest is making, if any
+    if (extra(x)) return null;
+    const act = ACT.test(x), info = INFO.test(x) && !/\b(quiero reservar|quiero pedir|book|reserve|reservar|reserver|order|pedir|commander)\b/.test(x), g = read(text, l, [], ctx.today()), some = g.time || g.day || g.people;
+    if (FAULT.test(x)) return { kind: "maintenance", problem: text };
+    if (COMPLAINT.test(x)) return { kind: "complaint", problem: text };
+    if (/check ?out|salida tardia|late check|depart tardif|salir (manana|a las|hoy)|dejar la habitacion/.test(x) && (act || some || /late|tardi/.test(x)) && !info) return { kind: "checkout", stay: "late" };
+    if (/early check|check ?in (early|before)|entrada (anticipada|temprana)|entrar antes|arrivee anticipee/.test(x) && !info) return { kind: "checkout", stay: "early" };
+    if (info && !(act && some)) return null;
+    if (/\btaxi/.test(x) && (act || some)) return { kind: "taxi" };
+    if (/airport|aeropuerto|aeroport|transfer|traslado|transport\w*|navette|shuttle/.test(x) && (act || some)) return { kind: "transfer" };
+    if (/massage|masaj|\bspa\b|facial|scrub|exfolia|gommage|\bsoins?\b|treatment|tratamiento/.test(x) && (act || some)) return { kind: "spa" };
+    if (/\b(table|mesa)\b|restaurant|\b(cenar?|dinner|diner|almorzar|almuerzo|lunch|dejeuner|breakfast|desayunar|desayuno)\b/.test(x) && (act || some) && !/to my room|a (mi|la) habitacion|en chambre|dans ma chambre|continental/.test(x)) return { kind: "restaurant" };
+    if (/room service|to my room|comida a la habitacion|servicio de habitaciones|manger dans ma chambre|repas en chambre|order food|pedir comida|commander a manger/.test(x) && (act || some)) return { kind: "room_service" };
+    if (pick(ROOM, text, l).length && !/servicio de habitacion/.test(x)) return { kind: "housekeeping" };
+    if (/(something|algo|quelque chose).*(room|habitacion|chambre)/.test(x) && act) return { kind: "housekeeping" };
+    if (pick(MENU, text, l).length) return { kind: "room_service" };
+    return null;
+  }
+  const faq = x => { const hit = FAQ.filter(([re]) => re.test(x)).slice(0, / (y|and|et) /.test(x) ? 2 : 1); return hit.length ? hit.map(h => h[1][l]).join(" ") : ""; };
+  const pass = (raw, r) => { unknown = ""; return next({ kind: "question", raw, room: r }); };
+
+  function reply(text) {
+    const x = norm(text); l = language(x, l || ctx.lang()); const S = SAY[l], known = ctx.last(); if (!room && known && /^\d+$/.test(known.room)) room = known.room;
+    if (EMERGENCY.test(x) && !(flow && flow.kind === "emergency")) {
+      const f = { kind: "emergency", problem: text, room: read(text, l, [], ctx.today()).room || room }; send(f); flow = null;
+      if (f.room) return S.emergency; flow = { ...f, change: true, asked: ["room"] }; return S.emergency + S.emRoom;
+    }
+    if (flow && flow.kind === "emergency") { const f = flow, g = read(text, l, ["room"], ctx.today()); flow = null; if (g.room) { f.room = room = g.room; send(f); } return S.emergency; }
+    if (PERSON.test(x)) { flow = null; send({ kind: "person", room: read(text, l, [], ctx.today()).room || room }); return S.person; }
+    if (unknown) {
+      const g = read(text, l, ["room"], ctx.today()), raw = unknown;
+      if (g.room && x.split(" ").length < 9) { room = g.room; return pass(raw, g.room); }
+      if (YES.test(x)) { if (room) return pass(raw, room); return S.need(S.ask.room); }
+      unknown = ""; if (NOPE.test(x) || NO.test(x)) return S.dropped;
+    }
+    if (flow) {
+      const f = flow; if (NO.test(x)) { flow = null; if (f.asked[0] === "change" && done) { send({ ...done, change: true }, true); done = null; return S.cancelled; } return S.dropped; }
+      const other = kindOf(x, text);
+      if (other && other.kind !== f.kind && ACT.test(x) && !f.asked.some(k => ["items", "things", "problem"].includes(k))) { flow = null; }
+      else {
+        const wantsInfo = INFO.test(x) && faq(x) && !read(text, l, [], ctx.today()).time;
+        if (wantsInfo) return faq(x) + " " + S.need(f.asked.map(k => S.ask[k]).join(S.and));
+        const { any, note } = fill(f, text, f.asked[0] === "change" ? ["time"] : f.asked);
+        if (any) { f.miss = 0; if (f.change && f.asked[0] === "change") f.asked = []; return next(f, note); }
+        if ((f.miss = (f.miss || 0) + 1) > 2) { flow = null; unknown = text; return room ? S.unknown : S.unknownRoom; }
+        return S.retry + " " + S.need(f.asked.map(k => S.ask[k]).join(S.and));
+      }
+    }
+    const r = ctx.last(), fresh = kindOf(x, text);
+    if (r && !fresh) {
+      if (/confirm\w*|\b(is it (booked|done|ready)|esta (hecho|listo|reservad\w+)|c est (fait|bon|reserve))\b/.test(x)) return S.states[r.state] || S.states.new;
+      if (/\b(how much|price|cost|precio|cuanto|cuesta|prix|combien)\b/.test(x) && !faq(x)) return r.price ? S.price(r.price.toLocaleString({ es: "es-ES", en: "en-GB", fr: "fr-FR" }[l], { style: "currency", currency: "EUR", minimumFractionDigits: r.price % 1 ? 2 : 0 })) : S.noPrice;
+      if (done && NO.test(x) && !["emergency", "question", "person"].includes(done.kind)) { send({ ...done, change: true }, true); done = null; return S.cancelled; }
+    }
+    if (r && done && NEEDS[done.kind].length > 1) {
+      const g = read(text, l, [], ctx.today()), slots = g.time || g.day || g.people || g.room;
+      if (!extra(x) && (!fresh || fresh.kind === done.kind) && (CHANGE.test(x) || (slots && !fresh && !faq(x) && !INFO.test(x)))) {
+        const f = { ...done, change: true, half: null }, { any, note } = fill(f, text, []);
+        if (any) return next(f, note);
+        if (CHANGE.test(x) && !faq(x) && x.split(" ").length < 9) { flow = { ...f, asked: ["change"] }; return S.need(S.ask.change); }
+      }
+    }
+    if (fresh) { const f = { room, ...fresh }, { note } = fill(f, text, []); return next(f, note); }
+    const a = faq(x); if (a) return a;
+    if (/^(hola|hello|hi|hey|bonjour|bonsoir|salut|buen[oa]s( dias| tardes| noches)?|good (morning|afternoon|evening))\b/.test(x) && x.split(" ").length < 5) return S.hello;
+    if (/\b(thanks|thank you|gracias|merci)\b/.test(x) && x.split(" ").length < 7) return S.thanks;
+    if (/\b(robot|bot|ai|ia|are you real|eres real|chatbot)\b/.test(x)) return S.bot;
+    if (YES.test(x) || NOPE.test(x) || /^(perfect\w*|great|genial|parfait|bye|adios|au revoir|super)$/.test(x)) return S.ok;
+    if (ACT.test(x) && x.split(" ").length < 4) return S.hello;
+    unknown = text; return room ? S.unknown : S.unknownRoom;
+  }
+  return { reply, busy: () => !!(flow || unknown), restart() { l = flow = done = null; room = unknown = ""; }, setLanguage() { l = null; } };
+}
+/* the language of a text, or null when it is not clear */
+function guess(text) { const x = norm(text), s = Object.entries(STOP).map(([c, re]) => [c, (x.match(re) || []).length]).sort((a, b) => b[1] - a[1]); return s[0][1] > 1 && s[0][1] > s[1][1] ? s[0][0] : null; }
+return { create, guess };
+})();
+</script>
 <script>
 "use strict";
 (() => {
@@ -430,7 +844,7 @@ function choose(code) {
   lang = code; t = T[code]; $("phone").lang = code;
   $("welcome").textContent = t.welcome;
   $("change").textContent = t.lang; $("change").setAttribute("aria-label", t.change);
-  $("cTitle").textContent = t.title; $("cSub").textContent = t.sub; $("hang").textContent = t.hang;
+  $("cTitle").textContent = t.title; $("cSub").textContent = FORCED || failedAt ? t.subBackup : t.sub; script.setLanguage(); $("hang").textContent = t.hang;
   $("msg").placeholder = t.placeholder; $("msg").setAttribute("aria-label", t.placeholder);
   $("send").setAttribute("aria-label", t.send); $("mic").setAttribute("aria-label", t.talk); $("back").setAttribute("aria-label", t.back);
   $("talkto").textContent = t.talkTo; $("shX").setAttribute("aria-label", t.close);
@@ -452,13 +866,33 @@ function wait(on) {
   if (on) { waiting = bubble("a"); const d = el("span", "dots"); d.append(el("i"), el("i"), el("i")); waiting.append(d); }
 }
 
+/* ---------- text backup (script.js) ----------
+   Only when ElevenLabs has no credits, is down or fails: the guest reads that voice is not working and the prepared
+   answers take over in the same chat. After two minutes the next message tries the AI again, and each press of the
+   microphone tries voice again. The first answer of the AI ends the backup. ?backup=1 in the link shows it at any time. */
+const FORCED = new URLSearchParams(location.search).get("backup") === "1", RETRY = 120000, OPENING = 12000, NO_REPLY = 20000;
+let failedAt = 0, toldAt = 0, pending = "";       // pending: what the guest wrote or said and nobody has answered yet
+const latest = () => requests.find(r => !r.sample && r.state !== "replaced");
+const script = window.SCRIPT.create({ lang: () => lang, desk: () => desk, today: () => new Date().toLocaleDateString("en-CA", { timeZone: H.timeZone }), time: now, last: latest, facts: (r, code) => facts(r, code, true), send: p => receive(p) });
+const inBackup = () => FORCED || (failedAt && (Date.now() - failedAt < RETRY || script.busy()));
+function failed(voice) {                           // the AI did not work: tell the guest and answer what is pending
+  const first = !failedAt; failedAt = Date.now(); $("cSub").textContent = t.subBackup;
+  if ((first || voice) && Date.now() - toldAt > 1500) { bubble("s", t.noVoice); toldAt = Date.now(); }
+  const text = pending; pending = ""; if (text) scripted(text);
+}
+function works() { if (failedAt) { failedAt = 0; toldAt = 0; script.restart(); $("cSub").textContent = t.sub; } }
+function scripted(text) {
+  const chat = history; wait(true); const dots = waiting;
+  setTimeout(() => { if (history !== chat) return; if (waiting === dots) wait(false); const say = script.reply(text); bubble("a", say); history.push("Receptionist: " + say); }, 600);
+}
+
 /* ---------- conversation with the ElevenLabs agent ---------- */
 function open(kind) {
   if (session && mode === kind) return Promise.resolve(session);
   if (opening && mode === kind) return opening;
   close();
   mode = kind;
-  const mine = ++run, live = () => mine === run;
+  const mine = ++run, live = () => mine === run; let spoke = false;
   const options = {
     agentId: H.agentId, connectionType: "websocket",
     overrides: { agent: { language: lang } },
@@ -468,7 +902,7 @@ function open(kind) {
       const guest = (m.role || m.source) === "user";
       if (guest) { if (mode === "voice") { if (!speaking) heard(); const line = "Guest: " + m.message; turn.push({ line, node: bubble("u", m.message) }); history.push(line); wait(true); } return; }
       if (mode === "voice" && !speaking) setTimeout(() => { if (live() && !speaking) replyWindow(); }, 1500);
-      settle(); wait(false); bubble("a", m.message.trim()); history.push("Receptionist: " + m.message.trim());
+      spoke = true; pending = ""; works(); settle(); wait(false); bubble("a", m.message.trim()); history.push("Receptionist: " + m.message.trim());
     },
     onModeChange: m => {
       if (!live() || mode !== "voice") return;
@@ -478,20 +912,26 @@ function open(kind) {
     },
     onVadScore: v => { if (live() && mode === "voice") vad = v.vadScore; },
     onError: e => console.error("KODEDESK", e),
-    onDisconnect: d => { if (!live()) return; const was = mode, cut = !!waiting || (d && d.reason === "error"); run++; stopVoice(); session = opening = mode = null; wait(false); $("call").hidden = true; if (cut) bubble("s", t.error); else if (was === "voice") bubble("s", t.ended); }   // cut off without an answer, for example when the credits run out
+    onDisconnect: d => {                 // the service closed it. Without an answer it is a failure, for example when the credits run out
+      if (!live()) return; const was = mode, said = turn.map(x => x.line.slice(7)).join(" "), cut = !!waiting || (d && d.reason === "error") || (was === "voice" && !spoke);
+      run++; turn = []; stopVoice(); session = opening = mode = null; wait(false); $("call").hidden = true;
+      if (was === "voice" && said) pending = said;
+      if (cut && (was === "voice" || pending)) failed(was === "voice"); else if (was === "voice") bubble("s", t.ended);
+    }
   };
   if (kind === "text") { options.textOnly = true; options.overrides.conversation = { textOnly: true }; }
-  opening = window.ElevenLabs.Conversation.startSession(options).then(s => {
+  let timer; const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error("no connection")), OPENING); });
+  opening = Promise.race([late, window.ElevenLabs.Conversation.startSession(options).then(s => {
     if (!live()) { s.endSession(); throw new Error("replaced"); }
     session = s; opening = null;
     let context = `The guest chose ${ENGLISH[lang]} on the page. The reception language for notices is ${ENGLISH[desk]}.`;
     if (history.length) context += "\nThe conversation so far:\n" + history.slice(-30).join("\n");
     s.sendContextualUpdate(context);
     return s;
-  }).catch(e => { if (live()) { opening = session = mode = null; } throw e; });
+  })]).finally(() => clearTimeout(timer)).catch(e => { if (live()) { run++; opening = session = mode = null; } throw e; });
   return opening;
 }
-function close() { run++; turn = []; stopVoice(); const s = session; session = opening = mode = null; wait(false); $("call").hidden = true; if (s) Promise.resolve(s.endSession()).catch(() => {}); }
+function close() { run++; turn = []; pending = ""; stopVoice(); const s = session; session = opening = mode = null; wait(false); $("call").hidden = true; if (s) Promise.resolve(s.endSession()).catch(() => {}); }
 
 /* A voice conversation is a short call. The microphone closes by itself:
    8 s without a first word, 5 s of silence after the receptionist speaks, or 10 s without an answer.
@@ -531,12 +971,13 @@ function sendVoice() { sentAt = Date.now(); mute(true); heard(); }
 async function write(text) {
   text = text.trim(); if (!text) return;
   show("chat"); bubble("u", text);
+  if (inBackup()) { if (session || opening) close(); if (!failedAt && FORCED && !toldAt) { bubble("s", t.noVoice); toldAt = Date.now(); } history.push("Guest: " + text); return scripted(text); }
   try {
-    const ready = open("text"); wait(true);
+    const ready = open("text"); wait(true); pending = text;
     const s = await ready;       // typed messages get written answers
     s.sendUserMessage(text); history.push("Guest: " + text);
-    const dots = waiting; setTimeout(() => { if (dots && waiting === dots) { close(); bubble("s", t.error); } }, 30000);
-  } catch (e) { if (e.message === "replaced") return; console.error("KODEDESK", e); wait(false); bubble("s", t.error); }
+    const dots = waiting; setTimeout(() => { if (dots && waiting === dots && pending) { const left = pending; close(); pending = left; failed(); } }, NO_REPLY);
+  } catch (e) { if (e.message === "replaced") return; console.error("KODEDESK", e); wait(false); if (pending) { history.push("Guest: " + text); failed(); } }
 }
 $("bar").onsubmit = e => { e.preventDefault(); const v = $("msg").value; $("msg").value = ""; write(v); };
 
@@ -549,7 +990,9 @@ $("mic").onclick = () => startCall(false);
 async function startCall(again) {
   if (!$("call").hidden) return tapCall();
   stopDictation();
-  show("chat"); callState("connecting");
+  show("chat");
+  if (FORCED) { toldAt = Date.now(); return bubble("s", t.noVoice); }
+  callState("connecting");
   try {
     if (!navigator.mediaDevices) throw new DOMException("", "NotAllowedError");
     (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(x => x.stop());
@@ -560,7 +1003,7 @@ async function startCall(again) {
   } catch (e) {
     if (e.message === "replaced") return;
     console.error("KODEDESK", e); $("call").hidden = true;
-    bubble("s", ["NotAllowedError", "NotFoundError", "NotReadableError"].includes(e.name) ? t.mic : t.error);
+    if (["NotAllowedError", "NotFoundError", "NotReadableError"].includes(e.name)) bubble("s", t.mic); else failed(true);
   }
 }
 /* The microphone button: red means it listens, and a press stops it; orange means a press lets the guest speak. */
@@ -616,11 +1059,11 @@ function dictate(r) {
   dictation = { rec, button: mic }; rec.start();
 }
 function answerForm(r) {
-  const form = el("form", "reply"), area = el("textarea"), tip = el("small"), send = el("button", "yes"), mic = el("button", "ic"), talk = el("div", "talk"), raw = el("button", "raw");
+  const form = el("form", "reply"), area = el("textarea"), tip = el("small"), send = el("button", "yes"), mic = el("button", "ic"), talk = el("div", "talk"), raw = el("button", "raw"), fast = el("div", "fast");
   area.rows = 2; area.maxLength = 500; mic.type = "button"; mic.append(icon("mic")); tip.setAttribute("role", "status");
   raw.type = "button"; raw.hidden = true; raw.onclick = () => { const text = area.value.trim(); if (text && !r.busy) answer(r, text, true); };
-  form.parts = { area, tip, send, mic, talk, raw };
-  form.append(area, ...(Speech ? [mic] : []), send, ...(Speech ? [talk] : []), tip, raw);
+  form.parts = { area, tip, send, mic, talk, raw, fast };
+  form.append(area, ...(Speech ? [mic] : []), send, ...(Speech ? [talk] : []), tip, raw, fast);
   mic.onclick = () => dictate(r);
   area.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } };
   form.onsubmit = e => { e.preventDefault(); const text = area.value.trim(); if (text && !r.busy) answer(r, text); };
@@ -645,13 +1088,14 @@ async function toGuest(text, code) {
   if ((tag ? tag[1] : desk) !== code && out === text && text.split(/\s+/).length > 2) throw new Error("came back untranslated");
   return out;
 }
-async function answer(r, text, asWritten) {
+async function answer(r, text, asWritten, ready) {
   stopDictation(); r.busy = true; r.failed = false; if (r.form) r.form.parts.tip.textContent = ""; draw();
   const code = D[r.guest] ? r.guest : lang; let shown = text, failed = false;
-  if (!asWritten) try { shown = await toGuest(text, code); } catch (e) { failed = true; console.error("KODEDESK", e); }
+  if (ready) shown = ready;
+  else if (!asWritten) try { shown = await toGuest(text, code); } catch (e) { failed = window.SCRIPT.guess(text) !== code; console.error("KODEDESK", e); }   // already in the guest's language: nothing to translate
   r.busy = false; if (!requests.includes(r)) return;         // the demo was restarted meanwhile
   r.failed = failed;
-  if (failed) { draw(); return r.form && r.form.parts.area.focus({ preventScroll: true }); }     // nothing reaches the guest: reception decides
+  if (failed) { draw(); if (r.form) { r.form.parts.area.focus({ preventScroll: true }); r.form.scrollIntoView({ block: "nearest" }); } return; }     // nothing reaches the guest: reception decides
   r.form = null; r.answer = text; r.told = shown === text ? "" : shown; r.raw = !!asWritten;
   if (r.type === "question") r.state = "answered";
   if (r.card) r.card.querySelector("span").textContent = r.type === "question" ? t.sent : t.waiting;
@@ -692,6 +1136,8 @@ function draw() {
         const to = d.langs[D[r.guest] ? r.guest : lang];
         f.talk.replaceChildren(el("span", "", d.speakIn), ...Object.keys(D).map(c => { const b = el("button", "", c.toUpperCase()); b.type = "button"; b.setAttribute("aria-label", d.langs[c]); b.setAttribute("aria-pressed", c === (speak || desk)); b.onclick = () => { speak = c; try { localStorage.setItem("kd-speak", c); } catch (e) { /* private window */ } const on = dictation && dictation.button === f.mic; draw(); if (on) { stopDictation(); dictate(r); } }; return b; }));
         if (r.failed) f.tip.textContent = d.failed.replace("%", to); f.tip.classList.toggle("bad", !!r.failed); f.raw.hidden = !r.failed; f.raw.textContent = d.sendRaw;
+        // translation is not working: phrases that are already in the guest's language
+        f.fast.hidden = !r.failed; f.fast.replaceChildren(...(r.failed ? [el("span", "", d.ready), ...d.phrases.map((x, i) => { const b = el("button", "", x); b.type = "button"; b.onclick = () => { if (!r.busy) answer(r, x, false, D[D[r.guest] ? r.guest : lang].phrases[i]); }; return b; })] : []));
         f.area.disabled = f.mic.disabled = f.send.disabled = !!r.busy; box.querySelectorAll("button").forEach(b => { b.disabled = !!r.busy; });
         row.append(r.form);
       }
@@ -721,7 +1167,7 @@ function samples() {
   return [{ ...base, sample: 1, id: 0, at: ago(35), type: "restaurant", room: "118", guest: "fr", date: tomorrow, time: "20:30", people: 2 }, { ...base, sample: 2, id: -1, at: ago(80), type: "housekeeping", room: "214", guest: "en", date: "", time: "", people: 0 }];
 }
 function restart() {
-  stopDictation(); close(); history = []; nextId = 1; $("msgs").replaceChildren(); $("msg").value = "";
+  stopDictation(); close(); script.restart(); toldAt = 0; history = []; nextId = 1; $("msgs").replaceChildren(); $("msg").value = "";
   requests = samples();
   show("lang"); draw();
 }
