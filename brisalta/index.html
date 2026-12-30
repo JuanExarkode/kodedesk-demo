@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 18: if the browser shows a saved, older page, load the newest one */
+/* version 19: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 18 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 19 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -172,8 +172,9 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 .req p{color:#ddd3c9;font-size:15px;overflow-wrap:anywhere}
 .req .why{color:#ffd0c4;font-weight:600}
 .tag{color:var(--red);font-weight:700}
-.do{display:flex;flex-wrap:wrap;gap:8px;align-content:center;max-width:270px}.do button{flex:1 1 auto}.do .yes,.do .here{flex-basis:100%}
-.do button{min-height:44px;padding:0 20px;border-radius:22px;font-weight:650;white-space:nowrap;background:#33291f}
+.do{display:flex;flex-wrap:wrap;gap:8px;align-content:center;max-width:390px}.do button{flex:1 1 auto}.do .yes,.do .here{flex-basis:100%}
+.do button{min-height:44px;padding:0 14px;border-radius:22px;font-weight:650;white-space:nowrap;background:#33291f}
+.do .off{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px #4d4034}.state button{display:block;margin:2px 0 0 auto;min-height:36px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .do .yes{background:var(--gold);color:var(--black)}
 .here{display:block;margin-bottom:8px;text-align:center;color:var(--gold);font-size:14px;font-weight:700;animation:nod 1.4s ease-in-out infinite}
 .cue .yes{position:relative;animation:ring 1.4s ease-out infinite}
@@ -356,7 +357,7 @@ window.DESK = {
   es: {
     guest: "Huésped", desk: "Recepción", title: "Recepción", tagline: "Recepcionista virtual 24 horas", guestLine: "Lo que ve el huésped en su móvil", line: "Lo que recibe el hotel en su ordenador", reset: "Empezar de nuevo",
     pending: "Por atender", urgent: "Urgentes", done: "Resueltas", room: "Habitación", change: "Cambio", received: "Recibida", person: "persona", people: "personas", about: "aprox.", hotelTime: "Hora del hotel:", empty: "Todavía no hay solicitudes. Aparecen aquí en cuanto un huésped envía una.", s_replaced: "Sustituida", isUrgent: "Urgente",
-    confirm: "Confirmar", here: "Pulse aquí", answer: "Responder", cancel: "Cancelar", speakIn: "Dicto en", failed: "No se pudo traducir y el huésped no ha recibido nada. Vuelva a pulsar Enviar, o escriba la respuesta en el idioma del huésped (%) y envíela sin traducir.", sendRaw: "Enviar sin traducir", notTranslated: "Enviada sin traducir.", answered: "Respuesta enviada", guestRead: "El huésped lee", write: "Escriba o dicte la respuesta para el huésped", dictate: "Dictar", dictating: "Hable ahora. Revise el texto antes de enviarlo.", noMic: "No se puede dictar aquí. Permita el micrófono o escriba la respuesta.", sendA: "Enviar", sendingA: "Enviando", s_answered: "Respondida", example: "Ejemplo", samples: ["Mesa para cenar en Restaurante Marea", "Dos almohadas y una manta"], decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
+    confirm: "Confirmar", here: "Pulse aquí", answer: "Responder", cancel: "Cancelar", closeA: "Cerrar", cancelTip: "El huésped no recibe ningún aviso", s_cancelled: "Cancelada", undo: "Deshacer", speakIn: "Dicto en", failed: "No se pudo traducir y el huésped no ha recibido nada. Vuelva a pulsar Enviar, o escriba la respuesta en el idioma del huésped (%) y envíela sin traducir.", sendRaw: "Enviar sin traducir", notTranslated: "Enviada sin traducir.", answered: "Respuesta enviada", guestRead: "El huésped lee", write: "Escriba o dicte la respuesta para el huésped", dictate: "Dictar", dictating: "Hable ahora. Revise el texto antes de enviarlo.", noMic: "No se puede dictar aquí. Permita el micrófono o escriba la respuesta.", sendA: "Enviar", sendingA: "Enviando", s_answered: "Respondida", example: "Ejemplo", samples: ["Mesa para cenar en Restaurante Marea", "Dos almohadas y una manta"], decline: "No disponible", attend: "Me ocupo", s_confirmed: "Confirmada", s_declined: "No disponible", s_attended: "En manos del equipo", unanswered: "Sin respuesta en la información del hotel", note: "Hotel inventado. No escribas datos personales reales.",
     ready: "Respuestas ya traducidas, listas para enviar:", phrases: ["Sí, podemos hacerlo.", "Lo sentimos, no es posible.", "Le llamaremos a su habitación en unos minutos.", "Está en camino."],
     langs: { es: "Español", en: "Inglés", fr: "Francés", other: "Otro idioma" },
     types: { question: "Pregunta", restaurant: "Restaurante", spa: "Spa", transfer: "Traslado", room_service: "Comida a la habitación", housekeeping: "Limpieza y habitación", maintenance: "Avería", checkout: "Entrada o salida", complaint: "Queja", emergency: "Emergencia", person: "Quiere hablar con una persona", other: "Otra solicitud" }
@@ -364,7 +365,7 @@ window.DESK = {
   en: {
     guest: "Guest", desk: "Reception", title: "Reception", tagline: "24-hour virtual receptionist", guestLine: "What the guest sees on their phone", line: "What the hotel receives on its computer", reset: "Start again",
     pending: "To handle", urgent: "Urgent", done: "Resolved", room: "Room", change: "Change", received: "Received", person: "person", people: "people", about: "about", hotelTime: "Hotel time:", empty: "No requests yet. They appear here as soon as a guest sends one.", s_replaced: "Replaced", isUrgent: "Urgent",
-    confirm: "Confirm", here: "Click here", answer: "Answer", cancel: "Cancel", speakIn: "I dictate in", failed: "It could not be translated, and the guest has received nothing. Press Send again, or write the answer in the guest’s language (%) and send it untranslated.", sendRaw: "Send untranslated", notTranslated: "Sent untranslated.", answered: "Answer sent", guestRead: "The guest reads", write: "Type or dictate the answer for the guest", dictate: "Dictate", dictating: "Speak now. Check the text before you send it.", noMic: "Dictation is not available here. Allow the microphone or type the answer.", sendA: "Send", sendingA: "Sending", s_answered: "Answered", example: "Example", samples: ["Dinner table at Restaurante Marea", "Two pillows and a blanket"], decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
+    confirm: "Confirm", here: "Click here", answer: "Answer", cancel: "Cancel", closeA: "Close", cancelTip: "The guest is not notified", s_cancelled: "Cancelled", undo: "Undo", speakIn: "I dictate in", failed: "It could not be translated, and the guest has received nothing. Press Send again, or write the answer in the guest’s language (%) and send it untranslated.", sendRaw: "Send untranslated", notTranslated: "Sent untranslated.", answered: "Answer sent", guestRead: "The guest reads", write: "Type or dictate the answer for the guest", dictate: "Dictate", dictating: "Speak now. Check the text before you send it.", noMic: "Dictation is not available here. Allow the microphone or type the answer.", sendA: "Send", sendingA: "Sending", s_answered: "Answered", example: "Example", samples: ["Dinner table at Restaurante Marea", "Two pillows and a blanket"], decline: "Not available", attend: "I’ll handle it", s_confirmed: "Confirmed", s_declined: "Not available", s_attended: "With the team", unanswered: "Not covered by the hotel information", note: "Invented hotel. Do not type real personal data.",
     ready: "Answers already translated, ready to send:", phrases: ["Yes, we can do that.", "Sorry, that is not possible.", "We will call your room in a few minutes.", "It is on its way."],
     langs: { es: "Spanish", en: "English", fr: "French", other: "Other language" },
     types: { question: "Question", restaurant: "Restaurant", spa: "Spa", transfer: "Transfer", room_service: "Room service", housekeeping: "Housekeeping", maintenance: "Repair", checkout: "Check-in or check-out", complaint: "Complaint", emergency: "Emergency", person: "Wants to speak to a person", other: "Other request" }
@@ -372,7 +373,7 @@ window.DESK = {
   fr: {
     guest: "Client", desk: "Réception", title: "Réception", tagline: "Réceptionniste virtuel 24 h sur 24", guestLine: "Ce que le client voit sur son téléphone", line: "Ce que l’hôtel reçoit sur son ordinateur", reset: "Recommencer",
     pending: "À traiter", urgent: "Urgentes", done: "Traitées", room: "Chambre", change: "Modification", received: "Reçue", person: "personne", people: "personnes", about: "environ", hotelTime: "Heure de l’hôtel :", empty: "Pas encore de demande. Elles apparaissent ici dès qu’un client en envoie une.", s_replaced: "Remplacée", isUrgent: "Urgent",
-    confirm: "Confirmer", here: "Cliquez ici", answer: "Répondre", cancel: "Annuler", speakIn: "Je dicte en", failed: "Traduction impossible : le client n’a rien reçu. Appuyez de nouveau sur Envoyer, ou écrivez la réponse dans la langue du client (%) et envoyez-la sans traduction.", sendRaw: "Envoyer sans traduire", notTranslated: "Envoyée sans traduction.", answered: "Réponse envoyée", guestRead: "Le client lit", write: "Écrivez ou dictez la réponse au client", dictate: "Dicter", dictating: "Parlez maintenant. Vérifiez le texte avant l’envoi.", noMic: "La dictée n’est pas disponible ici. Autorisez le micro ou écrivez la réponse.", sendA: "Envoyer", sendingA: "Envoi", s_answered: "Répondue", example: "Exemple", samples: ["Table pour dîner au Restaurante Marea", "Deux oreillers et une couverture"], decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
+    confirm: "Confirmer", here: "Cliquez ici", answer: "Répondre", cancel: "Annuler", closeA: "Fermer", cancelTip: "Le client n’est pas prévenu", s_cancelled: "Annulée", undo: "Rétablir", speakIn: "Je dicte en", failed: "Traduction impossible : le client n’a rien reçu. Appuyez de nouveau sur Envoyer, ou écrivez la réponse dans la langue du client (%) et envoyez-la sans traduction.", sendRaw: "Envoyer sans traduire", notTranslated: "Envoyée sans traduction.", answered: "Réponse envoyée", guestRead: "Le client lit", write: "Écrivez ou dictez la réponse au client", dictate: "Dicter", dictating: "Parlez maintenant. Vérifiez le texte avant l’envoi.", noMic: "La dictée n’est pas disponible ici. Autorisez le micro ou écrivez la réponse.", sendA: "Envoyer", sendingA: "Envoi", s_answered: "Répondue", example: "Exemple", samples: ["Table pour dîner au Restaurante Marea", "Deux oreillers et une couverture"], decline: "Indisponible", attend: "Je m’en occupe", s_confirmed: "Confirmée", s_declined: "Indisponible", s_attended: "Prise en charge", unanswered: "Absent des informations de l’hôtel", note: "Hôtel fictif. N’écrivez pas de vraies données personnelles.",
     ready: "Réponses déjà traduites, prêtes à envoyer :", phrases: ["Oui, c’est possible.", "Désolés, ce n’est pas possible.", "Nous vous appellerons dans votre chambre dans quelques minutes.", "C’est en route."],
     langs: { es: "Espagnol", en: "Anglais", fr: "Français", other: "Autre langue" },
     types: { question: "Question", restaurant: "Restaurant", spa: "Spa", transfer: "Transfert", room_service: "Repas en chambre", housekeeping: "Ménage et chambre", maintenance: "Panne", checkout: "Arrivée ou départ", complaint: "Réclamation", emergency: "Urgence", person: "Souhaite parler à une personne", other: "Autre demande" }
@@ -482,7 +483,7 @@ const SAY = {
     unknown: "No tengo esa información. ¿Quiere que pase su pregunta a recepción?", unknownRoom: "No tengo esa información. Si quiere que pase su pregunta a recepción, dígame el número de su habitación.",
     dropped: "De acuerdo, lo dejamos así. ¿En qué más puedo ayudarle?", hello: "Hola. ¿En qué puedo ayudarle? Puedo darle información del hotel o enviar una solicitud a recepción.", thanks: "De nada.", ok: "De acuerdo.",
     bot: "Soy el recepcionista virtual del hotel. Ahora mismo respondo con textos preparados, y el equipo de recepción confirma cada solicitud.",
-    states: { new: "Todavía no. Recepción tiene su solicitud y se la confirmará aquí.", confirmed: "Sí, recepción la ha confirmado.", declined: "Recepción no puede ofrecerla tal como la pidió. Puede proponerme otra opción.", attended: "Recepción ya se está ocupando.", answered: "Recepción ya le ha respondido aquí, en el chat.", replaced: "Recepción tiene su última solicitud." },
+    states: { new: "Todavía no. Recepción tiene su solicitud y se la confirmará aquí.", confirmed: "Sí, recepción la ha confirmado.", declined: "Recepción no puede ofrecerla tal como la pidió. Puede proponerme otra opción.", attended: "Recepción ya se está ocupando.", answered: "Recepción ya le ha respondido aquí, en el chat.", cancelled: "Esa solicitud está cancelada. Si la quiere de nuevo, dígamelo.", replaced: "Recepción tiene su última solicitud." },
     price: x => `El precio orientativo es de ${x}. Recepción confirma el precio final.`, noPrice: "No tengo un precio para esa solicitud. Recepción se lo confirmará.",
     part: "¿De la mañana o de la tarde?", past: "Esa hora ya ha pasado.", soon: "El traslado se reserva con al menos 6 horas de antelación.",
     hours: { restaurant: "El restaurante sirve desayunos de 07:30 a 10:30, comidas de 13:00 a 15:30 y cenas de 19:30 a 22:30.", sunset: "La cena al atardecer es de domingo a jueves, de 19:30 a 20:30.", spa: "El spa abre de 10:00 a 20:00 y el último tratamiento empieza a las 19:00.", room_service: "La comida a la habitación se sirve de 07:30 a 23:00.", late: "La salida tardía es hasta las 14:00 como máximo.", early: "La habitación está lista desde las 15:00, así que no necesita una entrada anticipada." },
@@ -498,7 +499,7 @@ const SAY = {
     unknown: "I do not have that information. Would you like me to pass your question to reception?", unknownRoom: "I do not have that information. If you would like me to pass your question to reception, please tell me your room number.",
     dropped: "All right, we will leave it. How else can I help you?", hello: "Hello. How can I help you? I can give you hotel information or send a request to reception.", thanks: "You are welcome.", ok: "All right.",
     bot: "I am the hotel’s virtual receptionist. Right now I answer with prepared texts, and the reception team confirms every request.",
-    states: { new: "Not yet. Reception has your request and will confirm it here.", confirmed: "Yes, reception has confirmed it.", declined: "Reception cannot offer it as requested. You can suggest another option.", attended: "Reception is already dealing with it.", answered: "Reception has already answered here in the chat.", replaced: "Reception has your latest request." },
+    states: { new: "Not yet. Reception has your request and will confirm it here.", confirmed: "Yes, reception has confirmed it.", declined: "Reception cannot offer it as requested. You can suggest another option.", attended: "Reception is already dealing with it.", answered: "Reception has already answered here in the chat.", cancelled: "That request is cancelled. If you would like it again, please tell me.", replaced: "Reception has your latest request." },
     price: x => `The indicative price is ${x}. Reception confirms the final price.`, noPrice: "I do not have a price for that request. Reception will confirm it.",
     part: "In the morning or in the evening?", past: "That time has already passed.", soon: "The transfer must be booked at least 6 hours ahead.",
     hours: { restaurant: "The restaurant serves breakfast from 07:30 to 10:30, lunch from 13:00 to 15:30 and dinner from 19:30 to 22:30.", sunset: "The sunset dinner is Sunday to Thursday, from 19:30 to 20:30.", spa: "The spa is open from 10:00 to 20:00, and the last treatment starts at 19:00.", room_service: "Room service is from 07:30 to 23:00.", late: "Late check-out is until 14:00 at the latest.", early: "Rooms are ready from 15:00, so you do not need an early check-in." },
@@ -514,7 +515,7 @@ const SAY = {
     unknown: "Je n’ai pas cette information. Voulez-vous que je transmette votre question à la réception ?", unknownRoom: "Je n’ai pas cette information. Si vous voulez que je transmette votre question à la réception, dites-moi votre numéro de chambre.",
     dropped: "D’accord, nous en restons là. Comment puis-je encore vous aider ?", hello: "Bonjour. Comment puis-je vous aider ? Je peux vous renseigner sur l’hôtel ou transmettre une demande à la réception.", thanks: "Je vous en prie.", ok: "D’accord.",
     bot: "Je suis le réceptionniste virtuel de l’hôtel. En ce moment, je réponds avec des textes préparés, et l’équipe de la réception confirme chaque demande.",
-    states: { new: "Pas encore. La réception a votre demande et vous la confirmera ici.", confirmed: "Oui, la réception l’a confirmée.", declined: "La réception ne peut pas la proposer telle quelle. Vous pouvez me suggérer une autre option.", attended: "La réception s’en occupe déjà.", answered: "La réception vous a déjà répondu ici, dans le chat.", replaced: "La réception a votre dernière demande." },
+    states: { new: "Pas encore. La réception a votre demande et vous la confirmera ici.", confirmed: "Oui, la réception l’a confirmée.", declined: "La réception ne peut pas la proposer telle quelle. Vous pouvez me suggérer une autre option.", attended: "La réception s’en occupe déjà.", answered: "La réception vous a déjà répondu ici, dans le chat.", cancelled: "Cette demande est annulée. Si vous la voulez à nouveau, dites-le-moi.", replaced: "La réception a votre dernière demande." },
     price: x => `Le prix indicatif est de ${x}. La réception confirme le prix final.`, noPrice: "Je n’ai pas de prix pour cette demande. La réception vous le confirmera.",
     part: "Le matin ou le soir ?", past: "Cette heure est déjà passée.", soon: "Le transfert se réserve au moins 6 heures à l’avance.",
     hours: { restaurant: "Le restaurant sert le petit-déjeuner de 07:30 à 10:30, le déjeuner de 13:00 à 15:30 et le dîner de 19:30 à 22:30.", sunset: "Le dîner au coucher du soleil est proposé du dimanche au jeudi, de 19:30 à 20:30.", spa: "Le spa est ouvert de 10:00 à 20:00 et le dernier soin commence à 19:00.", room_service: "Le repas en chambre est servi de 07:30 à 23:00.", late: "Le départ tardif est possible jusqu’à 14:00 au plus tard.", early: "Les chambres sont prêtes à partir de 15:00, vous n’avez donc pas besoin d’une arrivée anticipée." },
@@ -878,7 +879,7 @@ function wait(on) {
    microphone tries voice again. The first answer of the AI ends the backup. ?backup=1 in the link shows it at any time. */
 const FORCED = new URLSearchParams(location.search).get("backup") === "1", RETRY = 120000, OPENING = 12000, NO_REPLY = 20000;
 let failedAt = 0, toldAt = 0, pending = "";       // pending: what the guest wrote or said and nobody has answered yet
-const latest = () => requests.find(r => !r.sample && r.state !== "replaced");
+const latest = () => { const mine = requests.filter(r => !r.sample && r.state !== "replaced"); return mine.find(r => r.state !== "cancelled") || mine[0]; };
 const script = window.SCRIPT.create({ lang: () => lang, desk: () => desk, today: () => new Date().toLocaleDateString("en-CA", { timeZone: H.timeZone }), time: now, last: latest, facts: (r, code) => facts(r, code, true), send: p => receive(p) });
 const inBackup = () => FORCED || (failedAt && (Date.now() - failedAt < RETRY || script.busy()));
 function failed(voice) {                           // the AI did not work: tell the guest and answer what is pending
@@ -1032,7 +1033,7 @@ function receive(p) {
     date: /^\d{4}-\d\d-\d\d$/.test(p.date) && !isNaN(new Date(p.date)) ? p.date : "", time: /^\d{1,2}:\d\d$/.test(p.time) ? p.time.padStart(5, "0") : "", people: Math.round(num(p.people, 1000)), price: num(p.price, 1e6), state: "new", type: TYPES.includes(p.request_type) ? p.request_type : "other", urgent: p.priority === "URGENT",
     room: String(p.room || ""), guest: D.es.langs[p.guest_language] ? p.guest_language : "other", summary: String(p.summary || ""), details: String(p.details || ""), why: String(p.urgent_reason || ""), unanswered: String(p.unanswered || "") };
   // a changed request takes the place of the earlier one, so reception never works with old information
-  if (r.change && r.type !== "question") { const old = requests.find(x => !x.sample && x.type === r.type && x.state !== "replaced"); if (old) old.state = "replaced"; }
+  if (r.change && r.type !== "question") { const old = requests.find(x => !x.sample && x.type === r.type && !["replaced", "cancelled"].includes(x.state)); if (old) old.state = "replaced"; }
   requests.unshift(r); settle();
   history.push("Note: already sent to reception: " + inWords(r));
   r.card = card("", "bell", r.urgent ? t.sent : r.type === "question" ? t.asked : t.waiting, [D[lang].types[r.type], ...facts(r, lang, true)].join(", "));
@@ -1046,6 +1047,15 @@ function decide(r, state) {
   const line = `Reception has ${state === "declined" ? "declined" : state === "confirmed" ? "confirmed" : "taken charge of"} this request: ${inWords(r)}`;
   history.push("Note: " + line);
   if (session) session.sendContextualUpdate(line + ". The guest has already been told.");
+}
+/* Reception takes away a request that the guest no longer wants, for example a table after asking for dinner in the room.
+   Nothing new appears on the guest's phone. The AI is told, in case the guest asks. Reception can undo it. */
+function drop(r, undo) {
+  stopDictation(); r.form = null; r.state = undo ? "new" : "cancelled"; draw();
+  if (r.card) r.card.querySelector("span").textContent = undo ? (r.urgent ? t.sent : r.type === "question" ? t.asked : t.waiting) : t.sent;
+  const line = undo ? `Reception has reopened this request and it is waiting again: ${inWords(r)}` : `Reception has cancelled this request because the guest no longer needs it: ${inWords(r)}`;
+  history.push("Note: " + line);
+  if (session) session.sendContextualUpdate(line + ". The guest has not been told. Do not mention it unless the guest asks about this request.");
 }
 /* Reception's own answer: typed or dictated, sent to the guest's phone in the guest's language. */
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1133,8 +1143,9 @@ function draw() {
     const at = el("div", "at"); at.append(el("span", "", d.received), el("time", "", r.at)); row.append(at, body);
     if (isNew(r)) {
       const box = el("div", "do"), add = (label, state, cls) => { const b = el("button", cls, label); b.type = "button"; b.onclick = () => decide(r, state); box.append(b); };
-      const reply = cls => { const b = el("button", r.form ? "" : cls, r.form ? d.cancel : d.answer); b.type = "button"; b.setAttribute("aria-expanded", !!r.form); b.onclick = () => { if (r.form) { stopDictation(); r.form = null; draw(); } else { r.form = answerForm(r); draw(); r.form.parts.area.focus({ preventScroll: true }); r.form.scrollIntoView({ block: "nearest" }); } }; box.append(b); };
+      const reply = cls => { const b = el("button", r.form ? "" : cls, r.form ? d.closeA : d.answer); b.type = "button"; b.setAttribute("aria-expanded", !!r.form); b.onclick = () => { if (r.form) { stopDictation(); r.form = null; draw(); } else { r.form = answerForm(r); draw(); r.form.parts.area.focus({ preventScroll: true }); r.form.scrollIntoView({ block: "nearest" }); } }; box.append(b); };
       if (r.type === "question") reply("yes"); else if (r.urgent) { add(d.attend, "attended", "yes"); reply(""); } else { add(d.confirm, "confirmed", "yes"); add(d.decline, "declined", ""); reply(""); }
+      const off = el("button", "off", d.cancel); off.type = "button"; off.title = d.cancelTip; off.setAttribute("aria-label", `${d.cancel}. ${d.cancelTip}`); off.onclick = () => drop(r); box.append(off);
       if (r.form) cue = false; if (cue) { cue = false; box.classList.add("cue"); box.prepend(el("span", "here", d.here)); box.querySelector(".yes").append(icon("hand")); }
       row.append(box);
       if (r.form) {
@@ -1147,7 +1158,11 @@ function draw() {
         f.area.disabled = f.mic.disabled = f.send.disabled = !!r.busy; box.querySelectorAll("button").forEach(b => { b.disabled = !!r.busy; });
         row.append(r.form);
       }
-    } else row.append(el("div", "state" + (["confirmed", "attended", "answered"].includes(r.state) ? "" : " no"), d["s_" + r.state]));
+    } else {
+      const s = el("div", "state" + (["confirmed", "attended", "answered"].includes(r.state) ? "" : " no"), d["s_" + r.state]);
+      if (r.state === "cancelled") { const b = el("button", "", d.undo); b.type = "button"; b.onclick = () => drop(r, true); s.append(b); }
+      row.append(s);
+    }
     return row;
   }));
   if (focused && focused.closest && focused.closest("#list") && focused !== document.activeElement) focused.focus({ preventScroll: true });
