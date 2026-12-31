@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* version 19: if the browser shows a saved, older page, load the newest one */
+/* version 20: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 19 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 20 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>
@@ -73,13 +73,18 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
 /* guest */
 .phone{position:relative;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color-scheme:light;height:100%}
 .screen{flex:1;min-height:0;display:flex;flex-direction:column}
-.welcome,.cover{background:linear-gradient(180deg,rgba(11,10,9,.5),rgba(11,10,9,.05) 40%,rgba(11,10,9,.88)),var(--photo) 66% 50%/cover;color:#fff}
-.welcome{justify-content:space-between;padding:40px 20px 22px}
+.cover,.head{background:linear-gradient(180deg,rgba(11,10,9,.5),rgba(11,10,9,.05) 40%,rgba(11,10,9,.88)),var(--photo) 66% 50%/cover;color:#fff}
+/* first screen: photo above, 18 languages in two columns below; only the three in orange work */
+.welcome{overflow-y:auto}
+.head{flex:1 0 150px;padding:16px 20px;display:flex;flex-direction:column;justify-content:flex-end}
 .hotel h1{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
-.hotel p{margin-top:8px;font-size:17px}
-.langs{display:grid;gap:10px}
-.langs button{min-height:58px;border-radius:16px;background:#fff;color:var(--ink);font-weight:650;font-size:18px;text-align:left;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
-.langs button:hover{background:var(--gold)}
+.hotel p{margin-top:6px;font-size:17px}
+.welcome h2{flex:none;margin:12px 16px 10px;font-size:19px;line-height:1.2;font-weight:700;text-align:center}
+.langs{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 14px 14px}
+.langs button{min-height:42px;padding:0 4px;border-radius:14px;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;line-height:1.2;text-align:center;white-space:nowrap}
+.langs [aria-disabled]{background:#fff;box-shadow:inset 0 0 0 1px #ddd5cc;color:var(--mute);font-weight:600}
+.langs button:hover{background:#ffd394}.langs [aria-disabled]:hover{background:#f3efeb}
+.notice{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;padding:14px 18px;border-radius:16px;background:var(--ink);color:#fff;font-size:15px;line-height:1.4;box-shadow:0 8px 26px rgba(0,0,0,.35)}
 .scroll{overflow-y:auto;flex:1}
 .phone *{scrollbar-width:none}
 .cover{min-height:138px;padding:12px 14px 14px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
@@ -228,7 +233,8 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
   <section class="side guest" aria-labelledby="gLine">
   <div class="handset"><div class="phone" id="phone">
     <div class="screen welcome" id="s-lang">
-      <div class="hotel"><h1 data-name></h1><p data-town></p></div>
+      <div class="head"><div class="hotel"><h1 data-name></h1><p data-town></p></div></div>
+      <h2 lang="en">Choose your language</h2>
       <div class="langs" id="langs"></div>
     </div>
 
@@ -245,6 +251,7 @@ h1,h2,h3,p,dl,dd{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentCol
       <div class="msgs" id="msgs" aria-live="polite"></div>
     </div>
 
+    <p class="notice" id="notice" role="status" lang="en" hidden></p>
     <div class="call" id="call" hidden><span class="wave"><i></i><i></i><i></i><i></i></span><b id="callT" role="status"></b><button type="button" id="undo" hidden></button><button type="button" id="hang"></button></div>
     <p class="talkto" id="talkto" hidden></p>
     <form class="bar" id="bar" hidden>
@@ -276,6 +283,8 @@ window.HOTEL = {
   town: "Puerto Claro",
   timeZone: "Europe/Madrid", // the same as in the agent
   photo: "img/lobby.jpg",
+  // Languages on the first screen, as in the first KODEDESK demo. Only the ones in texts.js work: the others show a notice.
+  languages: [["en", "English"], ["es", "Español"], ["fr", "Français"], ["zh", "中文"], ["km", "ខ្មែរ"], ["ko", "한국어"], ["ja", "日本語"], ["th", "ไทย"], ["vi", "Tiếng Việt"], ["lo", "ລາວ"], ["hi", "हिन्दी"], ["id", "Bahasa Indonesia"], ["ms", "Bahasa Melayu"], ["ar", "العربية"], ["de", "Deutsch"], ["it", "Italiano"], ["ru", "Русский"], ["pt", "Português"]],
   agentId: "agent_8301mb0j9x3xe7macs9kw1kyxrgv", // ElevenLabs agent
   translatorId: "agent_7701mb0pp2yeemktpy28k2vhck6b", // ElevenLabs agent that translates what reception writes
   // Fixed answers shown without using the AI. Keep them equal to the knowledge base.
@@ -829,10 +838,15 @@ document.querySelectorAll("[data-name]").forEach(e => e.textContent = H.name);
 document.querySelectorAll("[data-town]").forEach(e => e.textContent = H.town);
 $("back").append(icon("back")); $("send").append(icon("send")); $("mic").append(icon("mic"));
 
-for (const code of ["es", "en", "fr"]) {
-  const b = el("button", "", T[code].lang); b.type = "button"; b.lang = code; b.append(icon("go"));
-  b.onclick = () => choose(code); $("langs").append(b);
+/* Every language looks available for a real hotel; the ones without a code here are not part of the demo. */
+for (const [code, name] of H.languages) {
+  const b = el("button", "", name); b.type = "button"; b.lang = code;
+  if (T[code]) b.onclick = () => { $("notice").hidden = true; choose(code); };
+  else { b.setAttribute("aria-disabled", "true"); b.onclick = () => notice(`${name} is not available in the demo. Please choose English, Español or Français.`); }
+  $("langs").append(b);
 }
+let noticeTimer;
+function notice(text) { $("notice").textContent = text; $("notice").hidden = false; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { $("notice").hidden = true; }, 5000); }
 /* information sheet over the guest page */
 let from = null;
 function sheet(title, nodes, opener) { from = opener; $("shT").textContent = title; $("shB").replaceChildren(...nodes); $("sheet").hidden = false; $("shB").scrollTop = 0; $("shX").focus({ preventScroll: true }); }
@@ -848,7 +862,7 @@ function show(name) {
   $("bar").hidden = name === "lang"; $("talkto").hidden = name !== "home";
 }
 function choose(code) {
-  lang = code; t = T[code]; $("phone").lang = code;
+  lang = code; t = T[code]; $("phone").lang = code; $("notice").hidden = true;
   $("welcome").textContent = t.welcome;
   $("change").textContent = t.lang; $("change").setAttribute("aria-label", t.change);
   $("cTitle").textContent = t.title; $("cSub").textContent = FORCED || failedAt ? t.subBackup : t.sub; script.setLanguage(); $("hang").textContent = t.hang;
