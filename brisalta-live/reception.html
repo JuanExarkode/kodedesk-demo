@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex">
 <script>
 window.LINK_SERVER = "wss://kodedesk-demo.juan-2a8.workers.dev";
-/* version 2: if the browser shows a saved, older page, load the newest one */
+/* version 3: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 2 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 3 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>Reception, KODEDESK, Hotel Brisalta</title>
@@ -1164,7 +1164,7 @@ function arrived(m, first) {
     if (requests.some(x => x.cid === m.cid)) return;
     const r = add({ ...read(m.data), id: m.seq, cid: m.cid, from: GUEST ? "" : m.guest, state: "new", at: hotelTime(m.ts), fresh: !GUEST && Date.now() - m.ts < 10000 });
     if (GUEST) { r.card = card("", "bell", waitText(r), about(r)); history.push("Note: already sent to reception: " + inWords(r)); show("chat"); }     // the phone had reloaded the page
-    else { const top = $("list").scrollTop; draw(); $("list").scrollTop = r.fresh ? 0 : top; r.fresh = false; }
+    else { if (r.fresh && performance.now() > 4000) $("qrBox").close(); const top = $("list").scrollTop; draw(); $("list").scrollTop = r.fresh ? 0 : top; r.fresh = false; }
     return;
   }
   const r = requests.find(x => x.cid === m.data.id); if (!r) return;
@@ -1322,13 +1322,14 @@ function restart() {
   requests = GUEST ? [] : samples();
   show("lang"); draw();
 }
-$("reset").onclick = () => { link.clear(); link.send("reset", {}); link.send("lang", { lang: desk }); };
+$("reset").onclick = () => { link.clear(); link.send("reset", {}); link.send("lang", { lang: desk }); showQr(); };
 addEventListener("pagehide", close);
 deskLang(desk); view(GUEST ? "guest" : "desk"); restart();
 
 /* ---------- joining both pages ----------
    Reception opens reception.html#<private key>. The room number in the guest's address (?h=...) is made from that key,
    the same way as in server/src/worker.js. Without a key, reception gets a new room of its own. */
+const showQr = () => { if (!$("qrBox").open) $("qrBox").showModal(); };      // the page starts with the QR code in front, and "Start again" shows it again
 async function start() {
   if (GUEST) {
     $("fake").textContent = H.warning; const room = params.get("h") || "";
@@ -1342,7 +1343,7 @@ async function start() {
   const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kodedesk:" + key))), room = [...h.slice(0, 8)].map(x => x.toString(16).padStart(2, "0")).join("");
   const address = new URL("./?h=" + room, location.href.split("#")[0].split("?")[0]).href, q = window.qrcode(0, "M"); q.addData(address); q.make();
   $("qrI").innerHTML = q.createSvgTag({ cellSize: 8, margin: 32, scalable: true }); $("qrA").textContent = address;
-  $("qrX").append(icon("x")); $("qr").onclick = () => $("qrBox").showModal(); $("qrX").onclick = () => $("qrBox").close(); $("qrBox").onclick = e => { if (e.target === $("qrBox")) $("qrBox").close(); };
+  $("qrX").append(icon("x")); $("qr").onclick = showQr; showQr(); $("qrX").onclick = () => $("qrBox").close(); $("qrBox").onclick = e => { if (e.target === $("qrBox")) $("qrBox").close(); };
   let down; link = window.LINK.create({ role: "desk", room, key, onEvent: arrived, onStatus: on => { if (on) { clearTimeout(down); down = 0; $("offline").hidden = true; } else if (!down) down = setTimeout(() => { $("offline").hidden = false; }, 2500); } });
   link.send("lang", { lang: desk });
 }
