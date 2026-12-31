@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-window.LINK_SERVER = "wss://kodedesk-link.juan-2a8.workers.dev";
-/* version 1: if the browser shows a saved, older page, load the newest one */
+window.LINK_SERVER = "wss://kodedesk-demo.juan-2a8.workers.dev";
+/* version 2: if the browser shows a saved, older page, load the newest one */
 fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => {
   const n = parseInt(x, 10), u = new URL(location.href);
-  if (n > 1 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
+  if (n > 2 && u.searchParams.get("v") !== String(n)) { u.searchParams.set("v", n); location.replace(u); }
 }).catch(() => {});
 </script>
 <title>KODEDESK, Hotel Brisalta</title>

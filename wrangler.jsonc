@@ -1,6 +1,7 @@
 {
-  "name": "kodedesk-link",
-  "main": "src/worker.js",
+  // Cloudflare builds this from main on every push. It is only the small server of brisalta-live/; the pages stay on GitHub Pages.
+  "name": "kodedesk-demo",
+  "main": "server/src/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
